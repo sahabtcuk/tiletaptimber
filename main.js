@@ -249,14 +249,10 @@
       "Bathroom Fitting": "/services/bathroom-fitting",
       "Kitchen Fitting": "/services/kitchen-fitting",
       "Property Maintenance": "/services/property-maintenance",
-      "General Building": "/services/general-building",
       "Refurbishments": "/services/refurbishments",
-      "Painting & Decorating": "/services/painting-decorating",
       "Door Fitting": "/services/door-fitting",
       "Flat Roofing": "/services/flat-roofing",
-      "Plastering": "/services/plastering",
       "Garden Slabs & Gardening": "/services/garden-slabs-gardening",
-      "Fitted Bedrooms": "/services/fitted-bedrooms",
       "Bidet Shower Fitting": "/services/bidet-shower-fitting",
       "TV Mounting": "/services/tv-mounting",
       "Tap Change": "/services/tap-change",
@@ -300,7 +296,7 @@
     cv.width = W * dpr; cv.height = H * dpr;
     document.body.appendChild(cv);
     const ctx = cv.getContext("2d"); ctx.scale(dpr, dpr);
-    const colors = ["#eef92c", "#ddefbb", "#f6d96b", "#121212", "#ffffff"];
+    const colors = ["#ff641e", "#e04d0e", "#ff9a6b", "#141414", "#faf9f7"];
     const bits = Array.from({ length: 140 }, (_, i) => {
       const left = i % 2 === 0, a = (left ? -60 : -120) * Math.PI / 180 + (Math.random() - 0.5) * 0.9, v = 9 + Math.random() * 9;
       return { x: left ? 0 : W, y: H * 0.75, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.3,

@@ -1,0 +1,44 @@
+{
+  "redirects": [
+    {
+      "source": "/services/general-building",
+      "destination": "/services/refurbishments",
+      "permanent": true
+    },
+    {
+      "source": "/services/general-building/",
+      "destination": "/services/refurbishments",
+      "permanent": true
+    },
+    {
+      "source": "/services/painting-decorating",
+      "destination": "/services/refurbishments",
+      "permanent": true
+    },
+    {
+      "source": "/services/painting-decorating/",
+      "destination": "/services/refurbishments",
+      "permanent": true
+    },
+    {
+      "source": "/services/plastering",
+      "destination": "/services/refurbishments",
+      "permanent": true
+    },
+    {
+      "source": "/services/plastering/",
+      "destination": "/services/refurbishments",
+      "permanent": true
+    },
+    {
+      "source": "/services/fitted-bedrooms",
+      "destination": "/services/carpentry",
+      "permanent": true
+    },
+    {
+      "source": "/services/fitted-bedrooms/",
+      "destination": "/services/carpentry",
+      "permanent": true
+    }
+  ]
+}

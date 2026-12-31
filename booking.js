@@ -10,8 +10,8 @@
   const SERVICES = [
     'Tiling', 'Kitchen Fitting', 'Door Fitting', 'Bidet Shower Fitting', 'TV Mounting', 'Tap Change',
     'Carpentry', 'Bathroom Fitting', 'Plumbing',
-    'Property Maintenance', 'General Building', 'Refurbishments', 'Painting & Decorating',
-    'Flat Roofing', 'Plastering', 'Garden Slabs & Gardening', 'Fitted Bedrooms', 'Other',
+    'Property Maintenance', 'Refurbishments',
+    'Flat Roofing', 'Garden Slabs & Gardening', 'Other',
   ];
 
   const UPSELL_SVCS = [
@@ -31,14 +31,10 @@
     'bathroom-fitting': 'Bathroom Fitting',
     'kitchen-fitting': 'Kitchen Fitting',
     'property-maintenance': 'Property Maintenance',
-    'general-building': 'General Building',
     'refurbishments': 'Refurbishments',
-    'painting-decorating': 'Painting & Decorating',
     'door-fitting': 'Door Fitting',
     'flat-roofing': 'Flat Roofing',
-    'plastering': 'Plastering',
     'garden-slabs-gardening': 'Garden Slabs & Gardening',
-    'fitted-bedrooms': 'Fitted Bedrooms',
     'bidet-shower-fitting': 'Bidet Shower Fitting',
     'tv-mounting': 'TV Mounting',
     'tap-change': 'Tap Change',
@@ -931,16 +927,6 @@
 
       let autoBtn = root.querySelector('[data-sg-auto]');
       let progEl = root.querySelector('[data-sg-prog]');
-      if (stage && !autoBtn) {
-        autoBtn = document.createElement('button');
-        autoBtn.type = 'button';
-        autoBtn.className = 'sg__auto';
-        autoBtn.setAttribute('data-sg-auto', '');
-        autoBtn.setAttribute('aria-pressed', 'true');
-        autoBtn.setAttribute('title', 'Pause or resume slideshow');
-        autoBtn.innerHTML = '<i aria-hidden="true"></i><span>Auto</span>';
-        stage.appendChild(autoBtn);
-      }
       if (stage && !progEl) {
         const progWrap = document.createElement('span');
         progWrap.className = 'sg__prog';

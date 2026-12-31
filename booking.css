@@ -127,7 +127,7 @@
   background: rgba(31, 138, 76, 0.12);
   color: #166a38;
 }
-.bk__day.is-selected .bk__day-dot { background: rgba(238, 249, 44, 0.22); color: var(--yellow); }
+.bk__day.is-selected .bk__day-dot { background: rgba(255, 100, 30, 0.24); color: #ff8f5c; }
 .bk__day.is-off .bk__day-dot { background: rgba(229, 72, 77, 0.14); color: #c62828; }
 .bk__day.is-full .bk__day-dot { background: rgba(2, 2, 2, 0.08); color: rgba(2, 2, 2, 0.45); }
 
@@ -208,11 +208,12 @@
 }
 
 .bk__slot.is-selected {
-  background: var(--yellow);
-  border-color: #141414;
+  background: var(--orange-deep);
+  border-color: var(--orange-deep);
+  color: #ffffff;
 }
-.bk__slot.is-selected .bk__slot-name { color: #020202; }
-.bk__slot.is-selected .bk__slot-name::before { background: #ff641e; }
+.bk__slot.is-selected .bk__slot-name { color: #ffffff; }
+.bk__slot.is-selected .bk__slot-name::before { background: #ffffff; }
 
 .bk__slot:disabled {
   background: #f3f2ef;
@@ -262,8 +263,8 @@
 .bk__md-btn strong { font-size: 13px; font-weight: 700; }
 .bk__md-btn span { font-size: 10.5px; color: var(--ink-60); }
 .bk__md-btn:hover:not(:disabled) { border-color: #141414; transform: translateY(-1px); }
-.bk__md-btn.is-selected { background: var(--yellow); border-color: #141414; }
-.bk__md-btn.is-selected span { color: #020202; }
+.bk__md-btn.is-selected { background: var(--orange-deep); border-color: var(--orange-deep); color: #ffffff; }
+.bk__md-btn.is-selected span { color: rgba(255, 255, 255, 0.85); }
 .bk__md-btn:disabled { opacity: 0.35; cursor: not-allowed; text-decoration: line-through; }
 
 @media (max-width: 520px) {
@@ -322,8 +323,8 @@
 }
 .bk__drawer-pill {
   font-weight: 700;
-  color: var(--ink);
-  background: var(--yellow);
+  color: #ffffff;
+  background: var(--orange-deep);
   padding: 4px 10px;
   border-radius: 999px;
 }
@@ -452,11 +453,11 @@
   translate: -50% 0;
   padding: 2px 8px;
   border-radius: 999px;
-  background: var(--yellow);
-  box-shadow: inset 0 0 0 1px rgba(110, 118, 0, 0.35);
+  background: var(--orange-deep);
+  box-shadow: inset 0 0 0 1px rgba(184, 59, 7, 0.35);
   font-size: 10.5px;
   font-weight: 700;
-  color: #020202;
+  color: #ffffff;
   white-space: nowrap;
 }
 .bk__upsell-name {
@@ -550,7 +551,7 @@
   white-space: nowrap;
   cursor: pointer;
 }
-.bk-inline__slot.is-selected { background: var(--yellow); border-color: #141414; }
+.bk-inline__slot.is-selected { background: var(--orange-deep); border-color: var(--orange-deep); color: #ffffff; }
 .bk-inline__slot:disabled {
   background: #efeee9;
   color: rgba(2, 2, 2, 0.3);
