@@ -397,7 +397,7 @@ module.exports = async function handler(req, res) {
           } else if (action === 'update-quote-status') {
             const id = cleanStr(body.id, 80);
             const st = cleanStr(body.status, 20);
-            if (!id || !['new', 'quoted', 'invoiced', 'archived'].includes(st)) {
+            if (!id || !['new', 'quoted', 'invoiced', 'cancelled', 'archived'].includes(st)) {
               return res.status(400).json({ error: 'Invalid quote status' });
             }
             const qObj = data.quotes.find((x) => x.id === id);

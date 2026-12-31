@@ -95,7 +95,17 @@
     .badge--due { background: #fff5df; color: #9a5b00; }
     .badge--new { background: #ff641e; color: #fff; }
     .badge--quoted { background: #e0f2fe; color: #075985; }
+    .badge--can { background: #fdecec; color: var(--red); }
     .badge--pill { background: #141414; color: #faf9f7; }
+    .btn--sms { background: #1c4e68; color: #fff; }
+    .cn-who { background: #f7f6f2; border-radius: 14px; padding: 10px 12px; font-size: 12.5px; line-height: 1.5; }
+    .cn-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cn-pill { border: 1.5px solid #dddad0; background: #faf9f7; color: #141414; border-radius: 999px; padding: 7px 11px; font: 700 11.5px/1.1 inherit; cursor: pointer; }
+    .cn-pill.is-on { background: #141414; color: var(--yellow); border-color: #141414; }
+    .cn-msg { width: 100%; min-height: 136px; border-radius: 14px; border: 1.5px solid #dddad0; background: #faf9f7; padding: 11px 12px; font: 500 13px/1.48 inherit; color: #111; resize: vertical; }
+    .cn-msg:focus { outline: none; border-color: var(--slate); background: #fff; }
+    .cn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .cn-grid .btn { justify-content: center; padding: 11px 12px; }
     .qt-search { font: 600 13px/1.2 inherit; padding: 9px 14px; border-radius: 999px; border: 1.5px solid #d5d4ce; background: #fff; color: var(--ink); min-width: 190px; flex: 1; max-width: 280px; }
     .qt-search:focus { outline: none; border-color: var(--slate); }
     .qt-msg { margin: 8px 0 0 !important; padding: 10px 12px; border-radius: 12px; background: #fff; border: 1px solid rgba(2,2,2,.07); color: #222 !important; font-size: 13px; line-height: 1.48; }
@@ -387,6 +397,7 @@
               <button type="button" class="seg-pill" data-qtf="new">New</button>
               <button type="button" class="seg-pill" data-qtf="quoted">Quoted</button>
               <button type="button" class="seg-pill" data-qtf="invoiced">Invoiced</button>
+              <button type="button" class="seg-pill" data-qtf="cancelled">Cancelled</button>
             </div>
             <input type="search" class="qt-search" id="qt-search" placeholder="Search name, postcode, service…" />
           </div>
@@ -642,6 +653,31 @@
     </div>
   </div>
 
+  <!-- CANCEL & NOTIFY CUSTOMER MODAL (WHATSAPP / DIRECT SMS / EMAIL) -->
+  <div class="modal" id="cn-modal" hidden>
+    <div class="modal__box" style="width:min(560px,100%);">
+      <div class="modal__head">
+        <h2 id="cn-title" style="color:var(--red);">Cancel &amp; Notify Customer</h2>
+        <button type="button" class="x-btn" id="cn-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="cn-who" id="cn-who"></div>
+      <div>
+        <span style="display:block;font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:6px;">Select cancellation reason:</span>
+        <div class="cn-pills" id="cn-reasons"></div>
+      </div>
+      <div>
+        <span style="display:block;font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:6px;">Customer message (editable):</span>
+        <textarea class="cn-msg" id="cn-msg"></textarea>
+      </div>
+      <div class="cn-grid">
+        <button type="button" class="btn btn--wa" id="cn-wa-btn">💬 Cancel &amp; WhatsApp</button>
+        <button type="button" class="btn btn--sms" id="cn-sms-btn">📱 Cancel &amp; Direct SMS</button>
+        <button type="button" class="btn btn--dark" id="cn-mail-btn">✉️ Cancel &amp; Email</button>
+        <button type="button" class="btn btn--ghost" id="cn-only-btn">Cancel Only (No Msg)</button>
+      </div>
+    </div>
+  </div>
+
   <!-- PRINT-ONLY ANNUAL TAX SUMMARY -->
   <div id="print-tax-report"></div>
 
@@ -668,6 +704,20 @@
     const loginErr = document.getElementById('login-err');
     const toastEl = document.getElementById('toast');
     const rcModal = document.getElementById('rc-modal');
+    const cnModal = document.getElementById('cn-modal');
+    let cnTarget = null; // { kind: 'booking' | 'quote', item }
+    let cnReason = 'schedule';
+    const CN_REASONS = [
+      { key: 'customer', label: 'Customer requested cancel', text: 'as requested' },
+      { key: 'schedule', label: 'Schedule conflict / Fully booked', text: 'due to an unexpected schedule conflict on our side' },
+      { key: 'area', label: 'Outside service area', text: 'as this address is currently outside our North & East London coverage area' },
+      { key: 'unavailable', label: 'Unable to take job right now', text: 'as we are currently fully booked and unable to take on this job right now' },
+    ];
+
+    function toE164Phone(raw) {
+      const w = toWaPhone(raw);
+      return w ? `+${w}` : String(raw || '').trim();
+    }
 
     function toast(msg) {
       toastEl.textContent = msg;
@@ -864,7 +914,7 @@
             <div class="slot__actions">
               <button type="button" class="mini" style="background:#eef92c;color:#020202;" data-make-rc="${esc(bk.id)}">${existingRc ? 'Invoice ✓' : 'Invoice'}</button>
               <a class="mini" style="background:#25d366;color:#052e16;" href="${wa}" target="_blank" rel="noopener">WA</a>
-              <button type="button" class="mini" style="background:rgba(255,255,255,.16);color:#fff;" data-del-bk="${esc(bk.id)}">Cancel</button>
+              <button type="button" class="mini" style="background:rgba(255,255,255,.16);color:#fff;" data-cancel-bk="${esc(bk.id)}">Cancel</button>
             </div>
           </div>`;
         }
@@ -911,7 +961,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn ${existingRc ? 'btn--green' : 'btn--yellow'}" data-make-rc="${esc(b.id)}">${existingRc ? 'View / Edit Invoice' : 'Make Invoice / Receipt'}</button>
             <a class="btn btn--wa" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>
-            <button type="button" class="btn btn--danger" data-del-bk="${esc(b.id)}">Cancel</button>
+            <button type="button" class="btn btn--danger" data-cancel-bk="${esc(b.id)}">Cancel &amp; Notify</button>
           </div>
         </div>`;
       }).join('');
@@ -952,17 +1002,19 @@
         const linkedRc = data.receipts.find((r) => r.quoteId && r.quoteId === q.id);
         const stBadge = linkedRc
           ? `<span class="badge badge--paid">INVOICED · ${esc(linkedRc.receiptNo)} (${fmtMoney(linkedRc.total)})</span>`
-          : st === 'quoted'
-            ? '<span class="badge badge--quoted">QUOTED</span>'
-            : st === 'invoiced'
-              ? '<span class="badge badge--paid">INVOICED</span>'
-              : '<span class="badge badge--new">NEW QUOTE</span>';
+          : st === 'cancelled'
+            ? '<span class="badge badge--can">CANCELLED</span>'
+            : st === 'quoted'
+              ? '<span class="badge badge--quoted">QUOTED</span>'
+              : st === 'invoiced'
+                ? '<span class="badge badge--paid">INVOICED</span>'
+                : '<span class="badge badge--new">NEW QUOTE</span>';
 
         const waMsg = `Hi ${q.name || ''}, thanks for your free quote request to TileTapTimber for ${q.service || 'your project'}${q.postcode ? ' (' + q.postcode + ')' : ''}. `;
         const waHref = `https://wa.me/${toWaPhone(q.phone)}?text=${encodeURIComponent(waMsg)}`;
         const isConfirm = pendingDelQt === q.id;
 
-        return `<div class="bk-item">
+        return `<div class="bk-item" ${st === 'cancelled' ? 'style="opacity:.72;"' : ''}>
           <div style="flex:1;min-width:240px;">
             <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
               ${stBadge}
@@ -978,7 +1030,7 @@
             <button type="button" class="btn ${linkedRc ? 'btn--green' : 'btn--yellow'}" data-quote-rc="${esc(q.id)}">${linkedRc ? 'View / Edit Invoice' : 'Make Invoice / Send'}</button>
             ${q.phone ? `<a class="btn btn--wa" href="${waHref}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
             ${!linkedRc && st === 'new' ? `<button type="button" class="btn btn--ghost" data-qt-status="${esc(q.id)}" data-st="quoted">Mark Quoted</button>` : ''}
-            <button type="button" class="btn btn--danger" data-del-qt="${esc(q.id)}">${isConfirm ? 'Confirm Delete?' : 'Delete'}</button>
+            ${st !== 'cancelled' ? `<button type="button" class="btn btn--danger" data-cancel-qt="${esc(q.id)}">Cancel &amp; Notify</button>` : `<button type="button" class="btn btn--danger" data-del-qt="${esc(q.id)}">${isConfirm ? 'Confirm Delete?' : 'Delete'}</button>`}
           </div>
         </div>`;
       }).join('');
@@ -1842,6 +1894,18 @@
         adminAction({ action: 'delete-booking', id: delBk.dataset.delBk }, 'Booking cancelled & slot freed');
         return;
       }
+      const cancelBk = e.target.closest('[data-cancel-bk]');
+      if (cancelBk) {
+        const bk = data.bookings.find((b) => b.id === cancelBk.dataset.cancelBk);
+        if (bk) openCancelModal('booking', bk);
+        return;
+      }
+      const cancelQt = e.target.closest('[data-cancel-qt]');
+      if (cancelQt) {
+        const qt = (data.quotes || []).find((q) => q.id === cancelQt.dataset.cancelQt);
+        if (qt) openCancelModal('quote', qt);
+        return;
+      }
       const makeRc = e.target.closest('[data-make-rc]');
       if (makeRc) {
         const bkId = makeRc.dataset.makeRc;
@@ -2020,6 +2084,83 @@
       document.body.dataset.print = 'receipt';
       window.print();
     });
+
+    // ============ CANCEL & NOTIFY CUSTOMER MODAL ============
+    function buildCancelMessage(kind, item, reasonKey) {
+      const s = getSettings();
+      const r = CN_REASONS.find((x) => x.key === reasonKey) || CN_REASONS[0];
+      const svc = (item.service || 'your job').replace(/\s+in North & East London/i, '').trim();
+      const slotTxt = kind === 'booking'
+        ? (item.slot === 'multi' ? fmtRange(item.slot, item) : `${fmtDate(item.date)} · ${fmtRange(item.slot, item)}`)
+        : '';
+      const ref = kind === 'booking' ? `booking for ${svc} (${slotTxt})` : `quotation request for ${svc}`;
+      const loc = item.postcode ? ` at ${item.postcode}` : '';
+      return `Hi ${item.name || 'there'},\n\nThis is ${s.businessName} regarding your ${ref}${loc}.\n\nWe are writing to confirm that this ${kind === 'booking' ? 'booking' : 'quotation'} has been cancelled ${r.text}. If you would like to rearrange for another date or need any assistance, please reply here or call ${s.phone}.\n\nKind regards,\n${s.businessName}\n${s.website || 'www.tiletaptimber.co.uk'}`;
+    }
+
+    function renderCnReasons() {
+      const box = document.getElementById('cn-reasons');
+      box.innerHTML = CN_REASONS.map((r) => `<button type="button" class="cn-pill ${r.key === cnReason ? 'is-on' : ''}" data-cnr="${r.key}">${esc(r.label)}</button>`).join('');
+    }
+
+    function openCancelModal(kind, item) {
+      cnTarget = { kind, item };
+      cnReason = 'schedule';
+      document.getElementById('cn-title').textContent = kind === 'booking' ? 'Cancel Booking & Notify' : 'Cancel Quotation & Notify';
+      document.getElementById('cn-who').innerHTML = `<strong>${esc(item.name)}</strong> — ${esc(item.service || '')}<br/>Phone: ${esc(item.phone || '—')} · Email: ${esc(item.email || '—')} · Postcode: ${esc(item.postcode || '—')}`;
+      renderCnReasons();
+      document.getElementById('cn-msg').value = buildCancelMessage(kind, item, cnReason);
+      document.getElementById('cn-wa-btn').hidden = !item.phone;
+      document.getElementById('cn-sms-btn').hidden = !item.phone;
+      document.getElementById('cn-mail-btn').hidden = !item.email;
+      cnModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCancelModal() {
+      cnModal.hidden = true;
+      document.body.style.overflow = '';
+      cnTarget = null;
+    }
+
+    async function executeCancel(channel) {
+      if (!cnTarget) return;
+      const { kind, item } = cnTarget;
+      const msg = document.getElementById('cn-msg').value.trim();
+      const s = getSettings();
+
+      let ok;
+      if (kind === 'booking') {
+        ok = await adminAction({ action: 'delete-booking', id: item.id }, 'Booking cancelled & slot freed');
+      } else {
+        ok = await adminAction({ action: 'update-quote-status', id: item.id, status: 'cancelled' }, 'Quotation marked as Cancelled');
+      }
+      if (!ok) return;
+
+      closeCancelModal();
+      if (channel === 'wa' && item.phone) {
+        window.open(`https://wa.me/${toWaPhone(item.phone)}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      } else if (channel === 'sms' && item.phone) {
+        window.location.href = `sms:${encodeURIComponent(toE164Phone(item.phone))}?body=${encodeURIComponent(msg)}`;
+      } else if (channel === 'email' && item.email) {
+        const subj = `${s.businessName} — ${kind === 'booking' ? 'Booking' : 'Quotation'} Cancellation Confirmation`;
+        window.location.href = `mailto:${encodeURIComponent(item.email)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}`;
+      }
+    }
+
+    document.getElementById('cn-close').addEventListener('click', closeCancelModal);
+    cnModal.addEventListener('click', (e) => { if (e.target === cnModal) closeCancelModal(); });
+    document.getElementById('cn-reasons').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cnr]');
+      if (!btn || !cnTarget) return;
+      cnReason = btn.dataset.cnr;
+      renderCnReasons();
+      document.getElementById('cn-msg').value = buildCancelMessage(cnTarget.kind, cnTarget.item, cnReason);
+    });
+    document.getElementById('cn-wa-btn').addEventListener('click', () => executeCancel('wa'));
+    document.getElementById('cn-sms-btn').addEventListener('click', () => executeCancel('sms'));
+    document.getElementById('cn-mail-btn').addEventListener('click', () => executeCancel('email'));
+    document.getElementById('cn-only-btn').addEventListener('click', () => executeCancel('none'));
 
     if (pin) loadAdmin().catch(() => { sessionStorage.removeItem('ttt_admin_pin'); localStorage.removeItem('ttt_admin_pin'); pin = ''; });
   </script>
