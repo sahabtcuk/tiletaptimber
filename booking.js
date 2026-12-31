@@ -1239,14 +1239,11 @@
     initQuoteDropdowns();
     mountSection();
     mountInlineFormPickers();
-    refresh();
-    window.addEventListener('focus', refresh);
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') refresh();
-    });
-    setInterval(() => {
-      if (document.visibilityState === 'visible') refresh();
-    }, 30000);
+    // Only fetch live schedule on load if a booking calendar is actually visible on screen;
+    // hidden booking dropdowns fetch on-demand when the user clicks "Hire & Book Now".
+    if (document.querySelector('[data-booking-section]:not([hidden]), .bk-inline')) {
+      refresh();
+    }
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

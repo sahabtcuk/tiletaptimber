@@ -1,4 +1,6 @@
-// Vercel Serverless Function: Shared Live Booking Schedule (backed by private Vercel Blob)
+// Vercel Serverless Function: Shared Live Booking, Quotation & Invoice Store
+// Supports Private GitHub JSON Store (DATA_GH_TOKEN + DATA_GH_REPO — free, 5,000 req/hr)
+// or Private Vercel Blob Store (BLOB_READ_WRITE_TOKEN) as fallback.
 // Working hours: Every day 09:00 – 13:00 & 14:00 – 18:00 UK time (Europe/London), 1-hour gap 13:00 – 14:00
 // Supports: Morning (09:00–13:00), Afternoon (14:00–18:00), Full Day (09:00–18:00), and Multi-Day (2–5 consecutive full days).
 
@@ -6,10 +8,22 @@ const SLOTS = ['09:00', '14:00'];
 const normSlot = (s) => (s === '13:00' ? '14:00' : s);
 const BLOB_PATH = 'bookings.json';
 const API_VERSION = '12';
+const CACHE_TTL_MS = 60 * 1000;
+let memCache = { data: null, etag: null, at: 0 };
+
+function getGhConfig() {
+  const token = String(process.env.DATA_GH_TOKEN || '').trim();
+  const repo = String(process.env.DATA_GH_REPO || '').trim();
+  if (!token || !repo) return null;
+  return {
+    token,
+    url: `https://api.github.com/repos/${repo}/contents/${BLOB_PATH}`,
+  };
+}
 
 function getBlobConfig() {
   const token = process.env.BLOB_READ_WRITE_TOKEN;
-  if (!token) throw new Error('BLOB_READ_WRITE_TOKEN is not configured');
+  if (!token) throw new Error('Neither DATA_GH_TOKEN/DATA_GH_REPO nor BLOB_READ_WRITE_TOKEN is configured');
   const m = token.match(/^vercel_blob_rw_([a-zA-Z0-9]+)_/);
   if (!m) throw new Error('Invalid BLOB_READ_WRITE_TOKEN format');
   const storeId = m[1].toLowerCase();
@@ -17,6 +31,19 @@ function getBlobConfig() {
     token,
     readUrl: `https://${storeId}.private.blob.vercel-storage.com/${BLOB_PATH}?cache=0`,
     writeUrl: `https://blob.vercel-storage.com/?pathname=${encodeURIComponent(BLOB_PATH)}`,
+  };
+}
+
+function normalizeStore(raw) {
+  const src = raw && typeof raw === 'object' ? raw : {};
+  return {
+    bookings: Array.isArray(src.bookings) ? src.bookings : [],
+    blockedDays: Array.isArray(src.blockedDays) ? src.blockedDays : [],
+    blockedSlots: Array.isArray(src.blockedSlots) ? src.blockedSlots : [],
+    quotes: Array.isArray(src.quotes) ? src.quotes : [],
+    receipts: Array.isArray(src.receipts) ? src.receipts : [],
+    receiptSeq: Number.isInteger(src.receiptSeq) ? src.receiptSeq : 0,
+    settings: mergeSettings(src.settings),
   };
 }
 
@@ -82,7 +109,38 @@ function mergeSettings(raw) {
   return { ...DEFAULT_SETTINGS, ...(raw && typeof raw === 'object' ? raw : {}) };
 }
 
-async function readStore() {
+async function readStore(opts = {}) {
+  if (opts.allowCache && memCache.data && (Date.now() - memCache.at) < CACHE_TTL_MS) {
+    return { data: memCache.data, etag: memCache.etag };
+  }
+
+  const gh = getGhConfig();
+  if (gh) {
+    const res = await fetch(gh.url, {
+      headers: {
+        Authorization: `Bearer ${gh.token}`,
+        Accept: 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        'User-Agent': 'TileTapTimber-API',
+        'Cache-Control': 'no-cache',
+      },
+    });
+    if (res.status === 404) {
+      const empty = normalizeStore(null);
+      memCache = { data: empty, etag: null, at: Date.now() };
+      return { data: empty, etag: null };
+    }
+    if (!res.ok) {
+      throw new Error(`GitHub store read failed (${res.status})`);
+    }
+    const payload = await res.json();
+    const decoded = Buffer.from(String(payload.content || '').replace(/\n/g, ''), 'base64').toString('utf8');
+    const data = normalizeStore(decoded ? JSON.parse(decoded) : null);
+    const etag = payload.sha || null;
+    memCache = { data, etag, at: Date.now() };
+    return { data, etag };
+  }
+
   const { token, readUrl } = getBlobConfig();
   const res = await fetch(readUrl, {
     headers: {
@@ -92,29 +150,55 @@ async function readStore() {
     },
   });
   if (res.status === 404) {
-    return { data: { bookings: [], blockedDays: [], blockedSlots: [], quotes: [], receipts: [], receiptSeq: 0, settings: mergeSettings() }, etag: null };
+    const empty = normalizeStore(null);
+    memCache = { data: empty, etag: null, at: Date.now() };
+    return { data: empty, etag: null };
   }
   if (!res.ok) {
     throw new Error(`Blob read failed (${res.status})`);
   }
   const rawEtag = res.headers.get('etag');
   const etag = rawEtag ? rawEtag.replace(/^W\//, '') : null;
-  const raw = await res.json();
-  return {
-    data: {
-      bookings: Array.isArray(raw.bookings) ? raw.bookings : [],
-      blockedDays: Array.isArray(raw.blockedDays) ? raw.blockedDays : [],
-      blockedSlots: Array.isArray(raw.blockedSlots) ? raw.blockedSlots : [],
-      quotes: Array.isArray(raw.quotes) ? raw.quotes : [],
-      receipts: Array.isArray(raw.receipts) ? raw.receipts : [],
-      receiptSeq: Number.isInteger(raw.receiptSeq) ? raw.receiptSeq : 0,
-      settings: mergeSettings(raw.settings),
-    },
-    etag,
-  };
+  const data = normalizeStore(await res.json());
+  memCache = { data, etag, at: Date.now() };
+  return { data, etag };
 }
 
 async function writeStore(data, etag) {
+  const gh = getGhConfig();
+  if (gh) {
+    const body = {
+      message: 'Update TileTapTimber store',
+      content: Buffer.from(JSON.stringify(data, null, 2), 'utf8').toString('base64'),
+    };
+    if (etag) body.sha = etag;
+    const res = await fetch(gh.url, {
+      method: 'PUT',
+      headers: {
+        Authorization: `Bearer ${gh.token}`,
+        Accept: 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        'User-Agent': 'TileTapTimber-API',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(body),
+    });
+    if (res.status === 409 || res.status === 422) {
+      memCache = { data: null, etag: null, at: 0 };
+      const err = new Error('CONCURRENT_MODIFICATION');
+      err.code = 412;
+      throw err;
+    }
+    if (!res.ok) {
+      const txt = await res.text();
+      throw new Error(`GitHub store write failed (${res.status}): ${txt}`);
+    }
+    const json = await res.json();
+    const newSha = (json && json.content && json.content.sha) || null;
+    memCache = { data: normalizeStore(data), etag: newSha, at: Date.now() };
+    return json;
+  }
+
   const { token, writeUrl } = getBlobConfig();
   const headers = {
     Authorization: `Bearer ${token}`,
@@ -132,6 +216,7 @@ async function writeStore(data, etag) {
     body: JSON.stringify(data),
   });
   if (res.status === 412) {
+    memCache = { data: null, etag: null, at: 0 };
     const err = new Error('CONCURRENT_MODIFICATION');
     err.code = 412;
     throw err;
@@ -140,7 +225,9 @@ async function writeStore(data, etag) {
     const txt = await res.text();
     throw new Error(`Blob write failed (${res.status}): ${txt}`);
   }
-  return res.json();
+  const out = await res.json();
+  memCache = { data: normalizeStore(data), etag: null, at: Date.now() };
+  return out;
 }
 
 function toPublicAvailability(store, now) {
@@ -225,11 +312,11 @@ module.exports = async function handler(req, res) {
 
   try {
     if (req.method === 'GET') {
-      const { data } = await readStore();
       if (isAdminReq) {
         if (!checkAdmin(req)) {
           return res.status(401).json({ error: 'Invalid admin PIN' });
         }
+        const { data } = await readStore({ allowCache: false });
         const sortedBookings = [...data.bookings].sort((a, b) =>
           `${a.date} ${a.slot}`.localeCompare(`${b.date} ${b.slot}`)
         );
@@ -241,6 +328,7 @@ module.exports = async function handler(req, res) {
           settings: mergeSettings(data.settings),
         });
       }
+      const { data } = await readStore({ allowCache: true });
       return res.status(200).json(toPublicAvailability(data, now));
     }
 
