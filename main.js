@@ -15,6 +15,7 @@
         phone: data.phone || "",
         email: data.email || "",
         postcode: data.postcode || "",
+        address: data.address || "",
         message: data.message || "",
         page: location.pathname,
       }),
@@ -288,7 +289,7 @@
     toast.className = "toast";
     toast.setAttribute("role", "status");
     toast.innerHTML = '<span class="toast__tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
-      + `<span><strong>Thanks${first}! Your request has been sent.</strong><br>We'll get back to you within 30 minutes.</span>`;
+      + `<span><strong>Thanks${first}! Your request has been sent.</strong><br>We'll be in touch soon.</span>`;
     document.body.appendChild(toast);
     requestAnimationFrame(() => toast.classList.add("is-in"));
     setTimeout(() => { toast.classList.remove("is-in"); setTimeout(() => toast.remove(), 500); }, 6000);
@@ -363,7 +364,7 @@
       <div class="qm__done">
         <span class="qm__tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <h2 class="qm__title" id="qm-title">Thanks${qDetails.name ? ", " + esc(qDetails.name.split(" ")[0]) : ""}!</h2>
-        <p class="qm__lead">${qDetails._bookedLabel ? `Your slot for <strong>${esc(qDetails._bookedLabel)}</strong> is reserved. ` : ""}We have your request for ${esc(qService.toLowerCase())}. We'll get back to you within 30 minutes.</p>
+        <p class="qm__lead">${qDetails._bookedLabel ? `Your slot for <strong>${esc(qDetails._bookedLabel)}</strong> is reserved. ` : ""}We have your request for ${esc(qService.toLowerCase())}. We'll be in touch soon.</p>
         <button type="button" class="btn btn--primary" data-qm-close-done><span class="btn__label">Done</span></button>
       </div>`;
       qmBody.querySelector("[data-qm-close-done]").addEventListener("click", closeQuote);
@@ -380,6 +381,19 @@
           ${field("name", "text", "Full Name", true, "name")}
           ${field("phone", "tel", "Phone Number", true, "tel")}
           ${field("postcode", "text", "Your postcode / area", true, "postal-code")}
+          <div class="field field--addr">
+            <div class="field__loc-row">
+              <label class="field__addr-in">
+                <input type="text" name="address" placeholder=" " autocomplete="street-address" value="${esc(qDetails.address || "")}" />
+                <span class="field__label">Full Address <small>(optional)</small></span>
+              </label>
+              <button type="button" class="loc-btn" data-use-location>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>
+                <span>Use My Location</span>
+              </button>
+            </div>
+            <p class="loc-note" data-loc-note hidden></p>
+          </div>
           ${field("email", "email", "Email", false, "email")}
           <label class="field field--area">
             <textarea name="message" rows="2" placeholder=" ">${esc(qDetails.message || "")}</textarea>
@@ -452,6 +466,7 @@
           phone: qDetails.phone,
           email: qDetails.email,
           postcode: qDetails.postcode,
+          address: qDetails.address || "",
           message: qDetails.message,
         }).then(() => {
           const range = window.TTTBooking.formatSlotRange(fd.booking_slot, fd.booking_date, bDays);
@@ -688,17 +703,28 @@
     const status = form.querySelector(".form__status");
     const submit = form.querySelector(".form__submit");
     const fields = form.querySelectorAll("input[required]:not([type=radio])");
+    const emailField = form.querySelector('input[name="email"]');
     const check = (input) => {
       const ok = input.checkValidity() && input.value.trim() !== "";
       input.closest(".field").classList.toggle("is-invalid", !ok);
       return ok;
     };
+    const checkOptEmail = () => {
+      if (!emailField || emailField.hasAttribute("required")) return true;
+      const ok = !emailField.value.trim() || emailField.checkValidity();
+      const fld = emailField.closest(".field");
+      if (fld) fld.classList.toggle("is-invalid", !ok);
+      return ok;
+    };
     fields.forEach((i) => i.addEventListener("input", () => i.closest(".field").classList.contains("is-invalid") && check(i)));
+    if (emailField && !emailField.hasAttribute("required")) {
+      emailField.addEventListener("input", () => emailField.closest(".field")?.classList.contains("is-invalid") && checkOptEmail());
+    }
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const pickOk = !svcPick || svcPick._radios.some((r) => r.checked);
       if (svcPick) svcPick.classList.toggle("is-invalid", !pickOk);
-      const allOk = [...fields].map(check).every(Boolean) && pickOk;
+      const allOk = [...fields].map(check).every(Boolean) && checkOptEmail() && pickOk;
       status.className = "form__status";
       if (!allOk) {
         status.textContent = "Please fill in the highlighted fields.";
@@ -721,6 +747,7 @@
             phone: data.phone,
             email: data.email,
             postcode: data.postcode,
+            address: data.address || "",
             message: [data.tv_size ? `TV Size: ${data.tv_size}` : "", data.message || ""].filter(Boolean).join(" · "),
           }).then(() => {
             data.booking_time = window.TTTBooking.formatSlotRange(data.booking_slot, data.booking_date, bDays);
@@ -731,11 +758,13 @@
         .then(() => (hasSlot ? sendLead(data).catch(() => {}) : sendLead(data)))
         .then(() => {
           status.textContent = hasSlot
-            ? `Slot booked for ${data.booking_date} (${data.booking_time})! We'll get back to you within 30 minutes.`
-            : "Thanks! Your request has been sent. We'll get back to you within 30 minutes.";
+            ? `Slot booked for ${data.booking_date} (${data.booking_time})! We'll be in touch soon.`
+            : "Thanks! Your request has been sent. We'll be in touch soon.";
           status.classList.add("is-ok");
           celebrate(data.name);
           form.reset();
+          const locNote = form.querySelector("[data-loc-note]");
+          if (locNote) { locNote.hidden = true; locNote.textContent = ""; }
         })
         .catch((err) => {
           if (err && err.status === 409) {

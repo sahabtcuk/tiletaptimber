@@ -205,6 +205,7 @@
         phone: payload.phone,
         email: payload.email || '',
         postcode: payload.postcode || '',
+        address: payload.address || '',
         message: payload.message || '',
         page: location.pathname,
       }),
@@ -237,6 +238,7 @@
         phone: payload.phone,
         email: payload.email || '',
         postcode: payload.postcode || '',
+        address: payload.address || '',
         message: payload.message || '',
       }),
     }).catch(() => {});
@@ -297,7 +299,19 @@
             <input class="bk__input" type="text" name="name" required placeholder="Your name*" autocomplete="name" />
             <input class="bk__input" type="tel" name="phone" required placeholder="Phone / WhatsApp*" autocomplete="tel" />
             <input class="bk__input" type="text" name="postcode" required placeholder="Postcode (e.g. IG1)*" autocomplete="postal-code" />
-            <select class="bk__select" name="service" aria-label="Service">
+            <input class="bk__input" type="email" name="email" placeholder="Email (optional)" autocomplete="email" />
+            <div class="bk__addr-wrap">
+              <div class="bk__addr-head">
+                <span class="bk__addr-lbl">Full Address <small style="font-weight:400;opacity:.7;">(house/flat no., street)</small></span>
+                <button type="button" class="loc-btn" data-use-location>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>
+                  <span>Use My Location</span>
+                </button>
+              </div>
+              <input class="bk__input" type="text" name="address" placeholder="e.g. 14 High Street, Ilford" autocomplete="street-address" />
+              <p class="loc-note" data-loc-note hidden></p>
+            </div>
+            <select class="bk__select bk__in-full" name="service" aria-label="Service">
               ${SERVICES.map((s) => `<option value="${esc(s)}"${s === pageSvc ? ' selected' : ''}>${esc(s)}</option>`).join('')}
             </select>
             ${isTvPage ? `<input class="bk__input bk__in-full" type="text" name="tv_size" required placeholder="TV size in inches (e.g. 55&quot;, 65&quot;)*" />` : ''}
@@ -512,6 +526,12 @@
         msgEl.classList.add('is-error');
         return;
       }
+      const emInput = formEl.querySelector('input[name="email"]');
+      if (emInput && emInput.value.trim() && !emInput.checkValidity()) {
+        msgEl.textContent = 'Please enter a valid email address (or leave it blank).';
+        msgEl.classList.add('is-error');
+        return;
+      }
       if (isTvPage && !fd.tv_size?.trim()) {
         msgEl.textContent = 'Please enter your TV size in inches (e.g. 55").';
         msgEl.classList.add('is-error');
@@ -528,6 +548,8 @@
       const extras = [tvSizeClean ? `${tvSizeClean.replace(/["”]+$/, '')}" TV` : '', state.selectedOption].filter(Boolean);
       const fullSvc = extras.length ? `${baseSvc} (${extras.join(' · ')})` : baseSvc;
       const fullMsg = [tvSizeClean ? `TV Size: ${tvSizeClean}` : '', (fd.message || '').trim()].filter(Boolean).join(' · ');
+      const addrClean = (fd.address || '').trim();
+      const emailClean = (fd.email || '').trim();
 
       try {
         await reserveSlot({
@@ -537,7 +559,9 @@
           service: fullSvc,
           name: fd.name.trim(),
           phone: fd.phone.trim(),
+          email: emailClean,
           postcode: fd.postcode.trim(),
+          address: addrClean,
           message: fullMsg,
         });
 
@@ -548,20 +572,25 @@
           service: fullSvc,
           name: fd.name.trim(),
           phone: fd.phone.trim(),
+          email: emailClean,
           postcode: fd.postcode.trim(),
+          address: addrClean,
           message: fullMsg,
         });
 
         state.selectedSlot = '';
         state.multiExpanded = false;
         formEl.reset();
+        const locNote = formEl.querySelector('[data-loc-note]');
+        if (locNote) { locNote.hidden = true; locNote.textContent = ''; }
         if (svcSelect && pageSvc) svcSelect.value = pageSvc;
         msgEl.textContent = '';
         const rangeNice = bookedSlot === 'multi'
           ? formatSlotRange('multi', bookedDate, bookedDays)
           : `${formatNiceDate(bookedDate)} · ${formatSlotRange(bookedSlot)}`;
+        const locSummary = addrClean ? `${addrClean}, ${fd.postcode.trim()}` : fd.postcode.trim();
         const waText = encodeURIComponent(
-          `Hi, I booked ${rangeNice} for ${fullSvc} at ${fd.postcode.trim()}. Name: ${fd.name.trim()}`
+          `Hi, I booked ${rangeNice} for ${fullSvc} at ${locSummary}. Name: ${fd.name.trim()}`
         );
         const curSlug = document.body.getAttribute('data-svc') || '';
         const otherCards = UPSELL_SVCS.filter((s) => s.slug !== curSlug)
@@ -1153,20 +1182,42 @@
         if (wrap) wrap.classList.toggle('is-invalid', !ok);
         return ok;
       };
+      const emailInp = form.querySelector('input[name="email"]');
+      const checkOptEmail = () => {
+        if (!emailInp) return true;
+        const ok = !emailInp.value.trim() || emailInp.checkValidity();
+        const wrap = emailInp.closest('.qd-field');
+        if (wrap) wrap.classList.toggle('is-invalid', !ok);
+        return ok;
+      };
       reqInputs.forEach((inp) => {
         inp.addEventListener('input', () => {
           const wrap = inp.closest('.qd-field');
           if (wrap && wrap.classList.contains('is-invalid')) checkInput(inp);
         });
       });
+      if (emailInp) {
+        emailInp.addEventListener('input', () => {
+          const wrap = emailInp.closest('.qd-field');
+          if (wrap && wrap.classList.contains('is-invalid')) checkOptEmail();
+        });
+      }
 
       form.addEventListener('submit', (e) => {
         e.preventDefault();
         const allOk = reqInputs.map(checkInput).every(Boolean);
+        const emailOk = checkOptEmail();
         if (status) status.className = 'form__status qd-status';
         if (!allOk) {
           if (status) {
-            status.textContent = 'Please fill in Name, Phone, Email and Postcode.';
+            status.textContent = 'Please fill in Name, Phone and Postcode.';
+            status.classList.add('is-error');
+          }
+          return;
+        }
+        if (!emailOk) {
+          if (status) {
+            status.textContent = 'Please enter a valid email address (or leave it blank).';
             status.classList.add('is-error');
           }
           return;
@@ -1190,6 +1241,7 @@
             phone: data.phone || '',
             email: data.email || '',
             postcode: data.postcode || '',
+            address: data.address || '',
             message: data.message || '',
             page: location.pathname,
           }),
@@ -1212,10 +1264,12 @@
           .then(([qRes, wRes]) => {
             if (!qRes.ok && !wRes.success) throw new Error('Send failed');
             if (status) {
-              status.textContent = "Thanks! Your free quote request has been sent. We'll get back to you within 30 minutes.";
+              status.textContent = "Thanks! Your free quote request has been sent. We'll be in touch soon.";
               status.classList.add('is-ok');
             }
             form.reset();
+            const locNote = form.querySelector('[data-loc-note]');
+            if (locNote) { locNote.hidden = true; locNote.textContent = ''; }
           })
           .catch(() => {
             if (status) {
@@ -1233,7 +1287,107 @@
     });
   }
 
+  /* =========================================================
+     Shared "Use My Location" GPS + UK Reverse Geocode Helper
+     ========================================================= */
+  function initLocationButtons() {
+    if (window.__tttLocBound) return;
+    window.__tttLocBound = true;
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-use-location]');
+      if (!btn || btn.disabled) return;
+      e.preventDefault();
+      const form = btn.closest('form') || document;
+      const addrEl = form.querySelector('input[name="address"]');
+      const pcEl = form.querySelector('input[name="postcode"]');
+      const noteEl = form.querySelector('[data-loc-note]');
+      const labelSpan = btn.querySelector('span');
+      const origLabel = labelSpan ? labelSpan.textContent : 'Use My Location';
+
+      const setNote = (text, cls) => {
+        if (!noteEl) return;
+        noteEl.textContent = text;
+        noteEl.className = `loc-note${cls ? ' ' + cls : ''}`;
+        noteEl.hidden = !text;
+      };
+
+      if (!navigator.geolocation) {
+        setNote('Location is not supported by your browser — please type your address.', 'is-err');
+        return;
+      }
+
+      btn.disabled = true;
+      if (labelSpan) labelSpan.textContent = 'Locating…';
+      setNote('Detecting your current location…', '');
+
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          try {
+            const { latitude: lat, longitude: lon } = pos.coords;
+            const [pcRes, nomRes] = await Promise.all([
+              fetch(`https://api.postcodes.io/postcodes?lon=${encodeURIComponent(lon)}&lat=${encodeURIComponent(lat)}&limit=1`)
+                .then((r) => (r.ok ? r.json() : null))
+                .catch(() => null),
+              fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&addressdetails=1`, {
+                headers: { Accept: 'application/json' },
+              })
+                .then((r) => (r.ok ? r.json() : null))
+                .catch(() => null),
+            ]);
+
+            const pcHit = pcRes && Array.isArray(pcRes.result) && pcRes.result[0] ? pcRes.result[0] : null;
+            const a = (nomRes && nomRes.address) || {};
+            const postcode = (pcHit && pcHit.postcode) || a.postcode || '';
+
+            const line1 = [a.house_number, a.road || a.pedestrian || a.footway || a.residential].filter(Boolean).join(' ').trim();
+            const area = a.suburb || a.neighbourhood || a.quarter || a.village || a.town || '';
+            const city = a.city || a.county || (pcHit && pcHit.admin_district) || '';
+            const parts = [];
+            for (const p of [line1, area, city]) {
+              if (!p) continue;
+              if (!parts.some((x) => x.toLowerCase() === p.toLowerCase())) parts.push(p);
+            }
+            const fullAddr = parts.join(', ') || (nomRes && nomRes.display_name ? nomRes.display_name.split(',').slice(0, 3).join(',').trim() : '');
+
+            if (pcEl && postcode) {
+              pcEl.value = postcode;
+              pcEl.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+            if (addrEl && (fullAddr || postcode)) {
+              addrEl.value = fullAddr || postcode;
+              addrEl.dispatchEvent(new Event('input', { bubbles: true }));
+              addrEl.focus();
+            }
+
+            if (fullAddr || postcode) {
+              setNote('Location filled — please check or add your house/flat number above.', 'is-ok');
+            } else {
+              setNote('Could not read street address — please type it manually.', 'is-err');
+            }
+          } catch {
+            setNote('Could not look up your address — please type it manually.', 'is-err');
+          } finally {
+            btn.disabled = false;
+            if (labelSpan) labelSpan.textContent = origLabel;
+          }
+        },
+        (err) => {
+          btn.disabled = false;
+          if (labelSpan) labelSpan.textContent = origLabel;
+          if (err && err.code === 1) {
+            setNote('Location access was denied — please type your address manually.', 'is-err');
+          } else {
+            setNote('Could not detect your location — please type your address manually.', 'is-err');
+          }
+        },
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 }
+      );
+    });
+  }
+
   const boot = () => {
+    initLocationButtons();
     initServiceGalleries();
     initRealWorkLightbox();
     initQuoteDropdowns();

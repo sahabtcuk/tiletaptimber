@@ -952,6 +952,40 @@ a.cinfo__card:hover .cinfo__value { background-size: 100% 1px; }
 .opt input:focus-visible ~ i { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 50%; }
 .field--area { height: 100px; }
 
+.field--addr { padding: 14px 0 12px; }
+.field__loc-row { display: flex; align-items: flex-end; gap: 10px; }
+.field__addr-in { position: relative; flex: 1; min-width: 0; display: block; padding-top: 2px; }
+.field__addr-in .field__label { top: 2px; }
+.field__addr-in input:focus ~ .field__label,
+.field__addr-in input:not(:placeholder-shown) ~ .field__label { transform: translateY(-13px) scale(0.72); color: rgba(0, 0, 0, 0.45); }
+.loc-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(2, 2, 2, 0.14);
+  background: #141414;
+  color: #fff;
+  font: 600 12px/1.2 var(--satoshi), "Inter", sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s, transform 0.15s, opacity 0.18s;
+}
+.loc-btn:hover { background: #2c2c2c; }
+.loc-btn:active { transform: scale(0.97); }
+.loc-btn:disabled { opacity: 0.65; cursor: wait; }
+.loc-btn svg { width: 13px; height: 13px; fill: none; stroke: var(--yellow); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.loc-note { margin: 6px 0 0; font-size: 12px; line-height: 1.4; color: rgba(2, 2, 2, 0.62); }
+.loc-note[hidden] { display: none; }
+.loc-note.is-ok { color: #15803d; font-weight: 500; }
+.loc-note.is-err { color: #c62828; font-weight: 500; }
+@media (max-width: 480px) {
+  .field__loc-row { flex-wrap: wrap; gap: 8px; }
+  .field__addr-in { flex: 1 1 100%; }
+}
+
 .form__submit.is-loading { pointer-events: none; opacity: 0.8; }
 .form__note { margin-top: -20px; font-size: 14px; line-height: 1.6; color: rgba(2, 2, 2, 0.6); }
 .form__status { margin-top: -16px; min-height: 1.6em; font-size: 14px; line-height: 1.6; color: rgba(0, 0, 0, 0.6); }

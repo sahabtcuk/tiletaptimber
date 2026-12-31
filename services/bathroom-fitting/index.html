@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=60" />
-  <link rel="stylesheet" href="/service.css?v=25" />
-  <link rel="stylesheet" href="/booking.css?v=7" />
+  <link rel="stylesheet" href="/styles.css?v=61" />
+  <link rel="stylesheet" href="/service.css?v=27" />
+  <link rel="stylesheet" href="/booking.css?v=8" />
 </head>
 <body data-svc="bathroom-fitting">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -270,7 +270,7 @@
                   <div>
                     <span class="qd-kicker">FREE SURVEY &amp; WRITTEN QUOTE</span>
                     <h3 class="qd-title">Request Your Bathroom Quote</h3>
-                    <p class="qd-sub">Fill in your details below — no obligation, we usually reply within 30 minutes.</p>
+                    <p class="qd-sub">Fill in your details below — free and no obligation.</p>
                   </div>
                   <button type="button" class="qd-close" data-close-quote="bathroom-quote-drop" aria-label="Close quote form">&times;</button>
                 </div>
@@ -297,13 +297,25 @@
                     <input type="tel" name="phone" required placeholder="e.g. 07..." autocomplete="tel" />
                   </label>
                   <label class="qd-field">
-                    <span>Email <em>*</em></span>
-                    <input type="email" name="email" required placeholder="e.g. name@email.com" autocomplete="email" />
+                    <span>Email <small>(optional)</small></span>
+                    <input type="email" name="email" placeholder="e.g. name@email.com" autocomplete="email" />
                   </label>
                   <label class="qd-field">
                     <span>Postcode / Area <em>*</em></span>
                     <input type="text" name="postcode" required placeholder="e.g. N18, IG1, E15" autocomplete="postal-code" />
                   </label>
+                </div>
+
+                <div class="qd-field qd-field--full">
+                  <div class="qd-addr-head">
+                    <span>Full Address <small>(house/flat no., street — optional)</small></span>
+                    <button type="button" class="loc-btn" data-use-location>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>
+                      <span>Use My Location</span>
+                    </button>
+                  </div>
+                  <input type="text" name="address" placeholder="e.g. 14 High Street, Ilford" autocomplete="street-address" />
+                  <p class="loc-note" data-loc-note hidden></p>
                 </div>
 
                 <label class="qd-field qd-field--full">
@@ -783,7 +795,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="/main.js?v=38"></script>
-  <script src="/booking.js?v=21" defer></script>
+  <script src="/main.js?v=39"></script>
+  <script src="/booking.js?v=22" defer></script>
 </body>
 </html>

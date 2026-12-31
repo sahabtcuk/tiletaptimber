@@ -1459,6 +1459,9 @@
 .qd-field input:focus,
 .qd-field textarea:focus { border-color: #141414; background: #fff; }
 .qd-field.is-invalid input { border-color: #d9381e; background: #fff6f5; }
+.qd-addr-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.qd-addr-head > span { font-size: 13px; font-weight: 600; color: var(--ink); }
+.qd-addr-head > span small { font-weight: 400; color: var(--ink-60); }
 .qd-field textarea { resize: vertical; min-height: 82px; }
 .qd-foot {
   display: flex;

@@ -908,9 +908,10 @@
           const wa = `https://wa.me/${toWaPhone(bk.phone)}`;
           const spanNote = bk.slot === 'multi' ? ` · ${bk.days} Days` : bk.slot === 'full' ? ' · Full Day' : '';
           const existingRc = data.receipts.find((r) => r.bookingId === bk.id);
+          const addrInline = bk.address ? `<br/>${esc(bk.address)}` : '';
           return `<div class="slot is-booked">
             <div class="slot__time">${fmtRange(slot)}${spanNote}</div>
-            <div class="slot__meta"><strong>${esc(bk.name)}</strong><br/>${esc(bk.service)} · ${esc(bk.postcode)}<br/>${esc(bk.phone)}</div>
+            <div class="slot__meta"><strong>${esc(bk.name)}</strong><br/>${esc(bk.service)} · ${esc(bk.postcode)}${addrInline}<br/>${esc(bk.phone)}</div>
             <div class="slot__actions">
               <button type="button" class="mini" style="background:#eef92c;color:#020202;" data-make-rc="${esc(bk.id)}">${existingRc ? 'Invoice ✓' : 'Invoice'}</button>
               <a class="mini" style="background:#25d366;color:#052e16;" href="${wa}" target="_blank" rel="noopener">WA</a>
@@ -931,6 +932,15 @@
           <div class="slot__actions"><button type="button" class="mini" style="background:#fff;color:#c62828;" data-toggle-slot="${slot}">Block Slot</button></div>
         </div>`;
       }).join('');
+    }
+
+    function fmtCustomerAddr(item) {
+      const a = item && item.address ? String(item.address).trim() : '';
+      const p = item && item.postcode ? String(item.postcode).trim() : '';
+      if (a && p) {
+        return a.toLowerCase().includes(p.toLowerCase()) ? a : `${a}\n${p}`;
+      }
+      return a || p || '';
     }
 
     function renderBookings() {
@@ -955,6 +965,7 @@
             ${existingRc ? `<span class="badge ${existingRc.status === 'paid' ? 'badge--paid' : 'badge--due'}" style="margin-left:6px;">${esc(existingRc.receiptNo)} · ${fmtMoney(existingRc.total)}</span>` : ''}
             <h3>${esc(b.name)} — ${esc(b.service)}</h3>
             <p><strong>Phone:</strong> <a href="tel:${esc(b.phone)}">${esc(b.phone)}</a> · <strong>Postcode:</strong> ${esc(b.postcode || '—')}</p>
+            ${b.address ? `<p><strong>Address:</strong> ${esc(b.address)}</p>` : ''}
             ${b.email ? `<p><strong>Email:</strong> ${esc(b.email)}</p>` : ''}
             ${b.message ? `<p><strong>Note:</strong> ${esc(b.message)}</p>` : ''}
           </div>
@@ -987,7 +998,7 @@
         const st = q.status || 'new';
         if (qtFilter !== 'all' && st !== qtFilter) return false;
         if (!term) return true;
-        const hay = `${q.name || ''} ${q.phone || ''} ${q.email || ''} ${q.postcode || ''} ${q.service || ''} ${q.jobType || ''} ${q.message || ''}`.toLowerCase();
+        const hay = `${q.name || ''} ${q.phone || ''} ${q.email || ''} ${q.postcode || ''} ${q.address || ''} ${q.service || ''} ${q.jobType || ''} ${q.message || ''}`.toLowerCase();
         return hay.includes(term);
       });
 
@@ -1023,6 +1034,7 @@
             </div>
             <h3>${esc(q.name)} — ${esc(q.service || 'Free Quote')}</h3>
             <p><strong>Phone:</strong> <a href="tel:${esc(q.phone)}">${esc(q.phone || '—')}</a> · <strong>Postcode:</strong> ${esc(q.postcode || '—')}</p>
+            ${q.address ? `<p><strong>Address:</strong> ${esc(q.address)}</p>` : ''}
             ${q.email ? `<p><strong>Email:</strong> <a href="mailto:${esc(q.email)}">${esc(q.email)}</a></p>` : ''}
             ${q.message ? `<p class="qt-msg">${esc(q.message)}</p>` : ''}
           </div>
@@ -1250,7 +1262,7 @@
         document.getElementById('rc-name').value = b.name || '';
         document.getElementById('rc-phone').value = b.phone || '';
         document.getElementById('rc-email').value = b.email || '';
-        document.getElementById('rc-addr').value = b.postcode || '';
+        document.getElementById('rc-addr').value = fmtCustomerAddr(b);
         document.getElementById('rc-site').value = '';
         document.getElementById('rc-date').value = data.serverDate;
         document.getElementById('rc-due').value = data.serverDate;
@@ -1266,7 +1278,7 @@
         document.getElementById('rc-name').value = q.name || '';
         document.getElementById('rc-phone').value = q.phone || '';
         document.getElementById('rc-email').value = q.email || '';
-        document.getElementById('rc-addr').value = q.postcode || '';
+        document.getElementById('rc-addr').value = fmtCustomerAddr(q);
         document.getElementById('rc-site').value = '';
         document.getElementById('rc-date').value = data.serverDate;
         document.getElementById('rc-due').value = addDays(data.serverDate, 7);
@@ -2107,7 +2119,7 @@
       cnTarget = { kind, item };
       cnReason = 'schedule';
       document.getElementById('cn-title').textContent = kind === 'booking' ? 'Cancel Booking & Notify' : 'Cancel Quotation & Notify';
-      document.getElementById('cn-who').innerHTML = `<strong>${esc(item.name)}</strong> — ${esc(item.service || '')}<br/>Phone: ${esc(item.phone || '—')} · Email: ${esc(item.email || '—')} · Postcode: ${esc(item.postcode || '—')}`;
+      document.getElementById('cn-who').innerHTML = `<strong>${esc(item.name)}</strong> — ${esc(item.service || '')}<br/>Phone: ${esc(item.phone || '—')} · Email: ${esc(item.email || '—')} · Postcode: ${esc(item.postcode || '—')}${item.address ? `<br/>Address: ${esc(item.address)}` : ''}`;
       renderCnReasons();
       document.getElementById('cn-msg').value = buildCancelMessage(kind, item, cnReason);
       document.getElementById('cn-wa-btn').hidden = !item.phone;

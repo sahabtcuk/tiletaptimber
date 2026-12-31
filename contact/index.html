@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=60" />
-  <link rel="stylesheet" href="/service.css?v=24" />
-  <link rel="stylesheet" href="/booking.css?v=7" />
+  <link rel="stylesheet" href="/styles.css?v=61" />
+  <link rel="stylesheet" href="/service.css?v=27" />
+  <link rel="stylesheet" href="/booking.css?v=8" />
 </head>
 <body data-svc="contact">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -216,7 +216,7 @@
           <div class="sh__head">
             <span class="badge" data-reveal><span class="badge__t">North &amp; East London Specialists</span></span>
             <h1 class="hero__title sh__title" data-split>Contact Us</h1>
-            <p class="sh__sub" data-reveal>Call, WhatsApp or email us, or fill in the form. We cover Edmonton, Enfield, Tottenham, Ilford, Hackney, Stratford and across North &amp; East London, and we typically reply within 30 minutes during working hours.</p>
+            <p class="sh__sub" data-reveal>Call, WhatsApp or email us, or fill in the form. We cover Edmonton, Enfield, Tottenham, Ilford, Hackney, Stratford and across North &amp; East London.</p>
           </div>
         <form class="form fqx-form" id="contact" data-form novalidate>
           <div class="form__intro">
@@ -229,8 +229,8 @@
               <span class="field__label">Full Name<em>*</em></span>
             </label>
             <label class="field">
-              <input type="email" name="email" required placeholder=" " autocomplete="email" />
-              <span class="field__label">Email<em>*</em></span>
+              <input type="email" name="email" placeholder=" " autocomplete="email" />
+              <span class="field__label">Email <small>(optional)</small></span>
             </label>
             <label class="field">
               <input type="tel" name="phone" required placeholder=" " autocomplete="tel" />
@@ -240,6 +240,19 @@
               <input type="text" name="postcode" required placeholder=" " autocomplete="postal-code" />
               <span class="field__label">Your postcode / area<em>*</em></span>
             </label>
+            <div class="field field--addr">
+              <div class="field__loc-row">
+                <label class="field__addr-in">
+                  <input type="text" name="address" placeholder=" " autocomplete="street-address" />
+                  <span class="field__label">Full Address <small>(optional)</small></span>
+                </label>
+                <button type="button" class="loc-btn" data-use-location>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>
+                  <span>Use My Location</span>
+                </button>
+              </div>
+              <p class="loc-note" data-loc-note hidden></p>
+            </div>
             <fieldset class="field svc-pick" data-svc-pick>
               <legend class="sr-only">What service are you interested in?</legend>
               <button type="button" class="svc-pick__toggle" aria-expanded="false">
@@ -281,7 +294,7 @@
             </label>
           </div>
           <button type="submit" class="btn btn--primary form__submit" data-magnetic><span class="btn__label">Submit</span></button>
-          <p class="form__note">No obligation. We typically respond within 30 minutes (working hours).</p>
+          <p class="form__note">Free and no obligation. We'll be in touch soon.</p>
           <p class="form__status" role="status" aria-live="polite"></p>
         </form>
         <ul class="cinfo cinfo--hero" data-reveal>
@@ -341,7 +354,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="/main.js?v=38"></script>
-  <script src="/booking.js?v=21" defer></script>
+  <script src="/main.js?v=39"></script>
+  <script src="/booking.js?v=22" defer></script>
 </body>
 </html>

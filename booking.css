@@ -340,6 +340,24 @@
   gap: 8px;
 }
 .bk__in-full { grid-column: 1 / -1; }
+.bk__addr-wrap {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bk__addr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.bk__addr-lbl {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-72);
+}
 
 .bk__input,
 .bk__select {

@@ -524,6 +524,7 @@ module.exports = async function handler(req, res) {
         const phone = cleanStr(body.phone, 40);
         const email = cleanStr(body.email, 120);
         const postcode = cleanStr(body.postcode, 40);
+        const address = cleanStr(body.address, 240);
         const service = cleanStr(body.service, 140) || 'Free Quote Request';
         const jobType = cleanStr(body.jobType, 120);
         const message = cleanStr(body.message, 1000);
@@ -546,6 +547,7 @@ module.exports = async function handler(req, res) {
             phone,
             email,
             postcode,
+            address,
             message,
             page,
           };
@@ -569,6 +571,7 @@ module.exports = async function handler(req, res) {
       const phone = cleanStr(body.phone, 40);
       const email = cleanStr(body.email, 120);
       const postcode = cleanStr(body.postcode, 30);
+      const address = cleanStr(body.address, 240);
       const service = cleanStr(body.service, 120) || 'General Inquiry';
       const message = cleanStr(body.message, 800);
       const page = cleanStr(body.page, 120) || '/';
@@ -650,6 +653,7 @@ module.exports = async function handler(req, res) {
           phone,
           email,
           postcode,
+          address,
           message,
           page,
         };
