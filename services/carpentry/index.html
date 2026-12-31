@@ -155,7 +155,7 @@
       <a href="/contact" class="nav__link">Contact Us</a>
     </nav>
     <div class="nav__cta">
-      <a href="#carpentry-book-box" class="btn btn--primary btn--sm" data-open-booking-drop="carpentry-book-box" data-magnetic><span class="btn__label">Hire &amp; Book Now</span></a>
+      <a href="#pricing" class="btn btn--primary btn--sm" data-open-quote-drop="carpentry-quote-drop" data-magnetic><span class="btn__label">Get Free Quote</span></a>
       <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-burger>
         <span></span><span></span>
       </button>
@@ -200,7 +200,7 @@
 
   <!-- ============ MOBILE ACTION BAR ============ -->
   <div class="actionbar" data-actionbar>
-    <a href="#carpentry-book-box" class="btn btn--primary actionbar__main" data-open-booking-drop="carpentry-book-box"><span class="btn__label">Hire &amp; Book Now</span></a>
+    <a href="#pricing" class="btn btn--primary actionbar__main" data-open-quote-drop="carpentry-quote-drop"><span class="btn__label">Get Free Quote</span></a>
     <a href="https://wa.me/447438709790" target="_blank" rel="noopener" class="btn btn--secondary actionbar__icon" aria-label="Chat on WhatsApp"><img src="/assets/whatsapp-dark.svg" width="22" height="22" alt="" /></a>
   </div>
 
@@ -245,11 +245,65 @@
                 <p class="pf-total__sub">Doors £60–£90 · Skirting, shelving &amp; bespoke joinery £150–£600+ · Written quote before work begins.</p>
               </div>
               <div class="pf-total__actions">
-                <button type="button" class="btn btn--primary" data-toggle-booking="carpentry-book-box" aria-expanded="false" aria-controls="carpentry-book-box" data-magnetic><span class="btn__label">Hire &amp; Book Now</span></button>
+                <button type="button" class="btn btn--primary" data-toggle-quote="carpentry-quote-drop" aria-expanded="false" aria-controls="carpentry-quote-drop" data-magnetic><span class="btn__label">Get Free Quote</span></button>
               </div>
             </div>
 
-            <div class="pf-book-drop" id="carpentry-book-box" data-booking-section data-booking-inline-drop hidden></div>
+            <div class="pf-quote-drop" id="carpentry-quote-drop" hidden>
+              <form class="qd-form" data-quote-drop-form novalidate>
+                <input type="hidden" name="service" value="Carpenter in North &amp; East London" />
+                <div class="qd-head">
+                  <div>
+                    <span class="qd-kicker">FREE MEASURE-UP &amp; WRITTEN QUOTE</span>
+                    <h3 class="qd-title">Request Your Carpentry Quote</h3>
+                    <p class="qd-sub">Fill in your details below — no obligation, we usually reply within 30 minutes.</p>
+                  </div>
+                  <button type="button" class="qd-close" data-close-quote="carpentry-quote-drop" aria-label="Close quote form">&times;</button>
+                </div>
+
+                <div class="qd-brands">
+                  <span class="qd-lbl">What carpentry work do you need? <small>(optional)</small></span>
+                  <div class="qd-pills" role="group" aria-label="What carpentry work do you need?">
+                    <label class="qd-pill"><input type="radio" name="carpentry_type" value="Skirting &amp; Architrave" /><span>Skirting &amp; Architrave</span></label>
+                    <label class="qd-pill"><input type="radio" name="carpentry_type" value="Flooring (Laminate / Wood)" /><span>Flooring (Laminate / Wood)</span></label>
+                    <label class="qd-pill"><input type="radio" name="carpentry_type" value="Alcove Shelves &amp; Units" /><span>Alcove Shelves &amp; Units</span></label>
+                    <label class="qd-pill"><input type="radio" name="carpentry_type" value="Media Wall / Boxing-In" /><span>Media Wall / Boxing-In</span></label>
+                    <label class="qd-pill"><input type="radio" name="carpentry_type" value="Stairs &amp; Handrails" /><span>Stairs &amp; Handrails</span></label>
+                    <label class="qd-pill"><input type="radio" name="carpentry_type" value="Bespoke Joinery" /><span>Bespoke Joinery</span></label>
+                  </div>
+                </div>
+
+                <div class="qd-grid">
+                  <label class="qd-field">
+                    <span>Your name <em>*</em></span>
+                    <input type="text" name="name" required placeholder="e.g. David Smith" autocomplete="name" />
+                  </label>
+                  <label class="qd-field">
+                    <span>Phone number <em>*</em></span>
+                    <input type="tel" name="phone" required placeholder="e.g. 07..." autocomplete="tel" />
+                  </label>
+                  <label class="qd-field">
+                    <span>Email <em>*</em></span>
+                    <input type="email" name="email" required placeholder="e.g. name@email.com" autocomplete="email" />
+                  </label>
+                  <label class="qd-field">
+                    <span>Postcode / Area <em>*</em></span>
+                    <input type="text" name="postcode" required placeholder="e.g. N18, IG1, E15" autocomplete="postal-code" />
+                  </label>
+                </div>
+
+                <label class="qd-field qd-field--full">
+                  <span>Project details <small>(room size, timber/MDF materials, shelving or flooring details — optional)</small></span>
+                  <textarea name="message" rows="3" placeholder="e.g. Living room alcove cabinets, new skirting &amp; architrave for 3 rooms, or engineered oak flooring..."></textarea>
+                </label>
+
+                <div class="qd-foot">
+                  <button type="submit" class="btn btn--primary qd-submit"><span class="btn__label">Send Free Quote Request</span></button>
+                  <a href="https://wa.me/447438709790?text=Hi%2C%20I%20would%20like%20a%20free%20quote%20for%20Carpentry" target="_blank" rel="noopener" class="qd-wa">Or send project photos on WhatsApp &#8594;</a>
+                </div>
+                <p class="form__status qd-status" role="status" aria-live="polite"></p>
+              </form>
+            </div>
           </div>
 
           <div class="more-svc" data-reveal>
@@ -433,7 +487,7 @@
           <h2 class="h2 cta__title" data-split>Need a carpenter in North &amp; East London?</h2>
           <p class="cta__sub" data-reveal>Same-week availability in selected areas. Call or WhatsApp for an instant response, or send a quote request and we'll come straight back to you.</p>
           <div class="cta__actions" data-reveal>
-            <a href="/free-quote" class="btn btn--primary" data-magnetic><span class="btn__label">Get Free Quote</span></a>
+            <a href="#pricing" class="btn btn--primary" data-open-quote-drop="carpentry-quote-drop" data-magnetic><span class="btn__label">Get Free Quote</span></a>
             <a href="/#services" class="btn btn--secondary" data-magnetic><span class="btn__label">View All Services</span></a>
           </div>
         </div>

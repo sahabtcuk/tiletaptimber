@@ -163,7 +163,7 @@
       <a href="/contact" class="nav__link">Contact Us</a>
     </nav>
     <div class="nav__cta">
-      <a href="#painting-decorating-book-box" class="btn btn--primary btn--sm" data-open-booking-drop="painting-decorating-book-box" data-magnetic><span class="btn__label">Hire &amp; Book Now</span></a>
+      <a href="#pricing" class="btn btn--primary btn--sm" data-open-quote-drop="painting-decorating-quote-drop" data-magnetic><span class="btn__label">Get Free Quote</span></a>
       <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-burger>
         <span></span><span></span>
       </button>
@@ -208,7 +208,7 @@
 
   <!-- ============ MOBILE ACTION BAR ============ -->
   <div class="actionbar" data-actionbar>
-    <a href="#painting-decorating-book-box" class="btn btn--primary actionbar__main" data-open-booking-drop="painting-decorating-book-box"><span class="btn__label">Hire &amp; Book Now</span></a>
+    <a href="#pricing" class="btn btn--primary actionbar__main" data-open-quote-drop="painting-decorating-quote-drop"><span class="btn__label">Get Free Quote</span></a>
     <a href="https://wa.me/447438709790" target="_blank" rel="noopener" class="btn btn--secondary actionbar__icon" aria-label="Chat on WhatsApp"><img src="/assets/whatsapp-dark.svg" width="22" height="22" alt="" /></a>
   </div>
 
@@ -253,11 +253,65 @@
                 <p class="pf-total__sub">Interior walls, ceilings, feature walls &amp; woodwork · Dust-sheeted work &amp; fixed upfront written quote.</p>
               </div>
               <div class="pf-total__actions">
-                <button type="button" class="btn btn--primary" data-toggle-booking="painting-decorating-book-box" aria-expanded="false" aria-controls="painting-decorating-book-box" data-magnetic><span class="btn__label">Hire &amp; Book Now</span></button>
+                <button type="button" class="btn btn--primary" data-toggle-quote="painting-decorating-quote-drop" aria-expanded="false" aria-controls="painting-decorating-quote-drop" data-magnetic><span class="btn__label">Get Free Quote</span></button>
               </div>
             </div>
 
-            <div class="pf-book-drop" id="painting-decorating-book-box" data-booking-section data-booking-inline-drop hidden></div>
+            <div class="pf-quote-drop" id="painting-decorating-quote-drop" hidden>
+              <form class="qd-form" data-quote-drop-form novalidate>
+                <input type="hidden" name="service" value="Painter &amp; Decorator in North &amp; East London" />
+                <div class="qd-head">
+                  <div>
+                    <span class="qd-kicker">FREE SITE VISIT &amp; WRITTEN QUOTE</span>
+                    <h3 class="qd-title">Request Your Decorating Quote</h3>
+                    <p class="qd-sub">Fill in your details below — no obligation, we usually reply within 30 minutes.</p>
+                  </div>
+                  <button type="button" class="qd-close" data-close-quote="painting-decorating-quote-drop" aria-label="Close quote form">&times;</button>
+                </div>
+
+                <div class="qd-brands">
+                  <span class="qd-lbl">What painting &amp; decorating do you need? <small>(optional)</small></span>
+                  <div class="qd-pills" role="group" aria-label="What painting &amp; decorating do you need?">
+                    <label class="qd-pill"><input type="radio" name="decorating_type" value="Full House / Flat Repaint" /><span>Full House / Flat Repaint</span></label>
+                    <label class="qd-pill"><input type="radio" name="decorating_type" value="Single Room / Hallway" /><span>Single Room / Hallway</span></label>
+                    <label class="qd-pill"><input type="radio" name="decorating_type" value="Woodwork &amp; Glossing" /><span>Woodwork &amp; Glossing</span></label>
+                    <label class="qd-pill"><input type="radio" name="decorating_type" value="Wallpaper Hanging" /><span>Wallpaper Hanging</span></label>
+                    <label class="qd-pill"><input type="radio" name="decorating_type" value="Exterior Painting" /><span>Exterior Painting</span></label>
+                    <label class="qd-pill"><input type="radio" name="decorating_type" value="End-of-Tenancy Refresh" /><span>End-of-Tenancy Refresh</span></label>
+                  </div>
+                </div>
+
+                <div class="qd-grid">
+                  <label class="qd-field">
+                    <span>Your name <em>*</em></span>
+                    <input type="text" name="name" required placeholder="e.g. David Smith" autocomplete="name" />
+                  </label>
+                  <label class="qd-field">
+                    <span>Phone number <em>*</em></span>
+                    <input type="tel" name="phone" required placeholder="e.g. 07..." autocomplete="tel" />
+                  </label>
+                  <label class="qd-field">
+                    <span>Email <em>*</em></span>
+                    <input type="email" name="email" required placeholder="e.g. name@email.com" autocomplete="email" />
+                  </label>
+                  <label class="qd-field">
+                    <span>Postcode / Area <em>*</em></span>
+                    <input type="text" name="postcode" required placeholder="e.g. N18, IG1, E15" autocomplete="postal-code" />
+                  </label>
+                </div>
+
+                <label class="qd-field qd-field--full">
+                  <span>Project details <small>(number of rooms, walls/ceilings/woodwork, paint supplied or needed — optional)</small></span>
+                  <textarea name="message" rows="3" placeholder="e.g. 3-bedroom house interior walls, ceilings, skirting boards and doors — fresh emulsion &amp; satinwood finish..."></textarea>
+                </label>
+
+                <div class="qd-foot">
+                  <button type="submit" class="btn btn--primary qd-submit"><span class="btn__label">Send Free Quote Request</span></button>
+                  <a href="https://wa.me/447438709790?text=Hi%2C%20I%20would%20like%20a%20free%20quote%20for%20Painting%20and%20Decorating" target="_blank" rel="noopener" class="qd-wa">Or send room photos on WhatsApp &#8594;</a>
+                </div>
+                <p class="form__status qd-status" role="status" aria-live="polite"></p>
+              </form>
+            </div>
           </div>
 
           <div class="more-svc" data-reveal>
@@ -442,7 +496,7 @@
           <h2 class="h2 cta__title" data-split>Need a painter and decorator in North &amp; East London?</h2>
           <p class="cta__sub" data-reveal>Same-week availability in selected areas. Call or WhatsApp for an instant response, or send a quote request and we'll come straight back to you.</p>
           <div class="cta__actions" data-reveal>
-            <a href="/free-quote" class="btn btn--primary" data-magnetic><span class="btn__label">Get Free Quote</span></a>
+            <a href="#pricing" class="btn btn--primary" data-open-quote-drop="painting-decorating-quote-drop" data-magnetic><span class="btn__label">Get Free Quote</span></a>
             <a href="/#services" class="btn btn--secondary" data-magnetic><span class="btn__label">View All Services</span></a>
           </div>
         </div>

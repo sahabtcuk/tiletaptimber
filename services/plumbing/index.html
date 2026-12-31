@@ -155,7 +155,7 @@
       <a href="/contact" class="nav__link">Contact Us</a>
     </nav>
     <div class="nav__cta">
-      <a href="#plumbing-book-box" class="btn btn--primary btn--sm" data-open-booking-drop="plumbing-book-box" data-magnetic><span class="btn__label">Hire &amp; Book Now</span></a>
+      <a href="#pricing" class="btn btn--primary btn--sm" data-open-quote-drop="plumbing-quote-drop" data-magnetic><span class="btn__label">Get Free Quote</span></a>
       <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-burger>
         <span></span><span></span>
       </button>
@@ -200,7 +200,7 @@
 
   <!-- ============ MOBILE ACTION BAR ============ -->
   <div class="actionbar" data-actionbar>
-    <a href="#plumbing-book-box" class="btn btn--primary actionbar__main" data-open-booking-drop="plumbing-book-box"><span class="btn__label">Hire &amp; Book Now</span></a>
+    <a href="#pricing" class="btn btn--primary actionbar__main" data-open-quote-drop="plumbing-quote-drop"><span class="btn__label">Get Free Quote</span></a>
     <a href="https://wa.me/447438709790" target="_blank" rel="noopener" class="btn btn--secondary actionbar__icon" aria-label="Chat on WhatsApp"><img src="/assets/whatsapp-dark.svg" width="22" height="22" alt="" /></a>
   </div>
 
@@ -259,11 +259,65 @@
                 <p class="pf-total__sub">Minor repairs £70–£150 · Larger pipework quoted upfront after a free visit · Materials at shop receipt price.</p>
               </div>
               <div class="pf-total__actions">
-                <button type="button" class="btn btn--primary" data-toggle-booking="plumbing-book-box" aria-expanded="false" aria-controls="plumbing-book-box" data-magnetic><span class="btn__label">Hire &amp; Book Now</span></button>
+                <button type="button" class="btn btn--primary" data-toggle-quote="plumbing-quote-drop" aria-expanded="false" aria-controls="plumbing-quote-drop" data-magnetic><span class="btn__label">Get Free Quote</span></button>
               </div>
             </div>
 
-            <div class="pf-book-drop" id="plumbing-book-box" data-booking-section data-booking-inline-drop hidden></div>
+            <div class="pf-quote-drop" id="plumbing-quote-drop" hidden>
+              <form class="qd-form" data-quote-drop-form novalidate>
+                <input type="hidden" name="service" value="Plumber in North &amp; East London" />
+                <div class="qd-head">
+                  <div>
+                    <span class="qd-kicker">FAST RESPONSE · FREE WRITTEN QUOTE</span>
+                    <h3 class="qd-title">Request Your Plumbing Quote</h3>
+                    <p class="qd-sub">Fill in your details below — no obligation, we usually reply within 30 minutes.</p>
+                  </div>
+                  <button type="button" class="qd-close" data-close-quote="plumbing-quote-drop" aria-label="Close quote form">&times;</button>
+                </div>
+
+                <div class="qd-brands">
+                  <span class="qd-lbl">What plumbing work do you need? <small>(optional)</small></span>
+                  <div class="qd-pills" role="group" aria-label="What plumbing work do you need?">
+                    <label class="qd-pill"><input type="radio" name="plumbing_type" value="Leak Repair" /><span>Leak Repair</span></label>
+                    <label class="qd-pill"><input type="radio" name="plumbing_type" value="Concealed Shower Valve" /><span>Concealed Shower Valve</span></label>
+                    <label class="qd-pill"><input type="radio" name="plumbing_type" value="Toilet / Cistern" /><span>Toilet / Cistern</span></label>
+                    <label class="qd-pill"><input type="radio" name="plumbing_type" value="Radiator / Towel Rail" /><span>Radiator / Towel Rail</span></label>
+                    <label class="qd-pill"><input type="radio" name="plumbing_type" value="Pipework &amp; First-Fix" /><span>Pipework &amp; First-Fix</span></label>
+                    <label class="qd-pill"><input type="radio" name="plumbing_type" value="Drain / Blockage" /><span>Drain / Blockage</span></label>
+                  </div>
+                </div>
+
+                <div class="qd-grid">
+                  <label class="qd-field">
+                    <span>Your name <em>*</em></span>
+                    <input type="text" name="name" required placeholder="e.g. David Smith" autocomplete="name" />
+                  </label>
+                  <label class="qd-field">
+                    <span>Phone number <em>*</em></span>
+                    <input type="tel" name="phone" required placeholder="e.g. 07..." autocomplete="tel" />
+                  </label>
+                  <label class="qd-field">
+                    <span>Email <em>*</em></span>
+                    <input type="email" name="email" required placeholder="e.g. name@email.com" autocomplete="email" />
+                  </label>
+                  <label class="qd-field">
+                    <span>Postcode / Area <em>*</em></span>
+                    <input type="text" name="postcode" required placeholder="e.g. N18, IG1, E15" autocomplete="postal-code" />
+                  </label>
+                </div>
+
+                <label class="qd-field qd-field--full">
+                  <span>Project details <small>(pipework, leak location, shower valve or fixture details — optional)</small></span>
+                  <textarea name="message" rows="3" placeholder="e.g. Concealed shower valve first-fix, leaking pipe under kitchen sink, new heated towel rail or toilet cistern repair..."></textarea>
+                </label>
+
+                <div class="qd-foot">
+                  <button type="submit" class="btn btn--primary qd-submit"><span class="btn__label">Send Free Quote Request</span></button>
+                  <a href="https://wa.me/447438709790?text=Hi%2C%20I%20would%20like%20a%20free%20quote%20for%20Plumbing" target="_blank" rel="noopener" class="qd-wa">Or send plumbing photos on WhatsApp &#8594;</a>
+                </div>
+                <p class="form__status qd-status" role="status" aria-live="polite"></p>
+              </form>
+            </div>
           </div>
 
           <div class="more-svc" data-reveal>
@@ -681,7 +735,7 @@
           <h2 class="h2 cta__title" data-split>Need a plumber in North &amp; East London?</h2>
           <p class="cta__sub" data-reveal>Same-week availability in selected areas. Call or WhatsApp for an instant response, or send a quote request and we'll come straight back to you.</p>
           <div class="cta__actions" data-reveal>
-            <a href="/free-quote" class="btn btn--primary" data-magnetic><span class="btn__label">Get Free Quote</span></a>
+            <a href="#pricing" class="btn btn--primary" data-open-quote-drop="plumbing-quote-drop" data-magnetic><span class="btn__label">Get Free Quote</span></a>
             <a href="/#services" class="btn btn--secondary" data-magnetic><span class="btn__label">View All Services</span></a>
           </div>
         </div>

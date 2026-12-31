@@ -155,7 +155,7 @@
       <a href="/contact" class="nav__link">Contact Us</a>
     </nav>
     <div class="nav__cta">
-      <a href="#property-maintenance-book-box" class="btn btn--primary btn--sm" data-open-booking-drop="property-maintenance-book-box" data-magnetic><span class="btn__label">Hire &amp; Book Now</span></a>
+      <a href="#pricing" class="btn btn--primary btn--sm" data-open-quote-drop="property-maintenance-quote-drop" data-magnetic><span class="btn__label">Get Free Quote</span></a>
       <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-burger>
         <span></span><span></span>
       </button>
@@ -200,7 +200,7 @@
 
   <!-- ============ MOBILE ACTION BAR ============ -->
   <div class="actionbar" data-actionbar>
-    <a href="#property-maintenance-book-box" class="btn btn--primary actionbar__main" data-open-booking-drop="property-maintenance-book-box"><span class="btn__label">Hire &amp; Book Now</span></a>
+    <a href="#pricing" class="btn btn--primary actionbar__main" data-open-quote-drop="property-maintenance-quote-drop"><span class="btn__label">Get Free Quote</span></a>
     <a href="https://wa.me/447438709790" target="_blank" rel="noopener" class="btn btn--secondary actionbar__icon" aria-label="Chat on WhatsApp"><img src="/assets/whatsapp-dark.svg" width="22" height="22" alt="" /></a>
   </div>
 
@@ -245,11 +245,65 @@
                 <p class="pf-total__sub">Minor handyman &amp; repair jobs £60–£120 · Half-day &amp; full-day multi-job visits quoted clearly upfront.</p>
               </div>
               <div class="pf-total__actions">
-                <button type="button" class="btn btn--primary" data-toggle-booking="property-maintenance-book-box" aria-expanded="false" aria-controls="property-maintenance-book-box" data-magnetic><span class="btn__label">Hire &amp; Book Now</span></button>
+                <button type="button" class="btn btn--primary" data-toggle-quote="property-maintenance-quote-drop" aria-expanded="false" aria-controls="property-maintenance-quote-drop" data-magnetic><span class="btn__label">Get Free Quote</span></button>
               </div>
             </div>
 
-            <div class="pf-book-drop" id="property-maintenance-book-box" data-booking-section data-booking-inline-drop hidden></div>
+            <div class="pf-quote-drop" id="property-maintenance-quote-drop" hidden>
+              <form class="qd-form" data-quote-drop-form novalidate>
+                <input type="hidden" name="service" value="Property Maintenance in North &amp; East London" />
+                <div class="qd-head">
+                  <div>
+                    <span class="qd-kicker">FREE ESTIMATE · LANDLORDS &amp; HOMEOWNERS</span>
+                    <h3 class="qd-title">Request Your Maintenance Quote</h3>
+                    <p class="qd-sub">Fill in your details below — no obligation, we usually reply within 30 minutes.</p>
+                  </div>
+                  <button type="button" class="qd-close" data-close-quote="property-maintenance-quote-drop" aria-label="Close quote form">&times;</button>
+                </div>
+
+                <div class="qd-brands">
+                  <span class="qd-lbl">What maintenance work do you need? <small>(optional)</small></span>
+                  <div class="qd-pills" role="group" aria-label="What maintenance work do you need?">
+                    <label class="qd-pill"><input type="radio" name="maintenance_type" value="General Handyman List" /><span>General Handyman List</span></label>
+                    <label class="qd-pill"><input type="radio" name="maintenance_type" value="Landlord / Rental Upkeep" /><span>Landlord / Rental Upkeep</span></label>
+                    <label class="qd-pill"><input type="radio" name="maintenance_type" value="Silicone &amp; Grout Refresh" /><span>Silicone &amp; Grout Refresh</span></label>
+                    <label class="qd-pill"><input type="radio" name="maintenance_type" value="Doors, Locks &amp; Hinges" /><span>Doors, Locks &amp; Hinges</span></label>
+                    <label class="qd-pill"><input type="radio" name="maintenance_type" value="Small Plumbing / Repairs" /><span>Small Plumbing / Repairs</span></label>
+                    <label class="qd-pill"><input type="radio" name="maintenance_type" value="End-of-Tenancy Fixes" /><span>End-of-Tenancy Fixes</span></label>
+                  </div>
+                </div>
+
+                <div class="qd-grid">
+                  <label class="qd-field">
+                    <span>Your name <em>*</em></span>
+                    <input type="text" name="name" required placeholder="e.g. David Smith" autocomplete="name" />
+                  </label>
+                  <label class="qd-field">
+                    <span>Phone number <em>*</em></span>
+                    <input type="tel" name="phone" required placeholder="e.g. 07..." autocomplete="tel" />
+                  </label>
+                  <label class="qd-field">
+                    <span>Email <em>*</em></span>
+                    <input type="email" name="email" required placeholder="e.g. name@email.com" autocomplete="email" />
+                  </label>
+                  <label class="qd-field">
+                    <span>Postcode / Area <em>*</em></span>
+                    <input type="text" name="postcode" required placeholder="e.g. N18, IG1, E15" autocomplete="postal-code" />
+                  </label>
+                </div>
+
+                <label class="qd-field qd-field--full">
+                  <span>Project details <small>(list of jobs or repairs needed — optional)</small></span>
+                  <textarea name="message" rows="3" placeholder="e.g. Reseal bath &amp; shower, adjust sticking bedroom door, patch hallway plaster and fit new bathroom extractor..."></textarea>
+                </label>
+
+                <div class="qd-foot">
+                  <button type="submit" class="btn btn--primary qd-submit"><span class="btn__label">Send Free Quote Request</span></button>
+                  <a href="https://wa.me/447438709790?text=Hi%2C%20I%20would%20like%20a%20free%20quote%20for%20Property%20Maintenance" target="_blank" rel="noopener" class="qd-wa">Or send photos on WhatsApp &#8594;</a>
+                </div>
+                <p class="form__status qd-status" role="status" aria-live="polite"></p>
+              </form>
+            </div>
           </div>
 
           <div class="more-svc" data-reveal>
@@ -430,7 +484,7 @@
           <h2 class="h2 cta__title" data-split>Need property maintenance in North &amp; East London?</h2>
           <p class="cta__sub" data-reveal>Same-week availability for maintenance and repairs. Call or WhatsApp for a fast response, or send a quote request and we'll come straight back to you.</p>
           <div class="cta__actions" data-reveal>
-            <a href="/free-quote" class="btn btn--primary" data-magnetic><span class="btn__label">Get Free Quote</span></a>
+            <a href="#pricing" class="btn btn--primary" data-open-quote-drop="property-maintenance-quote-drop" data-magnetic><span class="btn__label">Get Free Quote</span></a>
             <a href="/#services" class="btn btn--secondary" data-magnetic><span class="btn__label">View All Services</span></a>
           </div>
         </div>

@@ -163,7 +163,7 @@
       <a href="/contact" class="nav__link">Contact Us</a>
     </nav>
     <div class="nav__cta">
-      <a href="#general-building-book-box" class="btn btn--primary btn--sm" data-open-booking-drop="general-building-book-box" data-magnetic><span class="btn__label">Hire &amp; Book Now</span></a>
+      <a href="#pricing" class="btn btn--primary btn--sm" data-open-quote-drop="general-building-quote-drop" data-magnetic><span class="btn__label">Get Free Quote</span></a>
       <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-burger>
         <span></span><span></span>
       </button>
@@ -208,7 +208,7 @@
 
   <!-- ============ MOBILE ACTION BAR ============ -->
   <div class="actionbar" data-actionbar>
-    <a href="#general-building-book-box" class="btn btn--primary actionbar__main" data-open-booking-drop="general-building-book-box"><span class="btn__label">Hire &amp; Book Now</span></a>
+    <a href="#pricing" class="btn btn--primary actionbar__main" data-open-quote-drop="general-building-quote-drop"><span class="btn__label">Get Free Quote</span></a>
     <a href="https://wa.me/447438709790" target="_blank" rel="noopener" class="btn btn--secondary actionbar__icon" aria-label="Chat on WhatsApp"><img src="/assets/whatsapp-dark.svg" width="22" height="22" alt="" /></a>
   </div>
 
@@ -253,11 +253,65 @@
                 <p class="pf-total__sub">Structural work, brickwork, knock-throughs &amp; extensions · Clear itemised written quote before work starts.</p>
               </div>
               <div class="pf-total__actions">
-                <button type="button" class="btn btn--primary" data-toggle-booking="general-building-book-box" aria-expanded="false" aria-controls="general-building-book-box" data-magnetic><span class="btn__label">Hire &amp; Book Now</span></button>
+                <button type="button" class="btn btn--primary" data-toggle-quote="general-building-quote-drop" aria-expanded="false" aria-controls="general-building-quote-drop" data-magnetic><span class="btn__label">Get Free Quote</span></button>
               </div>
             </div>
 
-            <div class="pf-book-drop" id="general-building-book-box" data-booking-section data-booking-inline-drop hidden></div>
+            <div class="pf-quote-drop" id="general-building-quote-drop" hidden>
+              <form class="qd-form" data-quote-drop-form novalidate>
+                <input type="hidden" name="service" value="General Builder in North &amp; East London" />
+                <div class="qd-head">
+                  <div>
+                    <span class="qd-kicker">FREE SITE VISIT &amp; WRITTEN QUOTE</span>
+                    <h3 class="qd-title">Request Your Building Quote</h3>
+                    <p class="qd-sub">Fill in your details below — no obligation, we usually reply within 30 minutes.</p>
+                  </div>
+                  <button type="button" class="qd-close" data-close-quote="general-building-quote-drop" aria-label="Close quote form">&times;</button>
+                </div>
+
+                <div class="qd-brands">
+                  <span class="qd-lbl">What building work do you need? <small>(optional)</small></span>
+                  <div class="qd-pills" role="group" aria-label="What building work do you need?">
+                    <label class="qd-pill"><input type="radio" name="building_type" value="Internal Wall Alterations" /><span>Internal Wall Alterations</span></label>
+                    <label class="qd-pill"><input type="radio" name="building_type" value="Brickwork &amp; Repointing" /><span>Brickwork &amp; Repointing</span></label>
+                    <label class="qd-pill"><input type="radio" name="building_type" value="Partition Stud Walls" /><span>Partition Stud Walls</span></label>
+                    <label class="qd-pill"><input type="radio" name="building_type" value="Porch / Outbuilding" /><span>Porch / Outbuilding</span></label>
+                    <label class="qd-pill"><input type="radio" name="building_type" value="Structural Prep" /><span>Structural Prep</span></label>
+                    <label class="qd-pill"><input type="radio" name="building_type" value="General Building Repairs" /><span>General Building Repairs</span></label>
+                  </div>
+                </div>
+
+                <div class="qd-grid">
+                  <label class="qd-field">
+                    <span>Your name <em>*</em></span>
+                    <input type="text" name="name" required placeholder="e.g. David Smith" autocomplete="name" />
+                  </label>
+                  <label class="qd-field">
+                    <span>Phone number <em>*</em></span>
+                    <input type="tel" name="phone" required placeholder="e.g. 07..." autocomplete="tel" />
+                  </label>
+                  <label class="qd-field">
+                    <span>Email <em>*</em></span>
+                    <input type="email" name="email" required placeholder="e.g. name@email.com" autocomplete="email" />
+                  </label>
+                  <label class="qd-field">
+                    <span>Postcode / Area <em>*</em></span>
+                    <input type="text" name="postcode" required placeholder="e.g. N18, IG1, E15" autocomplete="postal-code" />
+                  </label>
+                </div>
+
+                <label class="qd-field qd-field--full">
+                  <span>Project details <small>(scope of work, room/wall dimensions, drawings if any — optional)</small></span>
+                  <textarea name="message" rows="3" placeholder="e.g. Stud partition wall to divide bedroom, brickwork repointing on garden wall, or kitchen/diner prep work..."></textarea>
+                </label>
+
+                <div class="qd-foot">
+                  <button type="submit" class="btn btn--primary qd-submit"><span class="btn__label">Send Free Quote Request</span></button>
+                  <a href="https://wa.me/447438709790?text=Hi%2C%20I%20would%20like%20a%20free%20quote%20for%20General%20Building" target="_blank" rel="noopener" class="qd-wa">Or send site photos on WhatsApp &#8594;</a>
+                </div>
+                <p class="form__status qd-status" role="status" aria-live="polite"></p>
+              </form>
+            </div>
           </div>
 
           <div class="more-svc" data-reveal>
@@ -442,7 +496,7 @@
           <h2 class="h2 cta__title" data-split>Need a builder in North &amp; East London?</h2>
           <p class="cta__sub" data-reveal>Same-week availability in selected areas. Call or WhatsApp for an instant response, or send a quote request and we'll come straight back to you.</p>
           <div class="cta__actions" data-reveal>
-            <a href="/free-quote" class="btn btn--primary" data-magnetic><span class="btn__label">Get Free Quote</span></a>
+            <a href="#pricing" class="btn btn--primary" data-open-quote-drop="general-building-quote-drop" data-magnetic><span class="btn__label">Get Free Quote</span></a>
             <a href="/#services" class="btn btn--secondary" data-magnetic><span class="btn__label">View All Services</span></a>
           </div>
         </div>
