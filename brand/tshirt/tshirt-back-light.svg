@@ -1,0 +1,27 @@
+<svg width="1600" height="1600" viewBox="0 0 1600 1600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="tile-top" x1="24" y1="4" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF7F42"/>
+      <stop offset="100%" stop-color="#FF641E"/>
+    </linearGradient>
+  </defs>
+  <!-- Large Isometric Tile Cube Mark (For White / Light Workwear T-Shirts) -->
+  <g transform="translate(520, 170) scale(11.6667)">
+    <path d="M24 4.5L41.5 14.3L24 24.1L6.5 14.3L24 4.5Z" fill="url(#tile-top)"/>
+    <path d="M24 7.4L36.4 14.3L24 21.2L11.6 14.3L24 7.4Z" stroke="#FFA57A" stroke-opacity="0.55" stroke-width="1"/>
+    <path d="M6.5 17.4L22.4 26.3V43.5L6.5 34.6V17.4Z" fill="#121212"/>
+    <path d="M14.5 25.4C14.5 25.4 11.4 29 11.4 31.1C11.4 32.8 12.8 34.2 14.5 34.2C16.2 34.2 17.6 32.8 17.6 31.1C17.6 29 14.5 25.4 14.5 25.4Z" fill="#FFFFFF"/>
+    <path d="M41.5 17.4L25.6 26.3V43.5L41.5 34.6V17.4Z" fill="#333333"/>
+    <path d="M29.1 29.4L37.9 24.4M29.1 34L37.9 29M29.1 38.6L37.9 33.6" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.65" stroke-linecap="round"/>
+  </g>
+
+  <!-- Brand Wordmark -->
+  <text x="800" y="920" text-anchor="middle" font-family="Satoshi, Inter, Arial, Helvetica, sans-serif" font-size="184" font-weight="900" letter-spacing="-5" fill="#111111">TileTap<tspan fill="#FF641E">Timber</tspan></text>
+
+  <!-- Accent Divider -->
+  <rect x="640" y="982" width="320" height="10" rx="5" fill="#FF641E"/>
+
+  <!-- Website Pill -->
+  <rect x="260" y="1055" width="1080" height="142" rx="71" fill="none" stroke="#111111" stroke-opacity="0.22" stroke-width="6"/>
+  <text x="800" y="1147" text-anchor="middle" font-family="Satoshi, Inter, Arial, Helvetica, sans-serif" font-size="68" font-weight="700" letter-spacing="2" fill="#111111">www.tiletaptimber.co.uk</text>
+</svg>

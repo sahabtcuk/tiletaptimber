@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2" />
+  <title>Bidet Shower Fitting — Facebook Video Ad Studio · TileTapTimber</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #111111;
+      --panel: #1b1b1b;
+      --ink: #faf9f7;
+      --muted: rgba(250, 249, 247, 0.68);
+      --orange: #ff641e;
+      --yellow: #eef92c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Satoshi", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 14px 40px;
+      gap: 16px;
+    }
+    .top {
+      width: min(760px, 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: 16px;
+      color: #fff;
+      text-decoration: none;
+    }
+    .brand span span { color: var(--orange); }
+    .formats {
+      display: flex;
+      gap: 6px;
+      background: var(--panel);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .fmt {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: 700 12px/1 inherit;
+      padding: 8px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .fmt.is-on { background: var(--yellow); color: #020202; }
+
+    .stage-wrap {
+      width: min(520px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    canvas {
+      width: 100%;
+      max-height: 70dvh;
+      object-fit: contain;
+      border-radius: 22px;
+      background: #0c0c0c;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      display: block;
+    }
+    .bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+    .bar__fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--orange), var(--yellow));
+      border-radius: 999px;
+    }
+    .controls {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 0;
+      font: 700 14px/1 inherit;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn--yellow { background: var(--yellow); color: #020202; }
+    .btn--ghost { background: var(--panel); color: #fff; border: 1px solid rgba(255,255,255,0.12); }
+    .status {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      min-height: 1.4em;
+    }
+    .status strong { color: var(--yellow); }
+    .tips {
+      width: min(520px, 100%);
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 14px 16px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .tips strong { color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <a href="/services/bidet-shower-fitting" class="brand">
+      <svg width="30" height="30" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M24 4.5L41.5 14.3L24 24.1L6.5 14.3Z" fill="#FF641E"/>
+        <path d="M6.5 17.4L22.4 26.3V43.5L6.5 34.6Z" fill="#FAF9F7"/>
+        <path d="M14.5 25.4C14.5 25.4 11.4 29 11.4 31.1A3.1 3.1 0 0 0 17.6 31.1C17.6 29 14.5 25.4 14.5 25.4Z" fill="#111111"/>
+        <path d="M41.5 17.4L25.6 26.3V43.5L41.5 34.6Z" fill="#323232"/>
+      </svg>
+      <span>TileTap<span>Timber</span> · Ad Studio</span>
+    </a>
+    <div class="formats" role="group" aria-label="Ad format">
+      <button type="button" class="fmt is-on" data-fmt="square">1:1 Feed</button>
+      <button type="button" class="fmt" data-fmt="portrait">4:5 Post</button>
+      <button type="button" class="fmt" data-fmt="reels">9:16 Reels</button>
+    </div>
+  </div>
+
+  <div class="stage-wrap">
+    <canvas id="stage" width="1080" height="1080"></canvas>
+    <div class="bar"><div class="bar__fill" id="progress"></div></div>
+
+    <div class="controls">
+      <button type="button" class="btn btn--ghost" id="btn-play">Pause</button>
+      <button type="button" class="btn btn--ghost" id="btn-replay">Replay</button>
+      <button type="button" class="btn btn--yellow" id="btn-export">Download Video for Facebook</button>
+    </div>
+    <p class="status" id="status">Loading HD photos…</p>
+  </div>
+
+  <div class="tips">
+    <strong>Facebook Ad Tips:</strong> Use <strong>1:1 Feed</strong> or <strong>4:5 Post</strong> for Facebook Feed Ads, and <strong>9:16 Reels</strong> for Facebook Reels &amp; Stories. Tap <strong>Download Video for Facebook</strong> to save a clean 15-second HD video (with music) ready to upload directly into Meta Ads Manager.
+  </div>
+
+  <script>
+    const DURATION = 15.0; // seconds
+    const FORMATS = {
+      square:   { w: 1080, h: 1080, name: '1x1-feed' },
+      portrait: { w: 1080, h: 1350, name: '4x5-post' },
+      reels:    { w: 1080, h: 1920, name: '9x16-reels' },
+    };
+
+    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d');
+    const progressEl = document.getElementById('progress');
+    const statusEl = document.getElementById('status');
+    const playBtn = document.getElementById('btn-play');
+    const replayBtn = document.getElementById('btn-replay');
+    const exportBtn = document.getElementById('btn-export');
+
+    let curFmt = 'square';
+    let playing = true;
+    let exporting = false;
+    let elapsed = 0;
+    let lastTs = 0;
+
+    // Load real site assets with smart fallback (same-origin on Vercel, relative on disk, live URL in sandbox)
+    const loadImg = (src) => new Promise((resolve) => {
+      const candidates = location.protocol === 'file:'
+        ? ['../..' + src, 'https://tiletaptimber.vercel.app' + src]
+        : [src, '../..' + src, 'https://tiletaptimber.vercel.app' + src];
+      let idx = 0;
+      const tryNext = () => {
+        if (idx >= candidates.length) { resolve(null); return; }
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => { idx++; tryNext(); };
+        img.src = candidates[idx];
+      };
+      tryNext();
+    });
+
+    const imgs = {};
+
+    // Easing helpers
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const easeOut = (t) => 1 - Math.pow(1 - clamp(t), 3);
+    const easeSpring = (t) => {
+      const c = clamp(t);
+      return c === 0 || c === 1 ? c : 1 - Math.pow(2, -9 * c) * Math.cos(c * Math.PI * 2.5);
+    };
+    const seg = (t, start, dur) => clamp((t - start) / dur);
+
+    function roundRectPath(x, y, w, h, r) {
+      const rr = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rr);
+      ctx.arcTo(x + w, y + h, x, y + h, rr);
+      ctx.arcTo(x, y + h, x, y, rr);
+      ctx.arcTo(x, y, x + w, y, rr);
+      ctx.closePath();
+    }
+
+    function drawCover(img, x, y, w, h, zoom = 1, panX = 0, panY = 0) {
+      if (!img) {
+        ctx.fillStyle = '#222';
+        ctx.fillRect(x, y, w, h);
+        return;
+      }
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x, y, w, h);
+      ctx.clip();
+      const ir = img.width / img.height;
+      const br = w / h;
+      let dw, dh;
+      if (ir > br) { dh = h * zoom; dw = dh * ir; }
+      else { dw = w * zoom; dh = dw / ir; }
+      const dx = x + (w - dw) / 2 + panX;
+      const dy = y + (h - dh) / 2 + panY;
+      ctx.drawImage(img, dx, dy, dw, dh);
+      ctx.restore();
+    }
+
+    function drawPill(x, y, text, bg, fg, fontSize = 28, padX = 28, padY = 14) {
+      ctx.save();
+      ctx.font = `700 ${fontSize}px "Satoshi", system-ui, sans-serif`;
+      const tw = ctx.measureText(text).width;
+      const pw = tw + padX * 2;
+      const ph = fontSize + padY * 2;
+      roundRectPath(x, y, pw, ph, ph / 2);
+      ctx.fillStyle = bg;
+      ctx.fill();
+      ctx.fillStyle = fg;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, x + padX, y + ph / 2 + 1);
+      ctx.restore();
+      return { w: pw, h: ph };
+    }
+
+    function drawRightPill(rightX, y, text, bg, fg, fontSize = 22, padX = 22, padY = 14) {
+      ctx.save();
+      ctx.font = `700 ${fontSize}px "Satoshi", system-ui, sans-serif`;
+      const pw = ctx.measureText(text).width + padX * 2;
+      ctx.restore();
+      return drawPill(rightX - pw, y, text, bg, fg, fontSize, padX, padY);
+    }
+
+    function drawCenteredPill(cx, y, text, bg, fg, fontSize = 30, padX = 32, padY = 15) {
+      ctx.save();
+      ctx.font = `700 ${fontSize}px "Satoshi", system-ui, sans-serif`;
+      const tw = ctx.measureText(text).width;
+      const pw = tw + padX * 2;
+      const ph = fontSize + padY * 2;
+      roundRectPath(cx - pw / 2, y, pw, ph, ph / 2);
+      ctx.fillStyle = bg;
+      ctx.fill();
+      ctx.fillStyle = fg;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, cx, y + ph / 2 + 1);
+      ctx.restore();
+      return { w: pw, h: ph };
+    }
+
+    function drawBrandHeader(W, pad, alpha = 1, darkBg = true) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      const pillH = 62;
+      roundRectPath(pad, pad, 344, pillH, 31);
+      ctx.fillStyle = darkBg ? 'rgba(17,17,17,0.82)' : 'rgba(255,255,255,0.92)';
+      ctx.fill();
+      drawCubeLogo(pad + 34, pad + pillH / 2, 38, darkBg);
+      ctx.font = '700 28px "Satoshi", system-ui, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = darkBg ? '#FAF9F7' : '#020202';
+      ctx.fillText('TileTap', pad + 64, pad + pillH / 2 + 1);
+      const w1 = ctx.measureText('TileTap').width;
+      ctx.fillStyle = '#FF641E';
+      ctx.fillText('Timber', pad + 64 + w1, pad + pillH / 2 + 1);
+      ctx.restore();
+    }
+
+    // Draw isometric cube logo directly on canvas (crisp at any scale!)
+    function drawCubeLogo(cx, cy, size, darkBg = true) {
+      ctx.save();
+      ctx.translate(cx - size / 2, cy - size / 2);
+      const s = size / 48;
+      ctx.scale(s, s);
+      // Top orange diamond
+      ctx.beginPath();
+      ctx.moveTo(24, 4.5); ctx.lineTo(41.5, 14.3); ctx.lineTo(24, 24.1); ctx.lineTo(6.5, 14.3); ctx.closePath();
+      ctx.fillStyle = '#FF641E'; ctx.fill();
+      // Left facet
+      ctx.beginPath();
+      ctx.moveTo(6.5, 17.4); ctx.lineTo(22.4, 26.3); ctx.lineTo(22.4, 43.5); ctx.lineTo(6.5, 34.6); ctx.closePath();
+      ctx.fillStyle = darkBg ? '#FAF9F7' : '#111111'; ctx.fill();
+      // Droplet cutout
+      ctx.beginPath();
+      ctx.moveTo(14.5, 25.4);
+      ctx.bezierCurveTo(14.5, 25.4, 11.4, 29, 11.4, 31.1);
+      ctx.arc(14.5, 31.1, 3.1, Math.PI, 0, true);
+      ctx.bezierCurveTo(17.6, 29, 14.5, 25.4, 14.5, 25.4);
+      ctx.fillStyle = darkBg ? '#111111' : '#FAF9F7'; ctx.fill();
+      // Right facet
+      ctx.beginPath();
+      ctx.moveTo(41.5, 17.4); ctx.lineTo(25.6, 26.3); ctx.lineTo(25.6, 43.5); ctx.lineTo(41.5, 34.6); ctx.closePath();
+      ctx.fillStyle = '#323232'; ctx.fill();
+      ctx.strokeStyle = 'rgba(250,249,247,0.65)'; ctx.lineWidth = 1.65; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(29.1, 29.4); ctx.lineTo(37.9, 24.4);
+      ctx.moveTo(29.1, 34); ctx.lineTo(37.9, 29);
+      ctx.moveTo(29.1, 38.6); ctx.lineTo(37.9, 33.6);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Animated water droplets sparkle around bidet spray head
+    function drawWaterSparkles(cx, cy, t) {
+      ctx.save();
+      for (let i = 0; i < 6; i++) {
+        const phase = (t * 2.2 + i * 0.35) % 1;
+        const angle = -0.5 + (i - 2.5) * 0.22;
+        const dist = 24 + phase * 110;
+        const x = cx + Math.cos(angle) * dist;
+        const y = cy + Math.sin(angle) * dist + phase * phase * 42;
+        const alpha = Math.sin(phase * Math.PI) * 0.85;
+        ctx.fillStyle = `rgba(112, 210, 243, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(x, y, 5 + (1 - phase) * 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function render(t) {
+      const W = canvas.width;
+      const H = canvas.height;
+      const pad = 54;
+      const isTall = H > W * 1.15;
+      const isReels = H >= 1700;
+
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#111111';
+      ctx.fillRect(0, 0, W, H);
+
+      /* =====================================================
+         SCENE 1 (0.0s – 3.6s): Instant Visual Hook
+         ===================================================== */
+      if (t < 3.6) {
+        const p = seg(t, 0, 3.6);
+        const fadeOut = 1 - seg(t, 3.2, 0.4);
+        ctx.save();
+        ctx.globalAlpha = fadeOut;
+
+        // Full bleed copper-pipe bidet photo with smooth Ken Burns zoom
+        drawCover(imgs.copper, 0, 0, W, H, 1.05 + p * 0.09, -p * 18, 0);
+
+        // Dark gradient scrim for razor-sharp typography readability
+        const grad = ctx.createLinearGradient(0, H * 0.32, 0, H);
+        grad.addColorStop(0, 'rgba(10,10,10,0.06)');
+        grad.addColorStop(0.55, 'rgba(10,10,10,0.58)');
+        grad.addColorStop(1, 'rgba(10,10,10,0.92)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Animated glowing pulse ring over the bidet shower spray & copper tee valve!
+        const pulse = (Math.sin(t * 6) + 1) / 2;
+        const ringX = W * 0.37;
+        const ringY = H * (isTall ? 0.48 : 0.44);
+        ctx.strokeStyle = `rgba(238, 249, 44, ${(0.35 + pulse * 0.55).toFixed(2)})`;
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.arc(ringX, ringY, 44 + pulse * 22, 0, Math.PI * 2);
+        ctx.stroke();
+        drawWaterSparkles(W * 0.34, H * (isTall ? 0.28 : 0.23), t);
+
+        // Top Brand + Location Pill
+        drawBrandHeader(W, pad, easeOut(seg(t, 0.05, 0.45)), true);
+        const locA = easeOut(seg(t, 0.2, 0.45));
+        ctx.save();
+        ctx.globalAlpha *= locA;
+        drawRightPill(W - pad, pad + 6, 'NORTH & EAST LONDON', 'rgba(255,100,30,0.94)', '#FFFFFF', 22, 22, 14);
+        ctx.restore();
+
+        // Kinetic Hook Headline
+        const h1P = easeOut(seg(t, 0.25, 0.55));
+        const h2P = easeOut(seg(t, 0.45, 0.55));
+        const baseY = H - (isTall ? 390 : 320);
+
+        ctx.save();
+        ctx.globalAlpha *= h1P;
+        ctx.font = '900 92px "Satoshi", system-ui, sans-serif';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText('BIDET SHOWER', pad, baseY + (1 - h1P) * 44);
+        ctx.restore();
+
+        ctx.save();
+        ctx.globalAlpha *= h2P;
+        ctx.font = '900 92px "Satoshi", system-ui, sans-serif';
+        ctx.fillStyle = '#EEF92C';
+        ctx.fillText('FITTING', pad, baseY + 96 + (1 - h2P) * 44);
+        ctx.restore();
+
+        // Stamp badges
+        const b1 = easeSpring(seg(t, 0.85, 0.55));
+        const b2 = easeSpring(seg(t, 1.15, 0.55));
+        let b1Width = 345;
+        if (b1 > 0.01) {
+          ctx.save();
+          ctx.translate(pad, baseY + 148);
+          ctx.scale(b1, b1);
+          const m = drawPill(0, 0, 'NO BREAKING TILES!', '#FF641E', '#FFFFFF', 26, 26, 13);
+          b1Width = m.w + 18;
+          ctx.restore();
+        }
+        if (b2 > 0.01) {
+          ctx.save();
+          ctx.translate(pad + b1Width, baseY + 148);
+          ctx.scale(b2, b2);
+          drawPill(0, 0, 'FITTED IN ~1 HR', '#FAF9F7', '#111111', 26, 24, 13);
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      /* =====================================================
+         SCENE 2 (3.4s – 7.4s): Clean Copper Pipe Connection + Plumber
+         ===================================================== */
+      if (t >= 3.4 && t < 7.4) {
+        const lt = t - 3.4;
+        const alpha = easeOut(seg(lt, 0, 0.35)) * (1 - seg(lt, 3.6, 0.4));
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        // Warm cream background
+        ctx.fillStyle = '#FAF9F7';
+        ctx.fillRect(0, 0, W, H);
+
+        drawBrandHeader(W, pad, 1, false);
+
+        // Top headline
+        const titleY = pad + 125;
+        ctx.font = '900 58px "Satoshi", system-ui, sans-serif';
+        ctx.fillStyle = '#111111';
+        ctx.fillText('Clean Copper-Pipe Fitting', pad, titleY);
+        ctx.font = '500 30px "Satoshi", system-ui, sans-serif';
+        ctx.fillStyle = 'rgba(2,2,2,0.65)';
+        ctx.fillText('Direct from your toilet cistern feed pipe — zero mess.', pad, titleY + 46);
+
+        // Rounded hero card of plumber fitting + inset circular copper pipe closeup
+        const cardY = titleY + 84;
+        const cardH = isReels ? 1040 : isTall ? 700 : 470;
+        ctx.save();
+        roundRectPath(pad, cardY, W - pad * 2, cardH, 34);
+        ctx.clip();
+        drawCover(imgs.fitting, pad, cardY, W - pad * 2, cardH, 1.04 + lt * 0.025, 0, 0);
+        ctx.restore();
+
+        // Circular zoomed inset showing exposed copper pipe & tee valve!
+        const insS = easeSpring(seg(lt, 0.45, 0.55));
+        if (insS > 0.01) {
+          const r = isTall ? 155 : 132;
+          const icx = W - pad - r - 24;
+          const icy = cardY + cardH - r - 24;
+          ctx.save();
+          ctx.translate(icx, icy);
+          ctx.scale(insS, insS);
+          ctx.shadowColor = 'rgba(0,0,0,0.38)';
+          ctx.shadowBlur = 32;
+          ctx.beginPath(); ctx.arc(0, 0, r + 7, 0, Math.PI * 2);
+          ctx.fillStyle = '#EEF92C'; ctx.fill();
+          ctx.shadowBlur = 0;
+          ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.clip();
+          drawCover(imgs.copper, -r, -r, r * 2, r * 2, 1.65, 68, -45);
+          ctx.restore();
+        }
+
+        // 3 animated checklist pills underneath
+        const items = [
+          '✓  Tee-valve & shut-off on visible copper pipe',
+          '✓  Careful crack-free bathroom tile drilling',
+          '✓  Full water pressure test & zero-leak guarantee',
+        ];
+        const listStart = cardY + cardH + 38;
+        items.forEach((txt, i) => {
+          const ip = easeOut(seg(lt, 0.55 + i * 0.35, 0.4));
+          ctx.save();
+          ctx.globalAlpha *= ip;
+          const iy = listStart + i * 74 + (1 - ip) * 26;
+          roundRectPath(pad, iy, W - pad * 2, 60, 18);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(2,2,2,0.08)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.font = '700 28px "Satoshi", system-ui, sans-serif';
+          ctx.fillStyle = '#111111';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(txt, pad + 26, iy + 31);
+          ctx.restore();
+        });
+
+        ctx.restore();
+      }
+
+      /* =====================================================
+         SCENE 3 (7.2s – 11.4s): Product Kit + Fixed Transparent Pricing
+         ===================================================== */
+      if (t >= 7.2 && t < 11.4) {
+        const lt = t - 7.2;
+        const alpha = easeOut(seg(lt, 0, 0.35)) * (1 - seg(lt, 3.8, 0.4));
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        // Soft warm pastel backdrop matching website
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+        bgGrad.addColorStop(0, '#D7F3F5');
+        bgGrad.addColorStop(0.55, '#FAF9F7');
+        bgGrad.addColorStop(1, '#FAF9F7');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        drawBrandHeader(W, pad, 1, false);
+
+        const headY = pad + 125;
+        ctx.font = '900 60px "Satoshi", system-ui, sans-serif';
+        ctx.fillStyle = '#111111';
+        ctx.fillText('Clear Fixed Pricing', pad, headY);
+        ctx.font = '500 30px "Satoshi", system-ui, sans-serif';
+        ctx.fillStyle = 'rgba(2,2,2,0.65)';
+        ctx.fillText('No hidden fees. Bring your own kit or add ours.', pad, headY + 44);
+
+        // Product kit photo card
+        const imgY = headY + 76;
+        const imgH = isReels ? 920 : isTall ? 600 : 375;
+        ctx.save();
+        roundRectPath(pad, imgY, W - pad * 2, imgH, 32);
+        ctx.clip();
+        drawCover(imgs.product, pad, imgY, W - pad * 2, imgH, 1.04 + lt * 0.03, 0, 0);
+        ctx.restore();
+
+        // Two pricing cards side-by-side
+        const rowY = imgY + imgH + 26;
+        const cardW = (W - pad * 2 - 20) / 2;
+        const cardH = 162;
+
+        const c1 = easeSpring(seg(lt, 0.35, 0.5));
+        const c2 = easeSpring(seg(lt, 0.65, 0.5));
+        const c3 = easeSpring(seg(lt, 1.05, 0.55));
+
+        const drawPriceCard = (x, s, title, sub, price) => {
+          if (s <= 0.01) return;
+          ctx.save();
+          ctx.translate(x + cardW / 2, rowY + cardH / 2);
+          ctx.scale(s, s);
+          roundRectPath(-cardW / 2, -cardH / 2, cardW, cardH, 26);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(2,2,2,0.08)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.font = '700 28px "Satoshi", system-ui, sans-serif';
+          ctx.fillStyle = '#111111';
+          ctx.textBaseline = 'top';
+          ctx.fillText(title, -cardW / 2 + 24, -cardH / 2 + 24);
+          ctx.font = '500 22px "Satoshi", system-ui, sans-serif';
+          ctx.fillStyle = 'rgba(2,2,2,0.6)';
+          ctx.fillText(sub, -cardW / 2 + 24, -cardH / 2 + 60);
+
+          drawPill(-cardW / 2 + 24, cardH / 2 - 68, price, '#EEF92C', '#020202', 36, 22, 8);
+          ctx.restore();
+        };
+
+        drawPriceCard(pad, c1, 'Fitting Labour', 'Clean copper-pipe install', '£100');
+        drawPriceCard(pad + cardW + 20, c2, 'Chrome Bidet Kit', 'Spray, hose & brass T-valve', '+ £25');
+
+        // Total All-In Dark Banner
+        const totY = rowY + cardH + 22;
+        if (c3 > 0.01) {
+          ctx.save();
+          ctx.translate(W / 2, totY + 74);
+          ctx.scale(c3, c3);
+          roundRectPath(-(W - pad * 2) / 2, -74, W - pad * 2, 148, 28);
+          ctx.fillStyle = '#141414';
+          ctx.fill();
+
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = '700 22px "Satoshi", system-ui, sans-serif';
+          ctx.fillStyle = '#EEF92C';
+          ctx.fillText('SUPPLY & FIT COMPLETE', 0, -32);
+          ctx.font = '900 54px "Satoshi", system-ui, sans-serif';
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillText('£125 ALL-IN', 0, 20);
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      /* =====================================================
+         SCENE 4 (11.2s – 15.0s): Strong Facebook CTA Finale
+         ===================================================== */
+      if (t >= 11.2) {
+        const lt = t - 11.2;
+        const alpha = easeOut(seg(lt, 0, 0.4));
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        // Sleek radial obsidian studio backdrop
+        const rg = ctx.createRadialGradient(W / 2, H * 0.35, 40, W / 2, H * 0.45, W * 0.85);
+        rg.addColorStop(0, '#242424');
+        rg.addColorStop(1, '#0B0B0B');
+        ctx.fillStyle = rg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle animated logo cube
+        const logoS = easeSpring(seg(lt, 0.1, 0.6));
+        const cy = H * (isReels ? 0.34 : isTall ? 0.28 : 0.25);
+        if (logoS > 0.01) {
+          ctx.save();
+          ctx.translate(W / 2, cy);
+          ctx.scale(logoS, logoS);
+          drawCubeLogo(0, 0, 160);
+          ctx.restore();
+        }
+
+        // Brand Wordmark
+        const wP = easeOut(seg(lt, 0.3, 0.45));
+        ctx.save();
+        ctx.globalAlpha *= wP;
+        ctx.font = '900 72px "Satoshi", system-ui, sans-serif';
+        ctx.textBaseline = 'middle';
+        const part1 = 'TileTap';
+        const part2 = 'Timber';
+        const tw1 = ctx.measureText(part1).width;
+        const tw2 = ctx.measureText(part2).width;
+        const sx = W / 2 - (tw1 + tw2) / 2;
+        ctx.fillStyle = '#FAF9F7';
+        ctx.fillText(part1, sx, cy + 135);
+        ctx.fillStyle = '#FF641E';
+        ctx.fillText(part2, sx + tw1, cy + 135);
+        ctx.restore();
+
+        // Sub-line
+        ctx.font = '500 32px "Satoshi", system-ui, sans-serif';
+        ctx.fillStyle = 'rgba(250,249,247,0.75)';
+        ctx.textAlign = 'center';
+        ctx.fillText('Bidet Shower Fitting · £100 Labour · £125 All-In', W / 2, cy + 205);
+
+        // Pulsing Yellow CTA Button
+        const ctaS = easeSpring(seg(lt, 0.55, 0.55)) * (1 + Math.sin(lt * 6) * 0.025);
+        const ctaY = cy + 268;
+        if (ctaS > 0.01) {
+          ctx.save();
+          ctx.translate(W / 2, ctaY + 46);
+          ctx.scale(ctaS, ctaS);
+          drawCenteredPill(0, -46, 'HIRE & BOOK NOW  →', '#EEF92C', '#020202', 40, 56, 24);
+          ctx.restore();
+        }
+
+        // WhatsApp & Website Strip
+        const infoY = ctaY + 150;
+        const infoA = easeOut(seg(lt, 0.85, 0.45));
+        ctx.save();
+        ctx.globalAlpha *= infoA;
+        roundRectPath(pad + 40, infoY, W - (pad + 40) * 2, 136, 26);
+        ctx.fillStyle = 'rgba(255,255,255,0.07)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.font = '700 36px "Satoshi", system-ui, sans-serif';
+        ctx.fillStyle = '#3CCF6E';
+        ctx.fillText('WhatsApp: +44 7438 709790', W / 2, infoY + 48);
+        ctx.font = '700 30px "Satoshi", system-ui, sans-serif';
+        ctx.fillStyle = '#FAF9F7';
+        ctx.fillText('www.tiletaptimber.co.uk', W / 2, infoY + 98);
+        ctx.restore();
+
+        // Bottom trust footer
+        ctx.font = '600 24px "Satoshi", system-ui, sans-serif';
+        ctx.fillStyle = 'rgba(250,249,247,0.58)';
+        ctx.textAlign = 'center';
+        ctx.fillText('★ 5.0 Google Rated  ·  North & East London  ·  Morning & Afternoon Slots', W / 2, H - 64);
+
+        ctx.restore();
+      }
+    }
+
+    function tick(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      if (playing || exporting) {
+        elapsed += dt;
+        if (!exporting && elapsed >= DURATION) elapsed = 0;
+      }
+      render(Math.min(elapsed, DURATION - 0.001));
+      progressEl.style.width = `${Math.min(100, (elapsed / DURATION) * 100)}%`;
+      requestAnimationFrame(tick);
+    }
+
+    // Gentle synthesized upbeat background jingle for exported video
+    function startAudioTrack() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      const ac = new AC();
+      const dest = ac.createMediaStreamDestination();
+      const notes = [261.63, 329.63, 392.0, 523.25, 392.0, 329.63, 293.66, 392.0, 440.0, 523.25, 659.25, 523.25];
+      const now = ac.currentTime;
+      for (let i = 0; i < 30; i++) {
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = notes[i % notes.length];
+        const t0 = now + i * 0.5;
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(0.08, t0 + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.44);
+        osc.connect(gain);
+        gain.connect(dest);
+        osc.start(t0);
+        osc.stop(t0 + 0.48);
+      }
+      return { ac, stream: dest.stream };
+    }
+
+    async function exportVideo() {
+      if (exporting) return;
+      if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
+        statusEl.innerHTML = 'Open <strong>https://tiletaptimber.vercel.app/ad/bidet-shower</strong> in Chrome to download the MP4/WebM video.';
+        return;
+      }
+      exporting = true;
+      playing = true;
+      elapsed = 0;
+      lastTs = performance.now();
+      exportBtn.disabled = true;
+      playBtn.disabled = true;
+      statusEl.innerHTML = 'Recording HD 15s Facebook Ad… <strong>please wait 15 seconds</strong>';
+
+      const videoStream = canvas.captureStream(30);
+      const audio = startAudioTrack();
+      const combined = new MediaStream([
+        ...videoStream.getVideoTracks(),
+        ...(audio ? audio.stream.getAudioTracks() : []),
+      ]);
+
+      const mimeCandidates = [
+        'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+        'video/mp4',
+        'video/webm;codecs=vp9,opus',
+        'video/webm;codecs=vp8,opus',
+        'video/webm',
+      ];
+      const mimeType = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || '';
+      const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
+
+      const chunks = [];
+      const rec = new MediaRecorder(combined, mimeType ? { mimeType, videoBitsPerSecond: 5500000 } : { videoBitsPerSecond: 5500000 });
+      rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop = () => {
+        if (audio) audio.ac.close().catch(() => {});
+        const blob = new Blob(chunks, { type: mimeType || 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `tiletaptimber-bidet-shower-${FORMATS[curFmt].name}.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        exporting = false;
+        exportBtn.disabled = false;
+        playBtn.disabled = false;
+        statusEl.innerHTML = `<strong>Video downloaded!</strong> Ready to upload to Facebook Ads (${ext.toUpperCase()}).`;
+      };
+
+      rec.start(250);
+      setTimeout(() => {
+        if (rec.state !== 'inactive') rec.stop();
+      }, DURATION * 1000 + 180);
+    }
+
+    playBtn.addEventListener('click', () => {
+      playing = !playing;
+      playBtn.textContent = playing ? 'Pause' : 'Play';
+    });
+
+    replayBtn.addEventListener('click', () => {
+      elapsed = 0;
+      playing = true;
+      playBtn.textContent = 'Pause';
+    });
+
+    exportBtn.addEventListener('click', exportVideo);
+
+    document.querySelectorAll('.fmt').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (exporting) return;
+        document.querySelectorAll('.fmt').forEach((b) => b.classList.remove('is-on'));
+        btn.classList.add('is-on');
+        curFmt = btn.dataset.fmt;
+        canvas.width = FORMATS[curFmt].w;
+        canvas.height = FORMATS[curFmt].h;
+        elapsed = 0;
+      });
+    });
+
+    (async () => {
+      const [copper, fitting, product] = await Promise.all([
+        loadImg('/assets/bidet-shower-fitting/copper-fitting.jpg'),
+        loadImg('/assets/bidet-shower-fitting/fitting.jpg'),
+        loadImg('/assets/bidet-shower-fitting/product.jpg'),
+      ]);
+      imgs.copper = copper;
+      imgs.fitting = fitting;
+      imgs.product = product;
+      statusEl.textContent = 'Ready · 15-second animated Facebook Ad (1080p HD)';
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

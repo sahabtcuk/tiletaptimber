@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2" />
+  <title>TileTapTimber — Online Business Card Studio (85×55mm Print Ready)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --ink: #141414;
+      --muted: rgba(20, 20, 20, 0.64);
+      --yellow: #f2fe00;
+      --orange: #ff641e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 14px 12px 56px;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .top-bar {
+      background: #141414;
+      color: #faf9f7;
+      border-radius: 22px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .top-bar h1 {
+      margin: 0;
+      font-family: 'Satoshi', 'Inter', sans-serif;
+      font-size: clamp(18px, 2.8vw, 23px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .top-bar h1 em { font-style: normal; color: var(--orange); }
+    .top-bar p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.74);
+    }
+    .top-pill {
+      background: var(--yellow);
+      color: #111;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Main 2-column studio layout */
+    .studio {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .studio { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: #fff;
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(20, 20, 20, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .panel--sticky { position: sticky; top: 12px; }
+    @media (max-width: 900px) { .panel--sticky { position: static; } }
+
+    .sec-h {
+      margin: 0;
+      font-family: 'Satoshi', 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sec-h small { font-weight: 600; font-size: 11.5px; color: var(--muted); }
+
+    /* Live SVG Preview Stage */
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .card-lbl {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .card-frame {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(0, 0, 0, 0.08);
+      background: #141414;
+    }
+    .card-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Download Action Bar */
+    .dl-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn {
+      border: 0;
+      border-radius: 13px;
+      padding: 11px 12px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.14s, opacity 0.14s, background 0.14s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn--pri { background: #141414; color: var(--yellow); }
+    .btn--pri:hover { background: #222; }
+    .btn--sec { background: #f3f0e8; color: #141414; border: 1px solid rgba(20, 20, 20, 0.14); }
+    .btn--sec:hover { background: #eae5d8; }
+    .btn--accent { background: var(--yellow); color: #141414; border: 1px solid rgba(110, 118, 0, 0.35); grid-column: 1 / -1; }
+    .dl-msg {
+      margin: 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #15803d;
+      text-align: center;
+      min-height: 18px;
+    }
+
+    /* Swatch presets */
+    .presets {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 8px;
+    }
+    .preset {
+      border: 1.5px solid rgba(20, 20, 20, 0.12);
+      background: #faf9f6;
+      border-radius: 12px;
+      padding: 7px 9px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #141414;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      text-align: left;
+      transition: all 0.15s;
+    }
+    .preset.is-on {
+      border-color: #141414;
+      background: #141414;
+      color: var(--yellow);
+    }
+    .preset i {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      flex: none;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Custom color pickers & inputs */
+    .col-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .col-pick {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .col-pick input[type="color"] {
+      width: 100%;
+      height: 36px;
+      border: 1.5px solid rgba(20, 20, 20, 0.14);
+      border-radius: 10px;
+      background: #fff;
+      padding: 2px;
+      cursor: pointer;
+    }
+    .toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chk {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f5f3ec;
+      border: 1px solid rgba(20, 20, 20, 0.1);
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+    .chk input { accent-color: #141414; width: 15px; height: 15px; }
+
+    .fgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 520px) { .fgrid { grid-template-columns: 1fr; } }
+    .fld {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .fld--full { grid-column: 1 / -1; }
+    .fld span {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .fld input, .fld textarea {
+      width: 100%;
+      border: 1.5px solid rgba(20, 20, 20, 0.14);
+      background: #faf9f6;
+      border-radius: 11px;
+      padding: 9px 11px;
+      font: inherit;
+      font-size: 13.5px;
+      color: #141414;
+      outline: none;
+    }
+    .fld input:focus, .fld textarea:focus {
+      border-color: #141414;
+      background: #fff;
+    }
+    .fld textarea { resize: vertical; min-height: 112px; line-height: 1.45; }
+
+    .reset-btn {
+      background: transparent;
+      border: 1px solid rgba(20, 20, 20, 0.16);
+      color: var(--muted);
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .reset-btn:hover { background: #141414; color: #fff; }
+
+    /* Exact 2-page 85x55mm print sheet */
+    #print-sheet { display: none; }
+    @media print {
+      @page { size: 85mm 55mm; margin: 0; }
+      body { padding: 0; background: #fff; }
+      .wrap { display: none !important; }
+      #print-sheet { display: block !important; }
+      .print-page {
+        width: 85mm;
+        height: 55mm;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden;
+      }
+      .print-page:last-child { page-break-after: auto; break-after: auto; }
+      .print-page svg { width: 85mm; height: 55mm; display: block; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top-bar">
+      <div>
+        <h1>TileTap<em>Timber</em> — Business Card Studio</h1>
+        <p>Change background colour, edit any text or services live, and download Print-Ready 600 DPI PNG / Vector SVG / 2-Page PDF (UK 85×55mm).</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><a href="/brand/tshirt" style="color:#faf9f7;text-decoration:none;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);">T-Shirt Studio</a><a href="/" style="color:#faf9f7;text-decoration:none;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);">Website &#8599;</a><span class="top-pill">2-Sided · 85×55mm</span></div>
+    </header>
+
+    <div class="studio">
+      <!-- LEFT: LIVE FRONT + BACK PREVIEW + DOWNLOADS -->
+      <section class="panel panel--sticky">
+        <div class="sec-h">
+          <span>Live Print Preview</span>
+          <small id="size-note">UK Standard 85 × 55 mm</small>
+        </div>
+
+        <div class="cards-stack">
+          <div class="card-box">
+            <div class="card-lbl"><span>Page 1 · Front Side</span><span>Real-time vector</span></div>
+            <div class="card-frame" id="front-stage"></div>
+          </div>
+          <div class="card-box">
+            <div class="card-lbl"><span>Page 2 · Back Side</span><span>Services + Scannable QR</span></div>
+            <div class="card-frame" id="back-stage"></div>
+          </div>
+        </div>
+
+        <div class="dl-grid">
+          <button type="button" class="btn btn--pri" id="dl-front-png">&#8595; Front PNG (HD)</button>
+          <button type="button" class="btn btn--pri" id="dl-back-png">&#8595; Back PNG (HD)</button>
+          <button type="button" class="btn btn--sec" id="dl-front-svg">&#8595; Front SVG (Vector)</button>
+          <button type="button" class="btn btn--sec" id="dl-back-svg">&#8595; Back SVG (Vector)</button>
+          <button type="button" class="btn btn--accent" id="btn-print">&#128424; Print / Save 2-Page PDF (85×55mm)</button>
+        </div>
+        <p class="dl-msg" id="dl-msg" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- RIGHT: COLOUR + TEXT CUSTOMIZER -->
+      <section class="panel">
+        <div class="sec-h">
+          <span>1. Background Colour Presets</span>
+          <button type="button" class="reset-btn" id="btn-reset">Reset Default</button>
+        </div>
+
+        <div class="presets" id="presets"></div>
+
+        <div class="col-row">
+          <label class="col-pick">Background 1
+            <input type="color" id="c-bg1" value="#141414" />
+          </label>
+          <label class="col-pick">Background 2
+            <input type="color" id="c-bg2" value="#1f1f1f" />
+          </label>
+          <label class="col-pick">Highlight Pill
+            <input type="color" id="c-acc" value="#f2fe00" />
+          </label>
+        </div>
+
+        <div class="toggles">
+          <label class="chk"><input type="checkbox" id="t-light" /> Light Text Mode (for light backgrounds)</label>
+          <label class="chk"><input type="checkbox" id="t-qr" checked /> Show Scannable QR</label>
+          <label class="chk"><input type="checkbox" id="t-bleed" /> Add 3mm UK Print Bleed</label>
+        </div>
+
+        <div class="sec-h">
+          <span>2. Edit Front &amp; Back Text</span>
+          <small>Updates instantly</small>
+        </div>
+
+        <div class="fgrid">
+          <label class="fld">
+            <span>Brand First Part</span>
+            <input type="text" id="f-b1" value="TileTap" />
+          </label>
+          <label class="fld">
+            <span>Brand Accent Part</span>
+            <input type="text" id="f-b2" value="Timber" />
+          </label>
+          <label class="fld">
+            <span>Top Badge</span>
+            <input type="text" id="f-badge" value="24/7 Service" />
+          </label>
+          <label class="fld">
+            <span>Phone Label</span>
+            <input type="text" id="f-phlbl" value="Call / WhatsApp" />
+          </label>
+          <label class="fld fld--full">
+            <span>Tagline</span>
+            <input type="text" id="f-tag" value="Every Home Trade, Under One Roof" />
+          </label>
+          <label class="fld">
+            <span>Your Name (optional)</span>
+            <input type="text" id="f-name" value="" placeholder="Leave blank for company card" />
+          </label>
+          <label class="fld">
+            <span>Role / Title (optional)</span>
+            <input type="text" id="f-role" value="" placeholder="e.g. Director" />
+          </label>
+          <label class="fld">
+            <span>Phone / WhatsApp</span>
+            <input type="text" id="f-phone" value="+44 7438 709790" />
+          </label>
+          <label class="fld">
+            <span>Email</span>
+            <input type="text" id="f-email" value="sahab.tcuk@gmail.com" />
+          </label>
+          <label class="fld fld--full">
+            <span>Website</span>
+            <input type="text" id="f-web" value="www.tiletaptimber.co.uk" />
+          </label>
+          <label class="fld">
+            <span>Back Heading</span>
+            <input type="text" id="f-bkhead" value="Our Core Services" />
+          </label>
+          <label class="fld">
+            <span>Rating Pill</span>
+            <input type="text" id="f-stars" value="5.0 ★ Rated · Insured" />
+          </label>
+          <label class="fld fld--full">
+            <span>QR Caption</span>
+            <input type="text" id="f-qrcap" value="Scan for Free Quote &amp; Online Booking" />
+          </label>
+          <label class="fld fld--full">
+            <span>Services List (1 per line — up to 12 shown cleanly)</span>
+            <textarea id="f-svcs">Tiling
+Kitchen Fitting
+Door Fitting
+Bidet Shower Fitting
+TV Mounting
+Tap Change
+Bathroom Fitting
+Plumbing
+Carpentry
+Garden Slabs &amp; Gardening
+Property Maintenance
+Painting &amp; Plastering</textarea>
+          </label>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="print-sheet" aria-hidden="true"></div>
+
+  <script>
+  (function () {
+    var QR_PATH_D = "elements";
+    var PRESETS = [
+      { id: 'obsidian', name: 'Obsidian Black', bg1: '#141414', bg2: '#202020', acc: '#f2fe00', light: false },
+      { id: 'navy',     name: 'Navy Blue',      bg1: '#0e1d30', bg2: '#162d49', acc: '#f2fe00', light: false },
+      { id: 'forest',   name: 'Forest Green',   bg1: '#0f2921', bg2: '#183f32', acc: '#f2fe00', light: false },
+      { id: 'slate',    name: 'Slate Grey',     bg1: '#232832', bg2: '#313846', acc: '#f2fe00', light: false },
+      { id: 'espresso', name: 'Espresso',       bg1: '#241a15', bg2: '#36271f', acc: '#f2fe00', light: false },
+      { id: 'teal',     name: 'Petrol Teal',    bg1: '#0d2b33', bg2: '#15424d', acc: '#f2fe00', light: false },
+      { id: 'cream',    name: 'Warm Cream',     bg1: '#f3e8d7', bg2: '#fffaf2', acc: '#141414', light: true  },
+    ];
+
+    var DEFAULTS = {
+      bg1: '#141414', bg2: '#202020', acc: '#f2fe00', light: false, qr: true, bleed: false,
+      b1: 'TileTap', b2: 'Timber', badge: '24/7 Service', phlbl: 'Call / WhatsApp',
+      tag: 'Every Home Trade, Under One Roof', name: '', role: '',
+      phone: '+44 7438 709790', email: 'sahab.tcuk@gmail.com', web: 'www.tiletaptimber.co.uk',
+      bkhead: 'Our Core Services', stars: '5.0 ★ Rated · Insured',
+      qrcap: 'Scan for Free Quote & Online Booking',
+      svcs: 'Tiling\nKitchen Fitting\nDoor Fitting\nBidet Shower Fitting\nTV Mounting\nTap Change\nBathroom Fitting\nPlumbing\nCarpentry\nGarden Slabs & Gardening\nProperty Maintenance\nPainting & Plastering'
+    };
+
+    var el = function (id) { return document.getElementById(id); };
+    var esc = function (s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    };
+
+    function readCfg() {
+      return {
+        bg1: el('c-bg1').value,
+        bg2: el('c-bg2').value,
+        acc: el('c-acc').value,
+        light: el('t-light').checked,
+        qr: el('t-qr').checked,
+        bleed: el('t-bleed').checked,
+        b1: el('f-b1').value.trim(),
+        b2: el('f-b2').value.trim(),
+        badge: el('f-badge').value.trim(),
+        phlbl: el('f-phlbl').value.trim(),
+        tag: el('f-tag').value.trim(),
+        name: el('f-name').value.trim(),
+        role: el('f-role').value.trim(),
+        phone: el('f-phone').value.trim(),
+        email: el('f-email').value.trim(),
+        web: el('f-web').value.trim(),
+        bkhead: el('f-bkhead').value.trim(),
+        stars: el('f-stars').value.trim(),
+        qrcap: el('f-qrcap').value.trim(),
+        svcs: el('f-svcs').value.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 12)
+      };
+    }
+
+    function logoGroup(x, y, size, isLight) {
+      var sc = (size / 48).toFixed(4);
+      var f1 = isLight ? '#181818' : '#262A32';
+      var f2 = isLight ? '#2F2F2F' : '#3B404C';
+      var st = isLight ? 'none' : 'rgba(255,255,255,0.2)';
+      return '<g transform="translate(' + x + ',' + y + ') scale(' + sc + ')">'
+        + '<path d="M24 4.5L41.5 14.3L24 24.1L6.5 14.3L24 4.5Z" fill="#FF641E"/>'
+        + '<path d="M24 7.4L36.4 14.3L24 21.2L11.6 14.3L24 7.4Z" stroke="#FFB28D" stroke-opacity="0.7" stroke-width="1" fill="none"/>'
+        + '<path d="M6.5 17.4L22.4 26.3V43.5L6.5 34.6V17.4Z" fill="' + f1 + '" stroke="' + st + '" stroke-width="0.8"/>'
+        + '<path d="M14.5 25.4C14.5 25.4 11.4 29 11.4 31.1C11.4 32.8 12.8 34.2 14.5 34.2C16.2 34.2 17.6 32.8 17.6 31.1C17.6 29 14.5 25.4 14.5 25.4Z" fill="#FAF9F7"/>'
+        + '<path d="M41.5 17.4L25.6 26.3V43.5L41.5 34.6V17.4Z" fill="' + f2 + '" stroke="' + st + '" stroke-width="0.8"/>'
+        + '<path d="M29.1 29.4L37.9 24.4M29.1 34L37.9 29M29.1 38.6L37.9 33.6" stroke="#FAF9F7" stroke-opacity="0.75" stroke-width="1.65" stroke-linecap="round"/>'
+        + '</g>';
+    }
+
+    function bleedFrame(W, H, pad) {
+      if (!pad) return '';
+      return '<rect x="' + pad + '" y="' + pad + '" width="' + (W - pad * 2) + '" height="' + (H - pad * 2) + '" fill="none" stroke="rgba(255,100,30,0.55)" stroke-width="1.4" stroke-dasharray="6,5"/>';
+    }
+
+    function buildFrontSVG(c, includeGuide) {
+      var pad = c.bleed ? 30 : 0; // 3mm bleed on 85x55mm => 30 units at 10 units/mm
+      var W = 850 + pad * 2, H = 550 + pad * 2;
+      var ox = pad, oy = pad;
+      var ink = c.light ? '#141414' : '#FAF9F7';
+      var inkSub = c.light ? 'rgba(20,20,20,0.74)' : 'rgba(250,249,247,0.84)';
+      var inkMut = c.light ? 'rgba(20,20,20,0.58)' : 'rgba(255,255,255,0.62)';
+      var pillBg = c.acc;
+      var pillInk = c.light ? '#F2FE00' : '#111111';
+      var badgeBg = c.light ? '#141414' : 'rgba(242,254,0,0.14)';
+      var badgeStroke = c.light ? '#141414' : 'rgba(242,254,0,0.48)';
+      var badgeInk = c.light ? '#F2FE00' : c.acc;
+
+      var badgeW = Math.max(150, c.badge.length * 11 + 42);
+      var webW = Math.max(280, c.web.length * 13.5 + 48);
+
+      var personHtml = '';
+      if (c.name || c.role) {
+        personHtml += '<g transform="translate(' + (ox + 60) + ',' + (oy + 318) + ')">';
+        if (c.name) personHtml += '<text x="0" y="0" fill="' + ink + '" font-family="Satoshi, Inter, sans-serif" font-size="31" font-weight="800">' + esc(c.name) + '</text>';
+        if (c.role) personHtml += '<text x="0" y="' + (c.name ? 28 : 0) + '" fill="' + inkSub + '" font-family="Inter, sans-serif" font-size="20" font-weight="600">' + esc(c.role) + '</text>';
+        personHtml += '</g>';
+      }
+
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '">'
+        + '<defs>'
+        + '<linearGradient id="fbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + c.bg2 + '"/><stop offset="100%" stop-color="' + c.bg1 + '"/></linearGradient>'
+        + '<radialGradient id="fglow" cx="86%" cy="18%" r="48%"><stop offset="0%" stop-color="#FF641E" stop-opacity="' + (c.light ? '0.12' : '0.2') + '"/><stop offset="100%" stop-color="#FF641E" stop-opacity="0"/></radialGradient>'
+        + '<linearGradient id="fbar" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FF641E"/><stop offset="100%" stop-color="' + (c.light ? '#141414' : c.acc) + '"/></linearGradient>'
+        + '</defs>'
+        + '<rect width="' + W + '" height="' + H + '" fill="url(#fbg)"/>'
+        + '<rect width="' + W + '" height="' + H + '" fill="url(#fglow)"/>'
+        + '<rect x="0" y="' + (H - 13 - pad) + '" width="' + W + '" height="' + (13 + pad) + '" fill="url(#fbar)"/>'
+        + logoGroup(ox + 58, oy + 52, 108, c.light)
+        + '<text x="' + (ox + 184) + '" y="' + (oy + 124) + '" fill="' + ink + '" font-family="Satoshi, Inter, sans-serif" font-size="56" font-weight="900" letter-spacing="-1.6">'
+        + esc(c.b1) + '<tspan fill="#FF641E">' + esc(c.b2) + '</tspan></text>'
+        + (c.badge ? (
+            '<rect x="' + (ox + 850 - 58 - badgeW) + '" y="' + (oy + 84) + '" width="' + badgeW + '" height="40" rx="20" fill="' + badgeBg + '" stroke="' + badgeStroke + '" stroke-width="2"/>'
+            + '<text x="' + (ox + 850 - 58 - badgeW / 2) + '" y="' + (oy + 110) + '" text-anchor="middle" fill="' + badgeInk + '" font-family="Inter, sans-serif" font-size="18" font-weight="800" letter-spacing="1">' + esc(c.badge.toUpperCase()) + '</text>'
+          ) : '')
+        + '<text x="' + (ox + 60) + '" y="' + (oy + (c.name || c.role ? 268 : 292)) + '" fill="' + inkSub + '" font-family="Satoshi, Inter, sans-serif" font-size="29" font-weight="600">' + esc(c.tag) + '</text>'
+        + personHtml
+        + '<rect x="' + (ox + 58) + '" y="' + (oy + 432) + '" width="' + webW + '" height="48" rx="24" fill="' + pillBg + '"/>'
+        + '<text x="' + (ox + 58 + webW / 2) + '" y="' + (oy + 463) + '" text-anchor="middle" fill="' + pillInk + '" font-family="Satoshi, Inter, sans-serif" font-size="24" font-weight="800">' + esc(c.web) + '</text>'
+        + '<text x="' + (ox + 792) + '" y="' + (oy + 443) + '" text-anchor="end" fill="' + inkMut + '" font-family="Inter, sans-serif" font-size="18" font-weight="600">' + esc(c.phlbl) + '</text>'
+        + '<text x="' + (ox + 792) + '" y="' + (oy + 476) + '" text-anchor="end" fill="' + ink + '" font-family="Satoshi, Inter, sans-serif" font-size="29" font-weight="800">' + esc(c.phone) + '</text>'
+        + (includeGuide ? bleedFrame(W, H, pad) : '')
+        + '</svg>';
+    }
+
+    function buildBackSVG(c, includeGuide) {
+      var pad = c.bleed ? 30 : 0;
+      var W = 850 + pad * 2, H = 550 + pad * 2;
+      var ox = pad, oy = pad;
+      var ink = c.light ? '#141414' : '#FAF9F7';
+      var inkSub = c.light ? 'rgba(20,20,20,0.84)' : 'rgba(250,249,247,0.92)';
+      var inkMut = c.light ? 'rgba(20,20,20,0.68)' : 'rgba(255,255,255,0.78)';
+      var divCol = c.light ? 'rgba(20,20,20,0.14)' : 'rgba(255,255,255,0.16)';
+      var iconCol = c.light ? '#FF641E' : c.acc;
+      var starBg = c.light ? '#141414' : 'rgba(255,255,255,0.09)';
+      var starInk = c.light ? '#F2FE00' : c.acc;
+
+      var rightCol = c.qr ? 235 : 0;
+      var colW = c.qr ? 270 : 370;
+
+      var svcsHtml = '';
+      c.svcs.forEach(function (s, i) {
+        var col = i % 2;
+        var row = Math.floor(i / 2);
+        var sx = ox + 50 + col * colW;
+        var sy = oy + 112 + row * 38;
+        svcsHtml += '<circle cx="' + (sx + 6) + '" cy="' + (sy - 7) + '" r="5.5" fill="#FF641E"/>'
+          + '<text x="' + (sx + 21) + '" y="' + sy + '" fill="' + inkSub + '" font-family="Satoshi, Inter, sans-serif" font-size="21" font-weight="600">' + esc(s) + '</text>';
+      });
+
+      var footY = oy + 368;
+      var contactHtml = ''
+        + '<line x1="' + (ox + 50) + '" y1="' + (footY - 22) + '" x2="' + (ox + 850 - 50 - rightCol) + '" y2="' + (footY - 22) + '" stroke="' + divCol + '" stroke-width="2"/>'
+        // Phone icon + text
+        + '<g transform="translate(' + (ox + 50) + ',' + (footY + 2) + ') scale(1.1)" fill="none" stroke="' + iconCol + '" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5L16 14l4 1.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></g>'
+        + '<text x="' + (ox + 86) + '" y="' + (footY + 22) + '" fill="' + ink + '" font-family="Satoshi, Inter, sans-serif" font-size="23.5" font-weight="700">' + esc(c.phone) + (c.phlbl ? ' (' + esc(c.phlbl) + ')' : '') + '</text>'
+        // Mail icon + text
+        + '<g transform="translate(' + (ox + 50) + ',' + (footY + 45) + ') scale(1.1)" fill="none" stroke="' + iconCol + '" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></g>'
+        + '<text x="' + (ox + 86) + '" y="' + (footY + 65) + '" fill="' + ink + '" font-family="Satoshi, Inter, sans-serif" font-size="23.5" font-weight="600">' + esc(c.email) + '</text>'
+        // Web icon + text
+        + '<g transform="translate(' + (ox + 50) + ',' + (footY + 88) + ') scale(1.1)" fill="none" stroke="' + iconCol + '" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></g>'
+        + '<text x="' + (ox + 86) + '" y="' + (footY + 108) + '" fill="' + ink + '" font-family="Satoshi, Inter, sans-serif" font-size="23.5" font-weight="700">' + esc(c.web) + '</text>';
+
+      var qrHtml = '';
+      if (c.qr) {
+        var qx = ox + 602, qy = oy + 52, qbox = 198, qin = 166;
+        var qscale = (qin / 29).toFixed(4);
+        var capWords = c.qrcap.split(' ');
+        var mid = Math.ceil(capWords.length / 2);
+        var cap1 = capWords.slice(0, mid).join(' ');
+        var cap2 = capWords.slice(mid).join(' ');
+        qrHtml = ''
+          + '<rect x="' + qx + '" y="' + qy + '" width="' + qbox + '" height="' + qbox + '" rx="22" fill="#FFFFFF" stroke="' + (c.light ? 'rgba(20,20,20,0.12)' : 'none') + '" stroke-width="2"/>'
+          + '<g transform="translate(' + (qx + 16) + ',' + (qy + 16) + ') scale(' + qscale + ')"><path fill="#111111" d="' + QR_PATH_D + '"/></g>'
+          + '<text x="' + (qx + qbox / 2) + '" y="' + (qy + qbox + 34) + '" text-anchor="middle" fill="' + inkMut + '" font-family="Inter, sans-serif" font-size="17" font-weight="700">' + esc(cap1) + '</text>'
+          + (cap2 ? '<text x="' + (qx + qbox / 2) + '" y="' + (qy + qbox + 56) + '" text-anchor="middle" fill="' + inkMut + '" font-family="Inter, sans-serif" font-size="17" font-weight="700">' + esc(cap2) + '</text>' : '')
+          + (c.stars ? (
+              '<rect x="' + (qx - 4) + '" y="' + (oy + 458) + '" width="' + (qbox + 8) + '" height="38" rx="19" fill="' + starBg + '" stroke="' + divCol + '" stroke-width="1.5"/>'
+              + '<text x="' + (qx + qbox / 2) + '" y="' + (oy + 483) + '" text-anchor="middle" fill="' + starInk + '" font-family="Satoshi, Inter, sans-serif" font-size="17.5" font-weight="800">' + esc(c.stars) + '</text>'
+            ) : '');
+      }
+
+      var headHtml = c.light
+        ? '<rect x="' + (ox + 50) + '" y="' + (oy + 42) + '" width="' + Math.max(195, c.bkhead.length * 12 + 34) + '" height="32" rx="16" fill="#F2FE00"/>'
+          + '<text x="' + (ox + 68) + '" y="' + (oy + 64) + '" fill="#141414" font-family="Inter, sans-serif" font-size="17.5" font-weight="800" letter-spacing="1.4">' + esc(c.bkhead.toUpperCase()) + '</text>'
+        : '<text x="' + (ox + 50) + '" y="' + (oy + 68) + '" fill="' + c.acc + '" font-family="Inter, sans-serif" font-size="19" font-weight="800" letter-spacing="2">' + esc(c.bkhead.toUpperCase()) + '</text>';
+
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '">'
+        + '<defs><linearGradient id="bbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + c.bg2 + '"/><stop offset="100%" stop-color="' + c.bg1 + '"/></linearGradient></defs>'
+        + '<rect width="' + W + '" height="' + H + '" fill="url(#bbg)"/>'
+        + headHtml
+        + svcsHtml
+        + contactHtml
+        + qrHtml
+        + (includeGuide ? bleedFrame(W, H, pad) : '')
+        + '</svg>';
+    }
+
+    function render() {
+      var c = readCfg();
+      el('front-stage').innerHTML = buildFrontSVG(c, true);
+      el('back-stage').innerHTML = buildBackSVG(c, true);
+      el('size-note').textContent = c.bleed ? '91 × 61 mm (incl. 3mm UK Print Bleed)' : 'UK Standard 85 × 55 mm';
+    }
+
+    function showMsg(txt) {
+      var m = el('dl-msg');
+      m.textContent = txt;
+      clearTimeout(m._t);
+      m._t = setTimeout(function () { m.textContent = ''; }, 3500);
+    }
+
+    function downloadBlob(blob, filename) {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    }
+
+    function downloadSVG(side) {
+      var c = readCfg();
+      var svg = side === 'front' ? buildFrontSVG(c, false) : buildBackSVG(c, false);
+      downloadBlob(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }), 'tiletaptimber-card-' + side + '.svg');
+      showMsg('✓ Downloaded ' + side.toUpperCase() + ' Vector SVG!');
+    }
+
+    function downloadPNG(side) {
+      var c = readCfg();
+      var svg = side === 'front' ? buildFrontSVG(c, false) : buildBackSVG(c, false);
+      var pad = c.bleed ? 30 : 0;
+      var scale = 2.4; // ~2040x1320px (600 DPI crisp UK print!)
+      var cw = Math.round((850 + pad * 2) * scale);
+      var ch = Math.round((550 + pad * 2) * scale);
+      var img = new Image();
+      var svgBlob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+      var url = URL.createObjectURL(svgBlob);
+      img.onload = function () {
+        var canvas = document.createElement('canvas');
+        canvas.width = cw;
+        canvas.height = ch;
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, cw, ch);
+        URL.revokeObjectURL(url);
+        canvas.toBlob(function (pngBlob) {
+          downloadBlob(pngBlob, 'tiletaptimber-card-' + side + '-600dpi.png');
+          showMsg('✓ Downloaded ' + side.toUpperCase() + ' HD PNG (' + cw + '×' + ch + 'px)!');
+        }, 'image/png');
+      };
+      img.src = url;
+    }
+
+    // Build preset buttons
+    var preWrap = el('presets');
+    PRESETS.forEach(function (p, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'preset' + (i === 0 ? ' is-on' : '');
+      b.innerHTML = '<i style="background:linear-gradient(135deg,' + p.bg2 + ',' + p.bg1 + ')"></i><span>' + p.name + '</span>';
+      b.addEventListener('click', function () {
+        el('c-bg1').value = p.bg1;
+        el('c-bg2').value = p.bg2;
+        el('c-acc').value = p.acc;
+        el('t-light').checked = p.light;
+        preWrap.querySelectorAll('.preset').forEach(function (x) { x.classList.toggle('is-on', x === b); });
+        render();
+      });
+      preWrap.appendChild(b);
+    });
+
+    ['c-bg1','c-bg2','c-acc','t-light','t-qr','t-bleed','f-b1','f-b2','f-badge','f-phlbl','f-tag','f-name','f-role','f-phone','f-email','f-web','f-bkhead','f-stars','f-qrcap','f-svcs'].forEach(function (id) {
+      el(id).addEventListener('input', render);
+      el(id).addEventListener('change', render);
+    });
+
+    el('btn-reset').addEventListener('click', function () {
+      el('c-bg1').value = DEFAULTS.bg1;
+      el('c-bg2').value = DEFAULTS.bg2;
+      el('c-acc').value = DEFAULTS.acc;
+      el('t-light').checked = DEFAULTS.light;
+      el('t-qr').checked = DEFAULTS.qr;
+      el('t-bleed').checked = DEFAULTS.bleed;
+      el('f-b1').value = DEFAULTS.b1;
+      el('f-b2').value = DEFAULTS.b2;
+      el('f-badge').value = DEFAULTS.badge;
+      el('f-phlbl').value = DEFAULTS.phlbl;
+      el('f-tag').value = DEFAULTS.tag;
+      el('f-name').value = DEFAULTS.name;
+      el('f-role').value = DEFAULTS.role;
+      el('f-phone').value = DEFAULTS.phone;
+      el('f-email').value = DEFAULTS.email;
+      el('f-web').value = DEFAULTS.web;
+      el('f-bkhead').value = DEFAULTS.bkhead;
+      el('f-stars').value = DEFAULTS.stars;
+      el('f-qrcap').value = DEFAULTS.qrcap;
+      el('f-svcs').value = DEFAULTS.svcs;
+      preWrap.querySelectorAll('.preset').forEach(function (x, i) { x.classList.toggle('is-on', i === 0); });
+      render();
+      showMsg('Reset to default TileTapTimber card.');
+    });
+
+    el('dl-front-png').addEventListener('click', function () { downloadPNG('front'); });
+    el('dl-back-png').addEventListener('click', function () { downloadPNG('back'); });
+    el('dl-front-svg').addEventListener('click', function () { downloadSVG('front'); });
+    el('dl-back-svg').addEventListener('click', function () { downloadSVG('back'); });
+    el('btn-print').addEventListener('click', function () {
+      var c = readCfg();
+      el('print-sheet').innerHTML = '<div class="print-page">' + buildFrontSVG(c, false) + '</div><div class="print-page">' + buildBackSVG(c, false) + '</div>';
+      window.print();
+    });
+
+    render();
+  })();
+  </script>
+</body>
+</html>

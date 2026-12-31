@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2" />
+  <title>Custom T-Shirt &amp; Workwear Print Designer · TileTapTimber</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #111111;
+      --panel: #1b1b1b;
+      --ink: #faf9f7;
+      --muted: rgba(250, 249, 247, 0.68);
+      --orange: #ff641e;
+      --yellow: #eef92c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Satoshi", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100dvh;
+      padding: 18px 14px 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { width: min(820px, 100%); display: grid; gap: 14px; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 900; font-size: 16.5px; color: #fff; text-decoration: none; }
+    .brand span span { color: var(--orange); }
+    .tag { font-size: 11.5px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.08); color: var(--yellow); }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 24px;
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .controls-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .pills { display: flex; gap: 5px; flex-wrap: wrap; background: #121212; padding: 4px; border-radius: 999px; border: 1px solid rgba(255,255,255,.08); }
+    .pill { border: 0; background: transparent; color: var(--muted); font: 700 12px/1 inherit; padding: 8px 12px; border-radius: 999px; cursor: pointer; }
+    .pill.is-on { background: var(--yellow); color: #020202; }
+
+    /* Custom Text & Options Editor */
+    .ed-box {
+      background: #141416;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 18px;
+      padding: 14px;
+      display: grid;
+      gap: 12px;
+    }
+    .ed-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ed-title { font-size: 13px; font-weight: 800; color: #fff; margin: 0; }
+    .reset-btn { border: 0; background: rgba(255,255,255,.09); color: #fff; font: 700 11.5px/1 inherit; padding: 6px 11px; border-radius: 999px; cursor: pointer; }
+
+    .toggles { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .chk {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 7px 12px; border-radius: 999px;
+      background: #1e1e22; border: 1px solid rgba(255,255,255,.12);
+      font-size: 12px; font-weight: 700; color: #fff; cursor: pointer;
+    }
+    .chk input { accent-color: var(--orange); width: 15px; height: 15px; margin: 0; }
+
+    .swatches { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+    .sw-lbl { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .sw { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; }
+    .sw.is-on { border-color: #fff; transform: scale(1.12); }
+
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label.f { display: grid; gap: 4px; font-size: 11px; font-weight: 700; color: var(--muted); }
+    label.f input[type="text"], label.f textarea {
+      font: 600 13px/1.3 inherit;
+      color: #fff;
+      background: #1f1f24;
+      border: 1.5px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      padding: 9px 11px;
+      width: 100%;
+    }
+    label.f textarea { resize: vertical; min-height: 54px; }
+    label.f input[type="text"]:focus, label.f textarea:focus { outline: none; border-color: var(--orange); }
+    .sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .sl { display: grid; gap: 4px; font-size: 11px; font-weight: 700; color: var(--muted); }
+    .sl input[type="range"] { width: 100%; accent-color: var(--yellow); }
+
+    /* T-Shirt Visual Stage */
+    .stage {
+      position: relative;
+      border-radius: 20px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 390px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #2a2a2e 0%, #141416 100%);
+    }
+    .stage.is-light-bg { background: radial-gradient(circle at 50% 35%, #e7e5df 0%, #d2cfc7 100%); }
+    .stage-badge {
+      position: absolute; top: 12px; left: 14px;
+      font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+      padding: 5px 10px; border-radius: 999px;
+      background: rgba(0,0,0,.45); color: #fff;
+    }
+    .shirt-wrap { position: relative; width: min(370px, 92%); aspect-ratio: 1 / 1.04; display: flex; align-items: center; justify-content: center; }
+    .shirt-svg { width: 100%; height: 100%; filter: drop-shadow(0 26px 36px rgba(0,0,0,.45)); }
+    .artwork-overlay {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: all .2s ease;
+    }
+    .artwork-overlay.pos-back { top: 22%; left: 24%; width: 52%; height: 54%; }
+    .artwork-overlay.pos-chest { top: 28%; left: 48%; width: 27%; height: 16%; }
+    .artwork-overlay.pos-icon { top: 27%; left: 53%; width: 15%; height: 15%; }
+    .artwork-overlay canvas { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+    /* 1:1 Transparent Print Artwork Preview */
+    .checker {
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+      background-image:
+        linear-gradient(45deg, rgba(255,255,255,.06) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255,255,255,.06) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255,255,255,.06) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,.06) 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      background-color: #161618;
+      border: 1px solid rgba(255,255,255,.1);
+    }
+    .checker.is-light {
+      background-color: #f3f2ee;
+      background-image:
+        linear-gradient(45deg, rgba(0,0,0,.06) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(0,0,0,.06) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(0,0,0,.06) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(0,0,0,.06) 75%);
+    }
+    .checker canvas { max-width: 100%; max-height: 240px; object-fit: contain; }
+
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      flex: 1; min-width: 190px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 16px; border-radius: 999px; border: 0;
+      font: 700 13.5px/1 inherit; cursor: pointer; text-decoration: none;
+    }
+    .btn--yellow { background: var(--yellow); color: #020202; }
+    .btn--orange { background: var(--orange); color: #fff; }
+    .status { font-size: 12.5px; color: var(--muted); text-align: center; margin: 0; min-height: 1.3em; }
+    .status strong { color: var(--yellow); }
+    .tip { font-size: 12.5px; color: var(--muted); line-height: 1.55; margin: 0; }
+    .tip strong { color: #fff; }
+
+    @media (max-width: 560px) {
+      .g2, .sliders { grid-template-columns: 1fr; }
+      .swatches { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a href="/" class="brand">
+        <svg width="30" height="30" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 4.5L41.5 14.3L24 24.1L6.5 14.3Z" fill="#FF641E"/>
+          <path d="M6.5 17.4L22.4 26.3V43.5L6.5 34.6Z" fill="#FAF9F7"/>
+          <path d="M14.5 25.4C14.5 25.4 11.4 29 11.4 31.1A3.1 3.1 0 0 0 17.6 31.1C17.6 29 14.5 25.4 14.5 25.4Z" fill="#111111"/>
+          <path d="M41.5 17.4L25.6 26.3V43.5L41.5 34.6Z" fill="#D4D4D8"/>
+        </svg>
+        <span>TileTap<span>Timber</span> · T-Shirt Customizer</span>
+      </a>
+      <span class="tag">300 DPI PNG + Vector SVG</span>
+    </div>
+
+    <section class="card">
+      <!-- Mode & Shirt Colour Switcher -->
+      <div class="controls-row">
+        <div class="pills" id="layout-pills" role="group" aria-label="Side / Layout">
+          <button type="button" class="pill is-on" data-layout="front">Front Chest (Icon + Web)</button>
+          <button type="button" class="pill" data-layout="back">Back Side (Custom)</button>
+          <button type="button" class="pill" data-layout="icon">Icon Only</button>
+        </div>
+        <div class="pills" id="shirt-pills" role="group" aria-label="T-Shirt colour">
+          <button type="button" class="pill is-on" data-shirt="black">Black</button>
+          <button type="button" class="pill" data-shirt="navy">Navy</button>
+          <button type="button" class="pill" data-shirt="charcoal">Charcoal</button>
+          <button type="button" class="pill" data-shirt="white">White</button>
+        </div>
+      </div>
+
+      <!-- Live T-Shirt Preview -->
+      <div class="stage" id="stage">
+        <span class="stage-badge" id="stage-badge">Front Left Chest Preview</span>
+        <div class="shirt-wrap">
+          <svg class="shirt-svg" viewBox="0 0 400 416" fill="none" aria-label="T-shirt preview">
+            <path id="shirt-body" d="M126 30 C145 50 170 60 200 60 C230 60 255 50 274 30 L322 46 L388 122 L338 176 L300 144 L300 390 C300 398 294 404 286 404 L114 404 C106 404 100 398 100 390 L100 144 L62 176 L12 122 L78 46 Z" fill="#18181B" stroke="rgba(255,255,255,0.14)" stroke-width="2.5"/>
+            <path id="shirt-collar" d="M132 32 C152 54 174 66 200 66 C226 66 248 54 268 32" stroke="rgba(255,255,255,0.2)" stroke-width="8" stroke-linecap="round"/>
+          </svg>
+          <div class="artwork-overlay pos-chest" id="overlay">
+            <canvas id="shirt-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Customizer Editor -->
+      <div class="ed-box" id="editor-box">
+        <div class="ed-head">
+          <p class="ed-title" id="ed-title">Customize Front Side Text &amp; Icon</p>
+          <button type="button" class="reset-btn" id="reset-btn">Reset Default</button>
+        </div>
+
+        <div class="toggles">
+          <label class="chk" id="chk-icon-wrap"><input type="checkbox" id="opt-icon" checked />Show Logo Icon</label>
+          <label class="chk" id="chk-pill-wrap"><input type="checkbox" id="opt-pill" checked />Website Border Pill</label>
+          <div class="swatches" id="accent-swatches">
+            <span class="sw-lbl">Accent:</span>
+            <button type="button" class="sw is-on" data-acc="#FF641E" style="background:#FF641E;" title="Brand Orange"></button>
+            <button type="button" class="sw" data-acc="#EEF92C" style="background:#EEF92C;" title="Brand Yellow"></button>
+            <button type="button" class="sw" data-acc="#38BDF8" style="background:#38BDF8;" title="Sky Blue"></button>
+            <button type="button" class="sw" data-acc="#FFFFFF" style="background:#FFFFFF;" title="Pure White"></button>
+          </div>
+        </div>
+
+        <div class="g2" id="text-fields">
+          <label class="f">Brand Part 1 (blank to hide)<input type="text" id="in-brand1" value="TileTap" /></label>
+          <label class="f">Brand Part 2 (Accent colour)<input type="text" id="in-brand2" value="Timber" /></label>
+          <label class="f">Website Address (blank to hide)<input type="text" id="in-url" value="www.tiletaptimber.co.uk" /></label>
+          <label class="f">Phone / WhatsApp (blank to hide)<input type="text" id="in-phone" value="" placeholder="e.g. +44 7438 709790" /></label>
+        </div>
+
+        <div class="g2" id="back-extra-fields" hidden>
+          <label class="f">Services / Trade Line (Line 1)<input type="text" id="in-line1" value="TILING · PLUMBING · CARPENTRY" placeholder="Leave blank to hide" /></label>
+          <label class="f">Extra Services / Tagline (Line 2)<input type="text" id="in-line2" value="BATHROOMS · KITCHENS · HOME REPAIRS" placeholder="Add your own services or slogan" /></label>
+          <label class="f" style="grid-column:1 / -1;">Custom Bottom Line / Area (optional)<input type="text" id="in-area" value="NORTH & EAST LONDON" placeholder="e.g. NORTH & EAST LONDON · FREE QUOTES" /></label>
+        </div>
+
+        <div class="sliders" id="sliders-wrap">
+          <label class="sl">Logo Icon Size: <strong id="lbl-icon-sz" style="color:#fff;">100%</strong><input type="range" id="sl-icon" min="60" max="135" value="100" /></label>
+          <label class="sl">Overall Print Zoom on Shirt: <strong id="lbl-zoom" style="color:#fff;">100%</strong><input type="range" id="sl-zoom" min="70" max="125" value="100" /></label>
+        </div>
+      </div>
+
+      <!-- 1:1 Transparent Print Artwork Preview -->
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px;">Print File Preview (100% Transparent Background — Exact File Sent to Printer)</div>
+        <div class="checker" id="checker">
+          <canvas id="art-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn--yellow" id="dl-png">Download Print PNG (4000px HD)</button>
+        <button type="button" class="btn btn--orange" id="dl-svg">Download Vector SVG (Printer / Embroidery)</button>
+      </div>
+      <p class="status" id="status">Ready · Customize Front &amp; Back separately, then download each print file!</p>
+      <p class="tip">
+        <strong>Print Guide:</strong> First download your <strong>Front Chest</strong> file (Icon + Website — ask printer for ~9–10 cm wide), then switch to <strong>Back Side (Custom)</strong>, toggle the icon on/off or type your own services/phone, and download your <strong>Back Print</strong> file (~26–28 cm wide).
+      </p>
+    </section>
+  </div>
+
+  <script>
+    let layout = 'front'; // 'front' | 'back' | 'icon'
+    let shirt = 'black';
+
+    const shirtColors = {
+      black:    { fill: '#18181B', stroke: 'rgba(255,255,255,0.14)', collar: 'rgba(255,255,255,0.18)', darkPrint: true },
+      navy:     { fill: '#16243D', stroke: 'rgba(255,255,255,0.16)', collar: 'rgba(255,255,255,0.22)', darkPrint: true },
+      charcoal: { fill: '#33353A', stroke: 'rgba(255,255,255,0.16)', collar: 'rgba(255,255,255,0.22)', darkPrint: true },
+      white:    { fill: '#F7F7F5', stroke: 'rgba(0,0,0,0.14)',       collar: 'rgba(0,0,0,0.12)',       darkPrint: false },
+    };
+
+    // Independent saved state for Front vs Back so switching tabs preserves your edits!
+    const DEFAULTS = {
+      front: {
+        showIcon: true,
+        showPill: false,
+        accent: '#FF641E',
+        brand1: 'TileTap',
+        brand2: 'Timber',
+        url: 'www.tiletaptimber.co.uk',
+        phone: '',
+        line1: '',
+        line2: '',
+        area: '',
+        iconScale: 100,
+        zoom: 100,
+      },
+      back: {
+        showIcon: false,
+        showPill: true,
+        accent: '#FF641E',
+        brand1: 'TileTap',
+        brand2: 'Timber',
+        url: 'www.tiletaptimber.co.uk',
+        phone: 'TEL / WHATSAPP: +44 7438 709790',
+        line1: 'TILING · PLUMBING · CARPENTRY',
+        line2: 'BATHROOMS · KITCHENS · HOME REPAIRS',
+        area: 'NORTH & EAST LONDON',
+        iconScale: 100,
+        zoom: 100,
+      },
+      icon: {
+        showIcon: true,
+        showPill: false,
+        accent: '#FF641E',
+        brand1: '',
+        brand2: '',
+        url: '',
+        phone: '',
+        line1: '',
+        line2: '',
+        area: '',
+        iconScale: 100,
+        zoom: 100,
+      }
+    };
+
+    const state = {
+      front: { ...DEFAULTS.front },
+      back: { ...DEFAULTS.back },
+      icon: { ...DEFAULTS.icon },
+    };
+
+    const statusEl = document.getElementById('status');
+
+    function cur() { return state[layout]; }
+
+    function loadInputsFromState() {
+      const s = cur();
+      document.getElementById('opt-icon').checked = s.showIcon;
+      document.getElementById('opt-pill').checked = s.showPill;
+      document.getElementById('in-brand1').value = s.brand1;
+      document.getElementById('in-brand2').value = s.brand2;
+      document.getElementById('in-url').value = s.url;
+      document.getElementById('in-phone').value = s.phone;
+      document.getElementById('in-line1').value = s.line1;
+      document.getElementById('in-line2').value = s.line2;
+      document.getElementById('in-area').value = s.area;
+      document.getElementById('sl-icon').value = s.iconScale;
+      document.getElementById('sl-zoom').value = s.zoom;
+      document.getElementById('lbl-icon-sz').textContent = s.iconScale + '%';
+      document.getElementById('lbl-zoom').textContent = s.zoom + '%';
+
+      document.querySelectorAll('#accent-swatches .sw').forEach((b) => {
+        b.classList.toggle('is-on', b.dataset.acc === s.accent);
+      });
+
+      const isIconOnly = layout === 'icon';
+      document.getElementById('chk-icon-wrap').hidden = isIconOnly;
+      document.getElementById('chk-pill-wrap').hidden = layout !== 'back';
+      document.getElementById('text-fields').hidden = isIconOnly;
+      document.getElementById('back-extra-fields').hidden = layout !== 'back';
+      document.getElementById('ed-title').textContent =
+        layout === 'front' ? 'Customize Front Chest (Icon + Website)'
+        : layout === 'back' ? 'Customize Back Side (Text, Services & Optional Icon)'
+        : 'Customize Logo Icon';
+      document.getElementById('stage-badge').textContent =
+        layout === 'front' ? 'Front Left Chest Preview'
+        : layout === 'back' ? 'Back Side Full Print Preview'
+        : 'Sleeve / Chest Icon Preview';
+    }
+
+    function readInputsIntoState() {
+      const s = cur();
+      s.showIcon = document.getElementById('opt-icon').checked;
+      s.showPill = document.getElementById('opt-pill').checked;
+      s.brand1 = document.getElementById('in-brand1').value;
+      s.brand2 = document.getElementById('in-brand2').value;
+      s.url = document.getElementById('in-url').value;
+      s.phone = document.getElementById('in-phone').value;
+      s.line1 = document.getElementById('in-line1').value;
+      s.line2 = document.getElementById('in-line2').value;
+      s.area = document.getElementById('in-area').value;
+      s.iconScale = Number(document.getElementById('sl-icon').value) || 100;
+      s.zoom = Number(document.getElementById('sl-zoom').value) || 100;
+      document.getElementById('lbl-icon-sz').textContent = s.iconScale + '%';
+      document.getElementById('lbl-zoom').textContent = s.zoom + '%';
+    }
+
+    function drawCube(ctx, x, y, size, darkShirt, accent) {
+      ctx.save();
+      ctx.translate(x, y);
+      const sc = size / 48;
+      ctx.scale(sc, sc);
+      ctx.beginPath();
+      ctx.moveTo(24, 4.5); ctx.lineTo(41.5, 14.3); ctx.lineTo(24, 24.1); ctx.lineTo(6.5, 14.3); ctx.closePath();
+      ctx.fillStyle = accent; ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(24, 7.4); ctx.lineTo(36.4, 14.3); ctx.lineTo(24, 21.2); ctx.lineTo(11.6, 14.3); ctx.closePath();
+      ctx.strokeStyle = 'rgba(255,255,255,0.42)'; ctx.lineWidth = 1; ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(6.5, 17.4); ctx.lineTo(22.4, 26.3); ctx.lineTo(22.4, 43.5); ctx.lineTo(6.5, 34.6); ctx.closePath();
+      ctx.fillStyle = darkShirt ? '#FFFFFF' : '#121212'; ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(14.5, 25.4);
+      ctx.bezierCurveTo(14.5, 25.4, 11.4, 29, 11.4, 31.1);
+      ctx.arc(14.5, 31.1, 3.1, Math.PI, 0, true);
+      ctx.bezierCurveTo(17.6, 29, 14.5, 25.4, 14.5, 25.4);
+      ctx.fillStyle = darkShirt ? '#111111' : '#FFFFFF'; ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(41.5, 17.4); ctx.lineTo(25.6, 26.3); ctx.lineTo(25.6, 43.5); ctx.lineTo(41.5, 34.6); ctx.closePath();
+      ctx.fillStyle = darkShirt ? '#D4D4D8' : '#333333'; ctx.fill();
+      ctx.strokeStyle = darkShirt ? 'rgba(17,17,17,0.72)' : 'rgba(255,255,255,0.65)';
+      ctx.lineWidth = 1.65; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(29.1, 29.4); ctx.lineTo(37.9, 24.4);
+      ctx.moveTo(29.1, 34); ctx.lineTo(37.9, 29);
+      ctx.moveTo(29.1, 38.6); ctx.lineTo(37.9, 33.6);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function rr(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+    }
+
+    function computeBackLayout(s) {
+      const W = 1800;
+      let y = 70;
+      const blocks = [];
+      if (s.showIcon) {
+        const sz = Math.round(480 * (s.iconScale / 100));
+        blocks.push({ type: 'icon', y, sz });
+        y += sz + 42;
+      }
+      if (s.brand1.trim() || s.brand2.trim()) {
+        blocks.push({ type: 'brand', y: y + 148 });
+        y += 196;
+      }
+      if (s.line1.trim()) {
+        blocks.push({ type: 'line1', y: y + 46 });
+        y += 72;
+      }
+      if (s.line2.trim()) {
+        blocks.push({ type: 'line2', y: y + 42 });
+        y += 68;
+      }
+      if ((s.brand1.trim() || s.brand2.trim() || s.line1.trim()) && (s.url.trim() || s.phone.trim())) {
+        blocks.push({ type: 'bar', y: y + 26 });
+        y += 74;
+      }
+      if (s.url.trim()) {
+        blocks.push({ type: 'url', y: y + 18 });
+        y += s.showPill ? 168 : 106;
+      }
+      if (s.phone.trim()) {
+        blocks.push({ type: 'phone', y: y + 58 });
+        y += 96;
+      }
+      if (s.area.trim()) {
+        blocks.push({ type: 'area', y: y + 46 });
+        y += 78;
+      }
+      const H = Math.max(460, y + 70);
+      return { W, H, blocks };
+    }
+
+    function drawArtwork(canvas, scale = 1) {
+      const s = cur();
+      const darkShirt = shirtColors[shirt].darkPrint;
+      const ink = darkShirt ? '#FFFFFF' : '#111111';
+      const inkSoft = darkShirt ? 'rgba(255,255,255,0.85)' : 'rgba(17,17,17,0.78)';
+      const borderCol = darkShirt ? 'rgba(255,255,255,0.34)' : 'rgba(17,17,17,0.25)';
+      const accent = s.accent === '#FFFFFF' && !darkShirt ? '#111111' : s.accent;
+
+      let W = 1800, H = 1200;
+      let backPlan = null;
+
+      if (layout === 'icon') {
+        W = 1200; H = 1200;
+      } else if (layout === 'front') {
+        W = s.showIcon ? 2250 : 1800;
+        H = 560 + (s.phone.trim() ? 105 : 0);
+      } else {
+        backPlan = computeBackLayout(s);
+        W = backPlan.W;
+        H = backPlan.H;
+      }
+
+      canvas.width = Math.round(W * scale);
+      canvas.height = Math.round(H * scale);
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.save();
+      ctx.scale(scale, scale);
+
+      if (layout === 'icon') {
+        const sz = Math.round(860 * (s.iconScale / 100));
+        drawCube(ctx, (W - sz) / 2, (H - sz) / 2, sz, darkShirt, accent);
+        ctx.restore();
+        return { W, H };
+      }
+
+      if (layout === 'front') {
+        let tx = 80;
+        if (s.showIcon) {
+          const sz = Math.round(440 * (s.iconScale / 100));
+          drawCube(ctx, 70, (H - sz) / 2, sz, darkShirt, accent);
+          tx = 70 + sz + 64;
+        }
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        let cy = s.phone.trim() ? 245 : 275;
+        if (s.brand1.trim() || s.brand2.trim()) {
+          ctx.font = '900 198px "Satoshi", Arial, sans-serif';
+          const w1 = ctx.measureText(s.brand1).width;
+          ctx.fillStyle = ink;
+          ctx.fillText(s.brand1, tx, cy);
+          ctx.fillStyle = accent;
+          ctx.fillText(s.brand2, tx + w1, cy);
+          cy += 126;
+        }
+        if (s.url.trim()) {
+          ctx.font = '700 84px "Satoshi", Arial, sans-serif';
+          ctx.fillStyle = inkSoft;
+          ctx.fillText(s.url.trim(), tx + 6, cy);
+          cy += 102;
+        }
+        if (s.phone.trim()) {
+          ctx.font = '800 68px "Satoshi", Arial, sans-serif';
+          ctx.fillStyle = accent;
+          ctx.fillText(s.phone.trim(), tx + 6, cy);
+        }
+        ctx.restore();
+        return { W, H };
+      }
+
+      // Back side custom vertical layout
+      backPlan.blocks.forEach((b) => {
+        if (b.type === 'icon') {
+          drawCube(ctx, (W - b.sz) / 2, b.y, b.sz, darkShirt, accent);
+        } else if (b.type === 'brand') {
+          ctx.font = '900 186px "Satoshi", Arial, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'alphabetic';
+          const w1 = ctx.measureText(s.brand1).width;
+          const w2 = ctx.measureText(s.brand2).width;
+          const sx = W / 2 - (w1 + w2) / 2;
+          ctx.fillStyle = ink;
+          ctx.fillText(s.brand1, sx, b.y);
+          ctx.fillStyle = accent;
+          ctx.fillText(s.brand2, sx + w1, b.y);
+        } else if (b.type === 'line1') {
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'alphabetic';
+          ctx.font = '800 56px "Satoshi", Arial, sans-serif';
+          ctx.fillStyle = inkSoft;
+          ctx.fillText(s.line1.trim(), W / 2, b.y, W - 140);
+        } else if (b.type === 'line2') {
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'alphabetic';
+          ctx.font = '700 46px "Satoshi", Arial, sans-serif';
+          ctx.fillStyle = inkSoft;
+          ctx.fillText(s.line2.trim(), W / 2, b.y, W - 140);
+        } else if (b.type === 'bar') {
+          rr(ctx, W / 2 - 170, b.y, 340, 10, 5);
+          ctx.fillStyle = accent; ctx.fill();
+        } else if (b.type === 'url') {
+          ctx.font = '700 72px "Satoshi", Arial, sans-serif';
+          const tw = ctx.measureText(s.url.trim()).width;
+          if (s.showPill) {
+            const pw = Math.min(W - 140, Math.max(920, tw + 170));
+            rr(ctx, W / 2 - pw / 2, b.y, pw, 138, 69);
+            ctx.strokeStyle = borderCol; ctx.lineWidth = 6; ctx.stroke();
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillStyle = ink;
+            ctx.fillText(s.url.trim(), W / 2, b.y + 71, pw - 80);
+          } else {
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillStyle = ink;
+            ctx.fillText(s.url.trim(), W / 2, b.y + 46, W - 140);
+          }
+        } else if (b.type === 'phone') {
+          ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+          ctx.font = '900 66px "Satoshi", Arial, sans-serif';
+          ctx.fillStyle = accent;
+          ctx.fillText(s.phone.trim(), W / 2, b.y, W - 140);
+        } else if (b.type === 'area') {
+          ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+          ctx.font = '700 44px "Satoshi", Arial, sans-serif';
+          ctx.fillStyle = inkSoft;
+          ctx.fillText(s.area.trim(), W / 2, b.y, W - 140);
+        }
+      });
+
+      ctx.restore();
+      return { W, H };
+    }
+
+    function escXml(str) {
+      return String(str || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function buildSvgString() {
+      const s = cur();
+      const darkShirt = shirtColors[shirt].darkPrint;
+      const ink = darkShirt ? '#FFFFFF' : '#111111';
+      const accent = s.accent === '#FFFFFF' && !darkShirt ? '#111111' : s.accent;
+      const leftFill = darkShirt ? '#FFFFFF' : '#121212';
+      const dropFill = darkShirt ? '#111111' : '#FFFFFF';
+      const rightFill = darkShirt ? '#D4D4D8' : '#333333';
+      const slatCol = darkShirt ? '#111111' : '#FFFFFF';
+      const cubeInner = `
+        <path d="M24 4.5L41.5 14.3L24 24.1L6.5 14.3L24 4.5Z" fill="${accent}"/>
+        <path d="M24 7.4L36.4 14.3L24 21.2L11.6 14.3L24 7.4Z" stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="1"/>
+        <path d="M6.5 17.4L22.4 26.3V43.5L6.5 34.6V17.4Z" fill="${leftFill}"/>
+        <path d="M14.5 25.4C14.5 25.4 11.4 29 11.4 31.1C11.4 32.8 12.8 34.2 14.5 34.2C16.2 34.2 17.6 32.8 17.6 31.1C17.6 29 14.5 25.4 14.5 25.4Z" fill="${dropFill}"/>
+        <path d="M41.5 17.4L25.6 26.3V43.5L41.5 34.6V17.4Z" fill="${rightFill}"/>
+        <path d="M29.1 29.4L37.9 24.4M29.1 34L37.9 29M29.1 38.6L37.9 33.6" stroke="${slatCol}" stroke-opacity="0.72" stroke-width="1.65" stroke-linecap="round"/>`;
+
+      if (layout === 'icon') {
+        const sz = Math.round(860 * (s.iconScale / 100));
+        const sc = (sz / 48).toFixed(4);
+        const off = ((1200 - sz) / 2).toFixed(1);
+        return `<svg width="1200" height="1200" viewBox="0 0 1200 1200" fill="none" xmlns="http://www.w3.org/2000/svg"><g transform="translate(${off},${off}) scale(${sc})">${cubeInner}</g></svg>`;
+      }
+
+      if (layout === 'front') {
+        const W = s.showIcon ? 2250 : 1800;
+        const H = 560 + (s.phone.trim() ? 105 : 0);
+        const sz = Math.round(440 * (s.iconScale / 100));
+        const tx = s.showIcon ? 70 + sz + 64 : 80;
+        let cy = s.phone.trim() ? 245 : 275;
+        let out = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none" xmlns="http://www.w3.org/2000/svg">`;
+        if (s.showIcon) out += `<g transform="translate(70,${((H - sz) / 2).toFixed(1)}) scale(${(sz / 48).toFixed(4)})">${cubeInner}</g>`;
+        if (s.brand1.trim() || s.brand2.trim()) {
+          out += `<text x="${tx}" y="${cy}" font-family="Satoshi, Inter, Arial, sans-serif" font-size="198" font-weight="900" letter-spacing="-4" fill="${ink}">${escXml(s.brand1)}<tspan fill="${accent}">${escXml(s.brand2)}</tspan></text>`;
+          cy += 126;
+        }
+        if (s.url.trim()) {
+          out += `<text x="${tx + 6}" y="${cy}" font-family="Satoshi, Inter, Arial, sans-serif" font-size="84" font-weight="700" fill="${ink}" fill-opacity="0.86">${escXml(s.url.trim())}</text>`;
+          cy += 102;
+        }
+        if (s.phone.trim()) {
+          out += `<text x="${tx + 6}" y="${cy}" font-family="Satoshi, Inter, Arial, sans-serif" font-size="68" font-weight="800" fill="${accent}">${escXml(s.phone.trim())}</text>`;
+        }
+        return out + '</svg>';
+      }
+
+      const plan = computeBackLayout(s);
+      let out = `<svg width="${plan.W}" height="${plan.H}" viewBox="0 0 ${plan.W} ${plan.H}" fill="none" xmlns="http://www.w3.org/2000/svg">`;
+      plan.blocks.forEach((b) => {
+        if (b.type === 'icon') {
+          out += `<g transform="translate(${((plan.W - b.sz) / 2).toFixed(1)},${b.y}) scale(${(b.sz / 48).toFixed(4)})">${cubeInner}</g>`;
+        } else if (b.type === 'brand') {
+          out += `<text x="${plan.W / 2}" y="${b.y}" text-anchor="middle" font-family="Satoshi, Inter, Arial, sans-serif" font-size="186" font-weight="900" letter-spacing="-4" fill="${ink}">${escXml(s.brand1)}<tspan fill="${accent}">${escXml(s.brand2)}</tspan></text>`;
+        } else if (b.type === 'line1') {
+          out += `<text x="${plan.W / 2}" y="${b.y}" text-anchor="middle" font-family="Satoshi, Inter, Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="1.5" fill="${ink}" fill-opacity="0.86">${escXml(s.line1.trim())}</text>`;
+        } else if (b.type === 'line2') {
+          out += `<text x="${plan.W / 2}" y="${b.y}" text-anchor="middle" font-family="Satoshi, Inter, Arial, sans-serif" font-size="46" font-weight="700" letter-spacing="1.2" fill="${ink}" fill-opacity="0.82">${escXml(s.line2.trim())}</text>`;
+        } else if (b.type === 'bar') {
+          out += `<rect x="${plan.W / 2 - 170}" y="${b.y}" width="340" height="10" rx="5" fill="${accent}"/>`;
+        } else if (b.type === 'url') {
+          if (s.showPill) {
+            out += `<rect x="340" y="${b.y}" width="1120" height="138" rx="69" fill="none" stroke="${ink}" stroke-opacity="0.34" stroke-width="6"/>`;
+            out += `<text x="${plan.W / 2}" y="${b.y + 92}" text-anchor="middle" font-family="Satoshi, Inter, Arial, sans-serif" font-size="72" font-weight="700" fill="${ink}">${escXml(s.url.trim())}</text>`;
+          } else {
+            out += `<text x="${plan.W / 2}" y="${b.y + 66}" text-anchor="middle" font-family="Satoshi, Inter, Arial, sans-serif" font-size="72" font-weight="700" fill="${ink}">${escXml(s.url.trim())}</text>`;
+          }
+        } else if (b.type === 'phone') {
+          out += `<text x="${plan.W / 2}" y="${b.y}" text-anchor="middle" font-family="Satoshi, Inter, Arial, sans-serif" font-size="66" font-weight="900" fill="${accent}">${escXml(s.phone.trim())}</text>`;
+        } else if (b.type === 'area') {
+          out += `<text x="${plan.W / 2}" y="${b.y}" text-anchor="middle" font-family="Satoshi, Inter, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="2" fill="${ink}" fill-opacity="0.82">${escXml(s.area.trim())}</text>`;
+        }
+      });
+      return out + '</svg>';
+    }
+
+    function updateAll() {
+      const sc = shirtColors[shirt];
+      const s = cur();
+      document.getElementById('shirt-body').setAttribute('fill', sc.fill);
+      document.getElementById('shirt-body').setAttribute('stroke', sc.stroke);
+      document.getElementById('shirt-collar').setAttribute('stroke', sc.collar);
+      document.getElementById('stage').classList.toggle('is-light-bg', !sc.darkPrint);
+      document.getElementById('checker').classList.toggle('is-light', !sc.darkPrint);
+
+      const overlay = document.getElementById('overlay');
+      overlay.className = 'artwork-overlay ' + (layout === 'back' ? 'pos-back' : layout === 'front' ? 'pos-chest' : 'pos-icon');
+      overlay.style.transform = `scale(${(s.zoom / 100).toFixed(2)})`;
+
+      drawArtwork(document.getElementById('shirt-canvas'), 0.45);
+      drawArtwork(document.getElementById('art-canvas'), 0.55);
+    }
+
+    document.getElementById('layout-pills').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-layout]');
+      if (!b) return;
+      layout = b.dataset.layout;
+      document.querySelectorAll('[data-layout]').forEach((x) => x.classList.toggle('is-on', x === b));
+      loadInputsFromState();
+      updateAll();
+    });
+
+    document.getElementById('shirt-pills').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-shirt]');
+      if (!b) return;
+      shirt = b.dataset.shirt;
+      document.querySelectorAll('[data-shirt]').forEach((x) => x.classList.toggle('is-on', x === b));
+      updateAll();
+    });
+
+    document.getElementById('accent-swatches').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-acc]');
+      if (!b) return;
+      cur().accent = b.dataset.acc;
+      document.querySelectorAll('#accent-swatches .sw').forEach((x) => x.classList.toggle('is-on', x === b));
+      updateAll();
+    });
+
+    document.getElementById('editor-box').addEventListener('input', () => {
+      readInputsIntoState();
+      updateAll();
+    });
+    document.getElementById('editor-box').addEventListener('change', () => {
+      readInputsIntoState();
+      updateAll();
+    });
+
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      state[layout] = { ...DEFAULTS[layout] };
+      loadInputsFromState();
+      updateAll();
+      statusEl.textContent = 'Reset to recommended default for this side.';
+    });
+
+    document.getElementById('dl-png').addEventListener('click', () => {
+      const off = document.createElement('canvas');
+      const targetScale = layout === 'front' ? 4000 / 2250 : layout === 'icon' ? 3000 / 1200 : 4000 / 1800;
+      drawArtwork(off, targetScale);
+      off.toBlob((blob) => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `TileTapTimber-TShirt-${layout}-${shirtColors[shirt].darkPrint ? 'dark-shirt' : 'light-shirt'}-HD.png`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 6000);
+        statusEl.innerHTML = `<strong>4000px Transparent PNG (${layout.toUpperCase()}) downloaded!</strong> Ready for your print shop.`;
+      }, 'image/png');
+    });
+
+    document.getElementById('dl-svg').addEventListener('click', () => {
+      const svg = buildSvgString();
+      const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `TileTapTimber-TShirt-${layout}-${shirtColors[shirt].darkPrint ? 'dark-shirt' : 'light-shirt'}.svg`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 6000);
+      statusEl.innerHTML = `<strong>Vector SVG (${layout.toUpperCase()}) downloaded!</strong> Infinite sharpness for embroidery &amp; printing.`;
+    });
+
+    loadInputsFromState();
+    document.fonts.ready.then(updateAll);
+    updateAll();
+  </script>
+</body>
+</html>

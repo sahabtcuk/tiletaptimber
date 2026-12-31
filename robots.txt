@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /brand/
+Disallow: /ad/
+
+Sitemap: https://www.tiletaptimber.co.uk/sitemap.xml
