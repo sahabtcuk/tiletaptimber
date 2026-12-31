@@ -1178,21 +1178,39 @@
         }
         if (status) status.textContent = 'Sending quote request…';
 
-        fetch('https://api.web3forms.com/submit', {
+        const jobTypeKey = Object.keys(data).find((k) => /(_type|_brand)$/.test(k) && data[k]);
+        const quoteSaveReq = fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            type: 'quote',
+            service: data.service || 'Free Quote Request',
+            jobType: jobTypeKey ? data[jobTypeKey] : '',
+            name: data.name || '',
+            phone: data.phone || '',
+            email: data.email || '',
+            postcode: data.postcode || '',
+            message: data.message || '',
+            page: location.pathname,
+          }),
+        }).then((r) => r.json()).catch(() => ({ ok: false }));
+
+        const web3Req = fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
             access_key: WEB3FORMS_KEY,
-            subject: `New quote request: ${data.service || 'Kitchen Fitting'}`,
+            subject: `New quote request: ${data.service || 'Free Quote'}`,
             from_name: 'Sahab website',
             replyto: data.email || undefined,
             page: location.pathname,
             ...data,
           }),
-        })
-          .then((r) => r.json())
-          .then((res) => {
-            if (!res.success) throw new Error(res.message || 'Send failed');
+        }).then((r) => r.json()).catch(() => ({ success: false }));
+
+        Promise.all([quoteSaveReq, web3Req])
+          .then(([qRes, wRes]) => {
+            if (!qRes.ok && !wRes.success) throw new Error('Send failed');
             if (status) {
               status.textContent = "Thanks! Your free quote request has been sent. We'll get back to you within 30 minutes.";
               status.classList.add('is-ok');

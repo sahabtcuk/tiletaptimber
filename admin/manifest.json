@@ -47,6 +47,11 @@
       "url": "/admin/#bookings"
     },
     {
+      "name": "Quotations",
+      "short_name": "Quotes",
+      "url": "/admin/#quotes"
+    },
+    {
       "name": "Invoices & Tax",
       "short_name": "Invoices",
       "url": "/admin/#tax"

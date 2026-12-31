@@ -93,6 +93,12 @@
     .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; background: var(--yellow); color: #020202; font-size: 11.5px; font-weight: 700; margin-bottom: 6px; }
     .badge--paid { background: #e8f8ee; color: var(--green); }
     .badge--due { background: #fff5df; color: #9a5b00; }
+    .badge--new { background: #ff641e; color: #fff; }
+    .badge--quoted { background: #e0f2fe; color: #075985; }
+    .badge--pill { background: #141414; color: #faf9f7; }
+    .qt-search { font: 600 13px/1.2 inherit; padding: 9px 14px; border-radius: 999px; border: 1.5px solid #d5d4ce; background: #fff; color: var(--ink); min-width: 190px; flex: 1; max-width: 280px; }
+    .qt-search:focus { outline: none; border-color: var(--slate); }
+    .qt-msg { margin: 8px 0 0 !important; padding: 10px 12px; border-radius: 12px; background: #fff; border: 1px solid rgba(2,2,2,.07); color: #222 !important; font-size: 13px; line-height: 1.48; }
     .date-in, .sel-in { font: 600 13px/1.2 inherit; padding: 9px 12px; border-radius: 999px; border: 1.5px solid #d5d4ce; background: #fff; color: var(--ink); }
 
     .seg-pills { display: inline-flex; background: #efeee9; padding: 3px; border-radius: 999px; gap: 4px; }
@@ -323,6 +329,7 @@
       <div class="tabs">
         <button type="button" class="tab is-active" data-tab="calendar">Day Off &amp; Slots</button>
         <button type="button" class="tab" data-tab="bookings">Bookings (<span id="bk-count">0</span>)</button>
+        <button type="button" class="tab" data-tab="quotes">Quotations (<span id="qt-count">0</span>)</button>
         <button type="button" class="tab" data-tab="tax">Invoices &amp; Tax (<span id="rc-count">0</span>)</button>
       </div>
 
@@ -361,6 +368,29 @@
             </div>
           </div>
           <div class="bk-list" id="bookings-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2.5: CUSTOMER QUOTATIONS -->
+      <section id="tab-quotes" hidden>
+        <div class="card">
+          <div class="row" style="margin-bottom:12px;">
+            <div>
+              <strong style="font-size:17px;display:block;">Customer Quotations</strong>
+              <span style="font-size:12.5px;color:var(--muted);">Free quote requests from your website — tap <strong>Make Invoice</strong> to pre-fill &amp; send</span>
+            </div>
+            <button type="button" class="btn btn--ghost" id="qt-refresh-btn">Refresh</button>
+          </div>
+          <div class="row" style="margin-bottom:14px;">
+            <div class="seg-pills" id="qt-filter">
+              <button type="button" class="seg-pill is-on" data-qtf="all">All</button>
+              <button type="button" class="seg-pill" data-qtf="new">New</button>
+              <button type="button" class="seg-pill" data-qtf="quoted">Quoted</button>
+              <button type="button" class="seg-pill" data-qtf="invoiced">Invoiced</button>
+            </div>
+            <input type="search" class="qt-search" id="qt-search" placeholder="Search name, postcode, service…" />
+          </div>
+          <div class="bk-list" id="quotes-list"></div>
         </div>
       </section>
 
@@ -476,6 +506,7 @@
       <form class="rc-form" id="rc-form">
         <input type="hidden" id="rc-id" />
         <input type="hidden" id="rc-booking-id" />
+        <input type="hidden" id="rc-quote-id" />
         <div class="g2">
           <label class="f">Customer Name *<input id="rc-name" required placeholder="e.g. Mrs Lisa Hepburn" /></label>
           <label class="f">Customer Phone<input id="rc-phone" placeholder="e.g. +44 7700 900123" /></label>
@@ -622,10 +653,13 @@
     let data = null;
     let selectedDate = '';
     let bkFilter = 'upcoming';
+    let qtFilter = 'all';
+    let qtSearch = '';
     let activePay = 'Bank Transfer';
     let activeStatus = 'paid'; // 'paid' | 'unpaid' | 'part'
     let activeReceiptNo = '';
     let pendingDelRc = '';
+    let pendingDelQt = '';
     let draftItems = [];
 
     const loginView = document.getElementById('login-view');
@@ -740,6 +774,7 @@
       if (!res.ok) throw new Error('Failed to load admin data.');
       data = await res.json();
       if (!Array.isArray(data.receipts)) data.receipts = [];
+      if (!Array.isArray(data.quotes)) data.quotes = [];
       if (!selectedDate) selectedDate = data.serverDate;
       loginView.hidden = true;
       appView.hidden = false;
@@ -758,6 +793,7 @@
       if (!res.ok) { toast(json.error || 'Action failed'); return null; }
       data = json;
       if (!Array.isArray(data.receipts)) data.receipts = [];
+      if (!Array.isArray(data.quotes)) data.quotes = [];
       fillSettingsForm();
       render();
       if (successMsg) toast(successMsg);
@@ -780,6 +816,7 @@
     function render() {
       renderCalendar();
       renderBookings();
+      renderQuotes();
       renderTaxTab();
     }
 
@@ -875,6 +912,73 @@
             <button type="button" class="btn ${existingRc ? 'btn--green' : 'btn--yellow'}" data-make-rc="${esc(b.id)}">${existingRc ? 'View / Edit Invoice' : 'Make Invoice / Receipt'}</button>
             <a class="btn btn--wa" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>
             <button type="button" class="btn btn--danger" data-del-bk="${esc(b.id)}">Cancel</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function fmtQuoteTime(iso, fallbackYmd) {
+      if (iso) {
+        const d = new Date(iso);
+        if (!isNaN(d.getTime())) {
+          return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' }).format(d);
+        }
+      }
+      return fmtDate(fallbackYmd) || 'Recent';
+    }
+
+    function renderQuotes() {
+      const all = Array.isArray(data.quotes) ? data.quotes : [];
+      const newCount = all.filter((q) => (q.status || 'new') === 'new').length;
+      document.getElementById('qt-count').textContent = newCount > 0 ? `${newCount} new` : all.length;
+
+      const term = qtSearch.trim().toLowerCase();
+      const shown = all.filter((q) => {
+        const st = q.status || 'new';
+        if (qtFilter !== 'all' && st !== qtFilter) return false;
+        if (!term) return true;
+        const hay = `${q.name || ''} ${q.phone || ''} ${q.email || ''} ${q.postcode || ''} ${q.service || ''} ${q.jobType || ''} ${q.message || ''}`.toLowerCase();
+        return hay.includes(term);
+      });
+
+      const listEl = document.getElementById('quotes-list');
+      if (!shown.length) {
+        listEl.innerHTML = `<p style="color:var(--muted);font-size:14px;">${all.length ? 'No quotations match this filter.' : 'No quotation requests received yet. When a customer submits any Free Quote form on your website, it will appear right here.'}</p>`;
+        return;
+      }
+
+      listEl.innerHTML = shown.map((q) => {
+        const st = q.status || 'new';
+        const linkedRc = data.receipts.find((r) => r.quoteId && r.quoteId === q.id);
+        const stBadge = linkedRc
+          ? `<span class="badge badge--paid">INVOICED · ${esc(linkedRc.receiptNo)} (${fmtMoney(linkedRc.total)})</span>`
+          : st === 'quoted'
+            ? '<span class="badge badge--quoted">QUOTED</span>'
+            : st === 'invoiced'
+              ? '<span class="badge badge--paid">INVOICED</span>'
+              : '<span class="badge badge--new">NEW QUOTE</span>';
+
+        const waMsg = `Hi ${q.name || ''}, thanks for your free quote request to TileTapTimber for ${q.service || 'your project'}${q.postcode ? ' (' + q.postcode + ')' : ''}. `;
+        const waHref = `https://wa.me/${toWaPhone(q.phone)}?text=${encodeURIComponent(waMsg)}`;
+        const isConfirm = pendingDelQt === q.id;
+
+        return `<div class="bk-item">
+          <div style="flex:1;min-width:240px;">
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+              ${stBadge}
+              <span class="badge">${esc(fmtQuoteTime(q.createdAt, q.date))}</span>
+              ${q.jobType ? `<span class="badge badge--pill">${esc(q.jobType)}</span>` : ''}
+            </div>
+            <h3>${esc(q.name)} — ${esc(q.service || 'Free Quote')}</h3>
+            <p><strong>Phone:</strong> <a href="tel:${esc(q.phone)}">${esc(q.phone || '—')}</a> · <strong>Postcode:</strong> ${esc(q.postcode || '—')}</p>
+            ${q.email ? `<p><strong>Email:</strong> <a href="mailto:${esc(q.email)}">${esc(q.email)}</a></p>` : ''}
+            ${q.message ? `<p class="qt-msg">${esc(q.message)}</p>` : ''}
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn ${linkedRc ? 'btn--green' : 'btn--yellow'}" data-quote-rc="${esc(q.id)}">${linkedRc ? 'View / Edit Invoice' : 'Make Invoice / Send'}</button>
+            ${q.phone ? `<a class="btn btn--wa" href="${waHref}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+            ${!linkedRc && st === 'new' ? `<button type="button" class="btn btn--ghost" data-qt-status="${esc(q.id)}" data-st="quoted">Mark Quoted</button>` : ''}
+            <button type="button" class="btn btn--danger" data-del-qt="${esc(q.id)}">${isConfirm ? 'Confirm Delete?' : 'Delete'}</button>
           </div>
         </div>`;
       }).join('');
@@ -1039,11 +1143,13 @@
     function openReceiptModal(opts) {
       const r = opts.receipt || null;
       const b = opts.booking || null;
+      const q = opts.quote || null;
 
       document.getElementById('rc-id').value = r ? r.id : '';
       document.getElementById('rc-booking-id').value = r ? (r.bookingId || '') : (b ? b.id : '');
+      document.getElementById('rc-quote-id').value = r ? (r.quoteId || '') : (q ? q.id : '');
       activeReceiptNo = r ? r.receiptNo : 'DRAFT';
-      document.getElementById('rc-modal-title').textContent = r ? `Invoice ${r.receiptNo}` : 'Create UK Invoice / Receipt';
+      document.getElementById('rc-modal-title').textContent = r ? `Invoice ${r.receiptNo}` : (q ? `Create Invoice for ${q.name}` : 'Create UK Invoice / Receipt');
 
       if (r) {
         document.getElementById('rc-name').value = r.customerName || '';
@@ -1101,6 +1207,23 @@
         document.getElementById('rc-notes-2').value = '';
         setPayUI('Bank Transfer');
         setStatusUI('paid');
+      } else if (q) {
+        const cleanSvc = (q.service || 'Home Trade Service').replace(/\s+in North & East London/i, '').trim();
+        const desc = q.jobType ? `${cleanSvc} — ${q.jobType}` : cleanSvc;
+        draftItems = [{ description: desc, qty: 1, unitPrice: 0, category: 'labour' }];
+        document.getElementById('rc-name').value = q.name || '';
+        document.getElementById('rc-phone').value = q.phone || '';
+        document.getElementById('rc-email').value = q.email || '';
+        document.getElementById('rc-addr').value = q.postcode || '';
+        document.getElementById('rc-site').value = '';
+        document.getElementById('rc-date').value = data.serverDate;
+        document.getElementById('rc-due').value = addDays(data.serverDate, 7);
+        document.getElementById('rc-paid-amt').value = '0';
+        const notePreview = q.message ? q.message.slice(0, 180) : '';
+        document.getElementById('rc-notes').value = notePreview;
+        document.getElementById('rc-notes-2').value = notePreview;
+        setPayUI('Bank Transfer');
+        setStatusUI('unpaid');
       } else {
         draftItems = [{ description: 'Bidet Shower Fitting', qty: 1, unitPrice: 100, category: 'labour' }];
         document.getElementById('rc-name').value = '';
@@ -1160,6 +1283,7 @@
       return {
         id: document.getElementById('rc-id').value.trim(),
         bookingId: document.getElementById('rc-booking-id').value.trim(),
+        quoteId: document.getElementById('rc-quote-id').value.trim(),
         receiptNo: activeReceiptNo,
         customerName: document.getElementById('rc-name').value.trim(),
         phone: document.getElementById('rc-phone').value.trim(),
@@ -1258,7 +1382,9 @@
       if (!res) return null;
       const saved = draft.id
         ? res.receipts.find((x) => x.id === draft.id)
-        : (draft.bookingId ? res.receipts.find((x) => x.bookingId === draft.bookingId) : res.receipts[0]);
+        : (draft.bookingId
+            ? res.receipts.find((x) => x.bookingId === draft.bookingId)
+            : (draft.quoteId ? res.receipts.find((x) => x.quoteId === draft.quoteId) : res.receipts[0]));
       if (saved) {
         document.getElementById('rc-id').value = saved.id;
         activeReceiptNo = saved.receiptNo;
@@ -1600,10 +1726,11 @@
     });
 
     function switchTab(name) {
-      if (!['calendar', 'bookings', 'tax'].includes(name)) return;
+      if (!['calendar', 'bookings', 'quotes', 'tax'].includes(name)) return;
       document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('is-active', x.dataset.tab === name));
       document.getElementById('tab-calendar').hidden = name !== 'calendar';
       document.getElementById('tab-bookings').hidden = name !== 'bookings';
+      document.getElementById('tab-quotes').hidden = name !== 'quotes';
       document.getElementById('tab-tax').hidden = name !== 'tax';
     }
 
@@ -1649,6 +1776,21 @@
       document.querySelectorAll('[data-bkf]').forEach((x) => x.classList.toggle('is-on', x === btn));
       renderBookings();
     });
+
+    document.getElementById('qt-filter').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-qtf]');
+      if (!btn) return;
+      qtFilter = btn.dataset.qtf;
+      document.querySelectorAll('[data-qtf]').forEach((x) => x.classList.toggle('is-on', x === btn));
+      renderQuotes();
+    });
+
+    document.getElementById('qt-search').addEventListener('input', (e) => {
+      qtSearch = e.target.value || '';
+      renderQuotes();
+    });
+
+    document.getElementById('qt-refresh-btn').addEventListener('click', () => loadAdmin().then(() => toast('Quotations refreshed')));
 
     document.getElementById('admin-days').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-day]');
@@ -1706,6 +1848,32 @@
         const existing = data.receipts.find((r) => r.bookingId === bkId);
         const bk = data.bookings.find((b) => b.id === bkId);
         openReceiptModal(existing ? { receipt: existing } : { booking: bk });
+        return;
+      }
+      const quoteRc = e.target.closest('[data-quote-rc]');
+      if (quoteRc) {
+        const qtId = quoteRc.dataset.quoteRc;
+        const existing = data.receipts.find((r) => r.quoteId === qtId);
+        const qt = (data.quotes || []).find((q) => q.id === qtId);
+        openReceiptModal(existing ? { receipt: existing } : { quote: qt });
+        return;
+      }
+      const qtSt = e.target.closest('[data-qt-status]');
+      if (qtSt) {
+        adminAction({ action: 'update-quote-status', id: qtSt.dataset.qtStatus, status: qtSt.dataset.st }, 'Quotation marked as Quoted');
+        return;
+      }
+      const delQt = e.target.closest('[data-del-qt]');
+      if (delQt) {
+        const id = delQt.dataset.delQt;
+        if (pendingDelQt !== id) {
+          pendingDelQt = id;
+          renderQuotes();
+          setTimeout(() => { if (pendingDelQt === id) { pendingDelQt = ''; renderQuotes(); } }, 4000);
+          return;
+        }
+        pendingDelQt = '';
+        adminAction({ action: 'delete-quote', id }, 'Quotation deleted');
         return;
       }
       const openRc = e.target.closest('[data-open-rc]');

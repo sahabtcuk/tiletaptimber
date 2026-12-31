@@ -92,7 +92,7 @@ async function readStore() {
     },
   });
   if (res.status === 404) {
-    return { data: { bookings: [], blockedDays: [], blockedSlots: [], receipts: [], receiptSeq: 0, settings: mergeSettings() }, etag: null };
+    return { data: { bookings: [], blockedDays: [], blockedSlots: [], quotes: [], receipts: [], receiptSeq: 0, settings: mergeSettings() }, etag: null };
   }
   if (!res.ok) {
     throw new Error(`Blob read failed (${res.status})`);
@@ -105,6 +105,7 @@ async function readStore() {
       bookings: Array.isArray(raw.bookings) ? raw.bookings : [],
       blockedDays: Array.isArray(raw.blockedDays) ? raw.blockedDays : [],
       blockedSlots: Array.isArray(raw.blockedSlots) ? raw.blockedSlots : [],
+      quotes: Array.isArray(raw.quotes) ? raw.quotes : [],
       receipts: Array.isArray(raw.receipts) ? raw.receipts : [],
       receiptSeq: Number.isInteger(raw.receiptSeq) ? raw.receiptSeq : 0,
       settings: mergeSettings(raw.settings),
@@ -205,6 +206,12 @@ function sortReceipts(list) {
   );
 }
 
+function sortQuotes(list) {
+  return [...(list || [])].sort((a, b) =>
+    `${b.createdAt || ''} ${b.date || ''}`.localeCompare(`${a.createdAt || ''} ${a.date || ''}`)
+  );
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -229,6 +236,7 @@ module.exports = async function handler(req, res) {
         return res.status(200).json({
           ...toPublicAvailability(data, now),
           bookings: sortedBookings,
+          quotes: sortQuotes(data.quotes),
           receipts: sortReceipts(data.receipts),
           settings: mergeSettings(data.settings),
         });
@@ -335,6 +343,7 @@ module.exports = async function handler(req, res) {
 
             const recordFields = {
               bookingId: cleanStr(r.bookingId, 80),
+              quoteId: cleanStr(r.quoteId, 80),
               date: rDate,
               dueDate,
               customerName,
@@ -363,6 +372,7 @@ module.exports = async function handler(req, res) {
                 ...prev,
                 ...recordFields,
                 bookingId: recordFields.bookingId || prev.bookingId || '',
+                quoteId: recordFields.quoteId || prev.quoteId || '',
               };
             } else {
               const nextSeq = Math.max(data.receiptSeq || 0, data.receipts.length) + 1;
@@ -376,10 +386,26 @@ module.exports = async function handler(req, res) {
                 createdAt: nowIso,
               });
             }
+            if (recordFields.quoteId) {
+              const qObj = data.quotes.find((x) => x.id === recordFields.quoteId);
+              if (qObj) qObj.status = 'invoiced';
+            }
           } else if (action === 'delete-receipt') {
             const id = cleanStr(body.id, 80);
             if (!id) return res.status(400).json({ error: 'Missing receipt id' });
             data.receipts = data.receipts.filter((x) => x.id !== id);
+          } else if (action === 'update-quote-status') {
+            const id = cleanStr(body.id, 80);
+            const st = cleanStr(body.status, 20);
+            if (!id || !['new', 'quoted', 'invoiced', 'archived'].includes(st)) {
+              return res.status(400).json({ error: 'Invalid quote status' });
+            }
+            const qObj = data.quotes.find((x) => x.id === id);
+            if (qObj) qObj.status = st;
+          } else if (action === 'delete-quote') {
+            const id = cleanStr(body.id, 80);
+            if (!id) return res.status(400).json({ error: 'Missing quote id' });
+            data.quotes = data.quotes.filter((x) => x.id !== id);
           } else {
             return res.status(400).json({ error: 'Unknown admin action' });
           }
@@ -393,9 +419,52 @@ module.exports = async function handler(req, res) {
               ok: true,
               ...toPublicAvailability(data, now),
               bookings: sortedBookings,
+              quotes: sortQuotes(data.quotes),
               receipts: sortReceipts(data.receipts),
               settings: mergeSettings(data.settings),
             });
+          } catch (err) {
+            if (err.code === 412 && attempt < 2) continue;
+            throw err;
+          }
+        }
+      }
+
+      // Public customer Free Quote submission (saved privately for Owner Admin Quotations tab)
+      if (cleanStr(body.type, 20) === 'quote') {
+        const name = cleanStr(body.name, 100);
+        const phone = cleanStr(body.phone, 40);
+        const email = cleanStr(body.email, 120);
+        const postcode = cleanStr(body.postcode, 40);
+        const service = cleanStr(body.service, 140) || 'Free Quote Request';
+        const jobType = cleanStr(body.jobType, 120);
+        const message = cleanStr(body.message, 1000);
+        const page = cleanStr(body.page, 120) || '/';
+
+        if (!name || (!phone && !email)) {
+          return res.status(400).json({ error: 'Please enter your name and contact details.' });
+        }
+
+        for (let attempt = 0; attempt < 3; attempt++) {
+          const { data, etag } = await readStore();
+          const quote = {
+            id: `qt_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+            createdAt: new Date().toISOString(),
+            date: now.date,
+            status: 'new',
+            service,
+            jobType,
+            name,
+            phone,
+            email,
+            postcode,
+            message,
+            page,
+          };
+          data.quotes.push(quote);
+          try {
+            await writeStore(data, etag);
+            return res.status(201).json({ ok: true, quote: { id: quote.id } });
           } catch (err) {
             if (err.code === 412 && attempt < 2) continue;
             throw err;

@@ -1,19 +1,43 @@
 (() => {
   // Paste the Web3Forms access key here (from web3forms.com, sent to sahab.tcuk@gmail.com).
   const WEB3FORMS_KEY = "6734da8f-5ab3-45a2-b9e8-e3924fb4f10d";
-  // Web3Forms emails each request to the business inbox; the access key is public by design.
-  const sendLead = (data) => fetch("https://api.web3forms.com/submit", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({
-      access_key: WEB3FORMS_KEY,
-      subject: `New quote request: ${data.service || "Website form"}`,
-      from_name: "Sahab website",
-      replyto: data.email || undefined,
-      page: location.pathname,
-      ...data,
-    }),
-  }).then((r) => r.json()).then((res) => { if (!res.success) throw new Error(res.message); return res; });
+  // Web3Forms emails each request to the business inbox; also save privately to Admin Quotations.
+  const sendLead = (data) => {
+    const jobTypeKey = Object.keys(data || {}).find((k) => /(_type|_brand)$/.test(k) && data[k]);
+    const saveQuote = fetch("/api/bookings", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        type: "quote",
+        service: data.service || "Free Quote Request",
+        jobType: jobTypeKey ? data[jobTypeKey] : "",
+        name: data.name || "",
+        phone: data.phone || "",
+        email: data.email || "",
+        postcode: data.postcode || "",
+        message: data.message || "",
+        page: location.pathname,
+      }),
+    }).then((r) => r.json()).catch(() => ({ ok: false }));
+
+    const sendEmail = fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: `New quote request: ${data.service || "Website form"}`,
+        from_name: "Sahab website",
+        replyto: data.email || undefined,
+        page: location.pathname,
+        ...data,
+      }),
+    }).then((r) => r.json()).catch(() => ({ success: false }));
+
+    return Promise.all([saveQuote, sendEmail]).then(([qRes, wRes]) => {
+      if (!qRes.ok && !wRes.success) throw new Error(wRes.message || "Send failed");
+      return { success: true, quote: qRes.quote };
+    });
+  };
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const hasGsap = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
