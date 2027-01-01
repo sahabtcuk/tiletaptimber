@@ -261,7 +261,7 @@ const DEFAULT_SETTINGS = {
   businessName: 'TileTapTimber',
   address: '4 College Gardens, London N18 2XR',
   phone: '+44 7438 709790',
-  email: 'sahab.tcuk@gmail.com',
+  email: 'tiletaptimber@gmail.com',
   website: 'www.tiletaptimber.co.uk',
   companyNo: '',
   bankAccountName: '',
