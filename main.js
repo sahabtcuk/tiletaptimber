@@ -251,7 +251,7 @@
       "Property Maintenance": "/services/property-maintenance",
       "Refurbishments": "/services/refurbishments",
       "Door Fitting": "/services/door-fitting",
-      "Flat Roofing": "/services/flat-roofing",
+      "Garden Outhouse & Shed": "/services/garden-outhouse-shed",
       "Garden Slabs & Gardening": "/services/garden-slabs-gardening",
       "Bidet Shower Fitting": "/services/bidet-shower-fitting",
       "TV Mounting": "/services/tv-mounting",

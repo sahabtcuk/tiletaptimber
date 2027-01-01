@@ -39,6 +39,16 @@
       "source": "/services/fitted-bedrooms/",
       "destination": "/services/carpentry",
       "permanent": true
+    },
+    {
+      "source": "/services/flat-roofing",
+      "destination": "/services/garden-outhouse-shed",
+      "permanent": true
+    },
+    {
+      "source": "/services/flat-roofing/",
+      "destination": "/services/garden-outhouse-shed",
+      "permanent": true
     }
   ]
 }

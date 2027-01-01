@@ -11,7 +11,7 @@
     'Tiling', 'Kitchen Fitting', 'Door Fitting', 'Bidet Shower Fitting', 'TV Mounting', 'Tap Change',
     'Carpentry', 'Bathroom Fitting', 'Plumbing',
     'Property Maintenance', 'Refurbishments',
-    'Flat Roofing', 'Garden Slabs & Gardening', 'Other',
+    'Garden Outhouse & Shed', 'Garden Slabs & Gardening', 'Other',
   ];
 
   const UPSELL_SVCS = [
@@ -33,7 +33,7 @@
     'property-maintenance': 'Property Maintenance',
     'refurbishments': 'Refurbishments',
     'door-fitting': 'Door Fitting',
-    'flat-roofing': 'Flat Roofing',
+    'garden-outhouse-shed': 'Garden Outhouse & Shed',
     'garden-slabs-gardening': 'Garden Slabs & Gardening',
     'bidet-shower-fitting': 'Bidet Shower Fitting',
     'tv-mounting': 'TV Mounting',

@@ -31,7 +31,7 @@ Complete, production-ready static + Vercel serverless website for **TileTapTimbe
 │   ├── bathroom-fitting/       # Inline Free Quote dropdown + 19 real photos + video
 │   ├── carpentry/              # Inline Free Quote dropdown + 5 real photos
 │   ├── door-fitting/           # Inline Free Quote dropdown + real photos + 30s video
-│   ├── flat-roofing/           # Inline Free Quote dropdown + 3 real photos
+│   ├── garden-outhouse-shed/   # Inline Free Quote dropdown + 3 real photos
 │   ├── garden-slabs-gardening/ # Inline Free Quote dropdown + 5 real photos + 2 videos
 │   ├── kitchen-fitting/        # Inline Free Quote dropdown + real photos + video
 │   ├── plumbing/               # Inline Free Quote dropdown + 19 real photos + 40s video
