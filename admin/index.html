@@ -83,10 +83,6 @@
     .vs-pill--src { background: #fff1eb; border-color: rgba(224,77,14,.25); color: #b93805; }
     .vs-pill--loc { background: #edf6fb; border-color: rgba(28,78,104,.22); color: #1c4e68; }
     .vs-empty { padding: 22px 12px; text-align: center; color: var(--muted); font-size: 13px; }
-    .quick-tools { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; scrollbar-width: none; }
-    .quick-tools::-webkit-scrollbar { display: none; }
-    .qtool { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 999px; background: #fff; color: #141414; text-decoration: none; font-size: 12.5px; font-weight: 700; box-shadow: 0 0 0 1px rgba(2,2,2,.08); }
-    .qtool:hover { background: #141414; color: var(--yellow); }
     .keep-row { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; user-select: none; }
     .keep-row input { width: 16px; height: 16px; accent-color: #141414; }
 
@@ -360,11 +356,6 @@
     </section>
 
     <main id="app-view" hidden>
-      <div class="quick-tools" aria-label="Brand Studios">
-        <a href="/brand/card" class="qtool">🪪 Business Card Studio</a>
-        <a href="/brand/tshirt" class="qtool">👕 T-Shirt Studio</a>
-        <a href="/ad/bidet-shower" class="qtool">🎬 Video Ad Studio</a>
-      </div>
       <div class="tabs">
         <button type="button" class="tab is-active" data-tab="calendar">Day Off &amp; Slots</button>
         <button type="button" class="tab" data-tab="bookings">Bookings (<span id="bk-count">0</span>)</button>

@@ -39,11 +39,7 @@ Complete, production-ready static + Vercel serverless website for **TileTapTimbe
 │   ├── refurbishments/         # Inline Free Quote dropdown + 21 real photos
 │   └── tiling/                 # Inline Free Quote dropdown + real photos + video
 ├── admin/index.html            # Owner Admin Dashboard (Calendar, Bookings, Quotations,
-│                               # Cancel & Notify modal, UK Invoice/Receipt Builder, Tax Summary)
-├── brand/
-│   ├── card/index.html         # 2-Sided UK Business Card Studio (85×55mm, 600 DPI PNG/SVG/PDF)
-│   └── tshirt/index.html       # Workwear / T-Shirt Print Kit (4000px PNG + SVG)
-├── ad/bidet-shower/index.html  # 15s Animated Facebook Video Ad Studio
+│                               # UK Invoice/Receipt Builder, Tax Summary & Live Visitors)
 ├── functions/api/bookings.js   # Cloudflare Pages Function (100% Free commercial hosting)
 ├── api/bookings.js             # Vercel Serverless Function (fallback/alternative)
 ├── styles.css                  # Global styles & Terracotta/Charcoal brand tokens
@@ -83,7 +79,7 @@ npx vercel dev
    - `DATA_GH_TOKEN` — fine-grained GitHub Personal Access Token with **Contents: Read & Write** permission on that private data repo only
    - `ADMIN_PIN` — secret PIN for `/admin` login
 4. Go to **Custom domains → Set up a custom domain** and connect **`www.tiletaptimber.co.uk`** and **`tiletaptimber.co.uk`** (free SSL included automatically!).
-5. Trigger a redeploy once after adding the 3 secrets. Everything (`/`, all 13 services, `/api/bookings`, `/admin`, `/brand/card`, and 301 `_redirects`) works at **£0/month forever**.
+5. Trigger a redeploy once after adding the 3 secrets. Everything (`/`, all 13 services, `/api/bookings`, `/admin`, and 301 `_redirects`) works at **£0/month forever**.
 
 ### Option B: Deploy to Vercel (Alternative)
 1. Import the GitHub repo into Vercel (**Framework Preset:** `Other`, **Build Command:** leave empty, **Output Directory:** leave empty / root `.`).
