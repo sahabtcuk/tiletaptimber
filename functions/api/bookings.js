@@ -6,7 +6,14 @@
 const SLOTS = ['09:00', '14:00'];
 const normSlot = (s) => (s === '13:00' ? '14:00' : s);
 const STORE_PATH = 'bookings.json';
+const ANALYTICS_PATH = 'analytics.json';
 const API_VERSION = '12';
+
+const COUNTRY_NAMES = {
+  GB: 'UK', US: 'USA', IE: 'Ireland', BD: 'Bangladesh', IN: 'India', PK: 'Pakistan',
+  FR: 'France', DE: 'Germany', ES: 'Spain', IT: 'Italy', NL: 'Netherlands', PL: 'Poland',
+  CA: 'Canada', AU: 'Australia', AE: 'UAE', SA: 'Saudi Arabia', RO: 'Romania', TR: 'Turkey',
+};
 
 const DEFAULT_SETTINGS = {
   businessName: 'TileTapTimber',
@@ -110,17 +117,17 @@ function getOccupied(booking) {
   return [{ date: booking.date, slot: normSlot(booking.slot) }];
 }
 
-function getGhConfig(env) {
+function getGhConfig(env, filePath = STORE_PATH) {
   const token = String((env && env.DATA_GH_TOKEN) || '').trim();
   const repo = String((env && env.DATA_GH_REPO) || '').trim();
   if (!token || !repo) return null;
   return {
     token,
-    url: `https://api.github.com/repos/${repo}/contents/${STORE_PATH}`,
+    url: `https://api.github.com/repos/${repo}/contents/${filePath}`,
   };
 }
 
-function getBlobConfig(env) {
+function getBlobConfig(env, filePath = STORE_PATH) {
   const token = String((env && env.BLOB_READ_WRITE_TOKEN) || '').trim();
   if (!token) throw new Error('Neither DATA_GH_TOKEN/DATA_GH_REPO nor BLOB_READ_WRITE_TOKEN is configured');
   const m = token.match(/^vercel_blob_rw_([a-zA-Z0-9]+)_/);
@@ -128,9 +135,172 @@ function getBlobConfig(env) {
   const storeId = m[1].toLowerCase();
   return {
     token,
-    readUrl: `https://${storeId}.private.blob.vercel-storage.com/${STORE_PATH}?cache=0`,
-    writeUrl: `https://blob.vercel-storage.com/?pathname=${encodeURIComponent(STORE_PATH)}`,
+    readUrl: `https://${storeId}.private.blob.vercel-storage.com/${filePath}?cache=0`,
+    writeUrl: `https://blob.vercel-storage.com/?pathname=${encodeURIComponent(filePath)}`,
   };
+}
+
+function isBotUA(ua) {
+  const s = String(ua || '').toLowerCase();
+  if (!s) return false;
+  return /bot|crawler|spider|slurp|googlebot|bingbot|yandex|ahrefs|semrush|baiduspider|facebookexternalhit|whatsapp\/|headlesschrome|lighthouse|pingdom|uptimerobot|curl\/|python-requests/.test(s);
+}
+
+function normalizePagePath(raw) {
+  let p = String(raw || '/').trim().split('?')[0].split('#')[0];
+  if (!p.startsWith('/')) p = '/' + p;
+  if (p.length > 1 && p.endsWith('/')) p = p.slice(0, -1);
+  return p.slice(0, 100) || '/';
+}
+
+function classifySource(referrer, utm, reqHost) {
+  const u = cleanStr(utm, 40).toLowerCase();
+  if (u) {
+    if (u.includes('google') || u === 'gads') return 'Google Search';
+    if (u.includes('fb') || u.includes('facebook')) return 'Facebook';
+    if (u.includes('ig') || u.includes('insta')) return 'Instagram';
+    if (u.includes('wa') || u.includes('whatsapp')) return 'WhatsApp';
+    if (u.includes('tiktok')) return 'TikTok';
+    if (u.includes('qr') || u.includes('card') || u.includes('flyer')) return 'Business Card / QR';
+    if (u.includes('nextdoor')) return 'Nextdoor';
+    if (u.includes('yell')) return 'Yell.com';
+    if (u.includes('checkatrade')) return 'Checkatrade';
+    return u.charAt(0).toUpperCase() + u.slice(1);
+  }
+  const ref = String(referrer || '').trim();
+  if (!ref) return 'Direct / QR';
+  try {
+    const host = new URL(ref).hostname.toLowerCase().replace(/^www\./, '');
+    const own = String(reqHost || '').toLowerCase().replace(/^www\./, '').split(':')[0];
+    if (!host || host === own || host.includes('tiletaptimber')) return 'Direct / QR';
+    if (host.includes('google.')) return 'Google Search';
+    if (host.includes('bing.') || host.includes('yahoo.') || host.includes('duckduckgo.') || host.includes('ecosia.')) return 'Bing / Search';
+    if (host.includes('facebook.') || host === 'fb.com' || host.endsWith('.fb.com')) return 'Facebook';
+    if (host.includes('instagram.')) return 'Instagram';
+    if (host.includes('whatsapp.') || host === 'wa.me') return 'WhatsApp';
+    if (host.includes('tiktok.')) return 'TikTok';
+    if (host.includes('youtube.') || host === 'youtu.be') return 'YouTube';
+    if (host.includes('nextdoor.')) return 'Nextdoor';
+    if (host.includes('yell.')) return 'Yell.com';
+    if (host.includes('checkatrade.')) return 'Checkatrade';
+    return host.slice(0, 40);
+  } catch {
+    return 'Direct / QR';
+  }
+}
+
+function safeDecode(v) {
+  const s = String(v || '').trim();
+  if (!s) return '';
+  try { return decodeURIComponent(s).trim().slice(0, 60); } catch { return s.slice(0, 60); }
+}
+
+function extractLocation(request) {
+  const cf = (request && request.cf && typeof request.cf === 'object') ? request.cf : {};
+  const countryCode = cleanStr(
+    cf.country || request.headers.get('cf-ipcountry') || request.headers.get('x-vercel-ip-country') || '',
+    8
+  ).toUpperCase();
+  const city = safeDecode(
+    cf.city || request.headers.get('cf-ipcity') || request.headers.get('x-vercel-ip-city') || ''
+  );
+  const countryLabel = COUNTRY_NAMES[countryCode] || countryCode;
+  let location = 'Unknown';
+  if (city && countryLabel) location = `${city}, ${countryLabel}`;
+  else if (city) location = city;
+  else if (countryLabel) location = countryLabel;
+  return { city, country: countryCode, location };
+}
+
+function normalizeAnalytics(raw) {
+  const src = raw && typeof raw === 'object' ? raw : {};
+  return {
+    days: src.days && typeof src.days === 'object' && !Array.isArray(src.days) ? src.days : {},
+    recent: Array.isArray(src.recent) ? src.recent.slice(0, 40) : [],
+  };
+}
+
+function trimCounterMap(obj, maxKeys = 25) {
+  const entries = Object.entries(obj || {});
+  if (entries.length <= maxKeys) return obj || {};
+  entries.sort((a, b) => (b[1] || 0) - (a[1] || 0));
+  return Object.fromEntries(entries.slice(0, maxKeys));
+}
+
+async function readAnalyticsStore(env) {
+  const gh = getGhConfig(env, ANALYTICS_PATH);
+  if (gh) {
+    const res = await fetch(gh.url, {
+      headers: {
+        Authorization: `Bearer ${gh.token}`,
+        Accept: 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        'User-Agent': 'TileTapTimber-CF-Pages',
+        'Cache-Control': 'no-cache',
+      },
+    });
+    if (res.status === 404) return { data: normalizeAnalytics(null), etag: null };
+    if (!res.ok) throw new Error(`GitHub analytics read failed (${res.status})`);
+    const payload = await res.json();
+    const decoded = payload.content ? base64ToUtf8(payload.content) : '';
+    return { data: normalizeAnalytics(decoded ? JSON.parse(decoded) : null), etag: payload.sha || null };
+  }
+  const { token, readUrl } = getBlobConfig(env, ANALYTICS_PATH);
+  const res = await fetch(readUrl, {
+    headers: { Authorization: `Bearer ${token}`, 'x-api-version': API_VERSION, 'Cache-Control': 'no-cache' },
+  });
+  if (res.status === 404) return { data: normalizeAnalytics(null), etag: null };
+  if (!res.ok) throw new Error(`Blob analytics read failed (${res.status})`);
+  const rawEtag = res.headers.get('etag');
+  return { data: normalizeAnalytics(await res.json()), etag: rawEtag ? rawEtag.replace(/^W\//, '') : null };
+}
+
+async function writeAnalyticsStore(env, data, etag) {
+  const gh = getGhConfig(env, ANALYTICS_PATH);
+  if (gh) {
+    const body = {
+      message: 'Update TileTapTimber visitor analytics',
+      content: utf8ToBase64(JSON.stringify(data, null, 2)),
+    };
+    if (etag) body.sha = etag;
+    const res = await fetch(gh.url, {
+      method: 'PUT',
+      headers: {
+        Authorization: `Bearer ${gh.token}`,
+        Accept: 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        'User-Agent': 'TileTapTimber-CF-Pages',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(body),
+    });
+    if (res.status === 409 || res.status === 422) {
+      const err = new Error('CONCURRENT_MODIFICATION');
+      err.code = 412;
+      throw err;
+    }
+    if (!res.ok) throw new Error(`GitHub analytics write failed (${res.status})`);
+    return res.json();
+  }
+  const { token, writeUrl } = getBlobConfig(env, ANALYTICS_PATH);
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    'x-api-version': API_VERSION,
+    'x-add-random-suffix': '0',
+    'x-allow-overwrite': '1',
+    'x-vercel-blob-access': 'private',
+    'x-content-type': 'application/json',
+    'x-cache-control-max-age': '0',
+  };
+  if (etag) headers['x-if-match'] = etag;
+  const res = await fetch(writeUrl, { method: 'PUT', headers, body: JSON.stringify(data) });
+  if (res.status === 412) {
+    const err = new Error('CONCURRENT_MODIFICATION');
+    err.code = 412;
+    throw err;
+  }
+  if (!res.ok) throw new Error(`Blob analytics write failed (${res.status})`);
+  return res.json();
 }
 
 async function readStore(env) {
@@ -315,6 +485,8 @@ export async function onRequest(context) {
   const url = new URL(request.url);
   const adminParam = url.searchParams.get('admin');
   const isAdminReq = adminParam === '1' || adminParam === 'true';
+  const analyticsParam = url.searchParams.get('analytics');
+  const isAnalyticsReq = analyticsParam === '1' || analyticsParam === 'true';
   const now = getLondonNow();
 
   try {
@@ -322,6 +494,15 @@ export async function onRequest(context) {
       if (isAdminReq) {
         if (!(await checkAdmin(request, env))) {
           return jsonResponse({ error: 'Invalid admin PIN' }, 401);
+        }
+        if (isAnalyticsReq) {
+          const { data: analytics } = await readAnalyticsStore(env);
+          return jsonResponse({
+            ok: true,
+            analytics,
+            serverDate: now.date,
+            timezone: 'Europe/London',
+          });
         }
         const { data } = await readStore(env);
         const sortedBookings = [...data.bookings].sort((a, b) =>
@@ -529,6 +710,64 @@ export async function onRequest(context) {
             throw err;
           }
         }
+      }
+
+      // Public lightweight cookie-free visitor beacon (stored separately in analytics.json)
+      if (cleanStr(body.type, 20) === 'visit') {
+        const ua = request.headers.get('user-agent') || '';
+        const page = normalizePagePath(body.page);
+        if (isBotUA(ua) || page.startsWith('/admin') || page.startsWith('/brand') || page.startsWith('/ad')) {
+          return jsonResponse({ ok: true, skipped: true });
+        }
+        const source = classifySource(body.referrer, body.utm, url.hostname);
+        const { city, country, location } = extractLocation(request);
+        const device = body.device === 'desktop' ? 'desktop' : 'mobile';
+        const isNewSession = body.isNewSession !== false;
+        const timeStr = `${String(now.hour).padStart(2, '0')}:${String(now.minute).padStart(2, '0')}`;
+        const cutoff = addDays(now.date, -90);
+
+        for (let attempt = 0; attempt < 3; attempt++) {
+          const { data: analytics, etag } = await readAnalyticsStore(env);
+          if (!analytics.days[now.date] || typeof analytics.days[now.date] !== 'object') {
+            analytics.days[now.date] = {
+              views: 0, uniques: 0, sources: {}, locations: {}, pages: {}, devices: { mobile: 0, desktop: 0 },
+            };
+          }
+          const d = analytics.days[now.date];
+          d.views = (Number(d.views) || 0) + 1;
+          if (isNewSession) d.uniques = (Number(d.uniques) || 0) + 1;
+          d.sources = d.sources && typeof d.sources === 'object' ? d.sources : {};
+          d.locations = d.locations && typeof d.locations === 'object' ? d.locations : {};
+          d.pages = d.pages && typeof d.pages === 'object' ? d.pages : {};
+          d.devices = d.devices && typeof d.devices === 'object' ? d.devices : { mobile: 0, desktop: 0 };
+
+          d.sources[source] = (Number(d.sources[source]) || 0) + 1;
+          d.locations[location] = (Number(d.locations[location]) || 0) + 1;
+          d.pages[page] = (Number(d.pages[page]) || 0) + 1;
+          d.devices[device] = (Number(d.devices[device]) || 0) + 1;
+
+          d.sources = trimCounterMap(d.sources, 25);
+          d.locations = trimCounterMap(d.locations, 25);
+          d.pages = trimCounterMap(d.pages, 25);
+
+          for (const k of Object.keys(analytics.days)) {
+            if (isValidDateStr(k) && k < cutoff) delete analytics.days[k];
+          }
+
+          analytics.recent = [
+            { at: new Date().toISOString(), date: now.date, time: timeStr, page, source, city, country, location, device },
+            ...(Array.isArray(analytics.recent) ? analytics.recent : []),
+          ].slice(0, 40);
+
+          try {
+            await writeAnalyticsStore(env, analytics, etag);
+            return jsonResponse({ ok: true });
+          } catch (err) {
+            if (err.code === 412 && attempt < 2) continue;
+            throw err;
+          }
+        }
+        return jsonResponse({ ok: true });
       }
 
       // Public customer Free Quote submission

@@ -51,9 +51,38 @@
     .pin-in:focus { outline: none; border-color: var(--orange); }
     .err { color: var(--red); font-size: 13px; min-height: 1.2em; }
 
-    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+    .tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 8px; margin-bottom: 18px; }
     .tab { padding: 12px 8px; border-radius: 16px; background: #efeee9; border: 0; font: 700 13px/1.15 inherit; cursor: pointer; color: var(--muted); text-align: center; }
     .tab.is-active { background: #141414; color: #faf9f7; }
+
+    /* Visitor Analytics Tab */
+    .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    @media (max-width: 700px) { .vs-grid { grid-template-columns: 1fr; } }
+    .vs-chart { display: flex; align-items: flex-end; gap: 6px; height: 156px; padding-top: 22px; overflow-x: auto; }
+    .vs-col { flex: 1 0 28px; min-width: 26px; display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; justify-content: flex-end; }
+    .vs-val { font-size: 10.5px; font-weight: 800; color: var(--ink); line-height: 1; }
+    .vs-bar { width: 100%; max-width: 34px; border-radius: 8px 8px 4px 4px; background: linear-gradient(180deg, #ff641e, #e04d0e); min-height: 4px; transition: height .25s ease; }
+    .vs-bar.is-zero { background: #e8e6df; }
+    .vs-day { font-size: 10px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .vs-list { display: grid; gap: 11px; margin-top: 12px; }
+    .vs-item { display: grid; gap: 5px; }
+    .vs-item-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; }
+    .vs-item-top strong { font-weight: 700; color: var(--ink); word-break: break-word; }
+    .vs-item-top span { font-size: 12px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+    .vs-track { height: 9px; border-radius: 999px; background: #efeee9; overflow: hidden; }
+    .vs-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #e04d0e, #ff7a3d); }
+    .vs-fill--slate { background: linear-gradient(90deg, #1c4e68, #2b7a9e); }
+    .vs-fill--dark { background: linear-gradient(90deg, #161413, #4a4542); }
+    .vs-recent { display: grid; gap: 8px; margin-top: 12px; }
+    .vs-visit { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 11px 13px; border-radius: 14px; background: #f7f6f2; border: 1px solid var(--line); font-size: 12.5px; }
+    .vs-visit__left { display: flex; flex-direction: column; gap: 3px; }
+    .vs-visit__page { font-weight: 800; color: var(--ink); }
+    .vs-visit__meta { font-size: 11.5px; color: var(--muted); }
+    .vs-visit__badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .vs-pill { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #fff; border: 1px solid var(--line); color: var(--ink); }
+    .vs-pill--src { background: #fff1eb; border-color: rgba(224,77,14,.25); color: #b93805; }
+    .vs-pill--loc { background: #edf6fb; border-color: rgba(28,78,104,.22); color: #1c4e68; }
+    .vs-empty { padding: 22px 12px; text-align: center; color: var(--muted); font-size: 13px; }
     .quick-tools { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; scrollbar-width: none; }
     .quick-tools::-webkit-scrollbar { display: none; }
     .qtool { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 999px; background: #fff; color: #141414; text-decoration: none; font-size: 12.5px; font-weight: 700; box-shadow: 0 0 0 1px rgba(2,2,2,.08); }
@@ -341,6 +370,7 @@
         <button type="button" class="tab" data-tab="bookings">Bookings (<span id="bk-count">0</span>)</button>
         <button type="button" class="tab" data-tab="quotes">Quotations (<span id="qt-count">0</span>)</button>
         <button type="button" class="tab" data-tab="tax">Invoices &amp; Tax (<span id="rc-count">0</span>)</button>
+        <button type="button" class="tab" data-tab="visitors">Visitors (<span id="vs-count">–</span>)</button>
       </div>
 
       <!-- TAB 1: CALENDAR / DAY OFF -->
@@ -501,6 +531,88 @@
             <strong style="font-size:15.5px;">Saved Invoices &amp; Receipts (<span id="filtered-rc-count">0</span>)</strong>
           </div>
           <div class="bk-list" id="receipts-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: WEBSITE VISITORS & TRAFFIC ANALYTICS -->
+      <section id="tab-visitors" hidden>
+        <div class="card">
+          <div class="row">
+            <div>
+              <strong style="font-size:17px;display:block;">Website Visitors &amp; Traffic</strong>
+              <span style="font-size:12.5px;color:var(--muted);" id="vs-range-lbl">Live cookie-free tracking · Auto Geo-IP (City &amp; Country)</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <div class="seg-pills" id="vs-range">
+                <button type="button" class="seg-pill" data-vsr="today">Today</button>
+                <button type="button" class="seg-pill is-on" data-vsr="7">7 Days</button>
+                <button type="button" class="seg-pill" data-vsr="30">30 Days</button>
+                <button type="button" class="seg-pill" data-vsr="all">All Time</button>
+              </div>
+              <button type="button" class="btn btn--ghost" id="vs-refresh-btn">Refresh</button>
+              <button type="button" class="btn btn--yellow" id="vs-pdf-btn">Download PDF Report</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi kpi--hero">
+            <small>Total Page Views</small>
+            <strong id="vs-views">0</strong>
+            <span id="vs-views-sub">Selected period</span>
+          </div>
+          <div class="kpi">
+            <small>Unique Visitors</small>
+            <strong id="vs-uniques">0</strong>
+            <span>Distinct sessions</span>
+          </div>
+          <div class="kpi">
+            <small>Top Source</small>
+            <strong id="vs-top-src" style="font-size:18px;">—</strong>
+            <span id="vs-top-src-sub">Where traffic comes from</span>
+          </div>
+          <div class="kpi">
+            <small>Mobile Visitors</small>
+            <strong id="vs-mobile">0%</strong>
+            <span id="vs-device-sub">Mobile vs Desktop</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <strong style="font-size:15.5px;">Daily Visitors Trend</strong>
+            <span style="font-size:12px;color:var(--muted);" id="vs-chart-sub">Page views per day (UK time)</span>
+          </div>
+          <div class="vs-chart" id="vs-daily-chart"></div>
+        </div>
+
+        <div class="vs-grid">
+          <div class="card" style="margin-bottom:0;">
+            <strong style="font-size:15.5px;display:block;">Where Visitors Came From</strong>
+            <span style="font-size:12px;color:var(--muted);">Google Search, Facebook, WhatsApp, Direct / QR</span>
+            <div class="vs-list" id="vs-sources-list"></div>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <strong style="font-size:15.5px;display:block;">Visitor Locations (City &amp; Country)</strong>
+            <span style="font-size:12px;color:var(--muted);">Auto-detected via free Edge Geo-IP</span>
+            <div class="vs-list" id="vs-locations-list"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <strong style="font-size:15.5px;display:block;">Most Viewed Pages &amp; Services</strong>
+          <span style="font-size:12px;color:var(--muted);">Which service pages customers check most</span>
+          <div class="vs-list" id="vs-pages-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <div>
+              <strong style="font-size:15.5px;display:block;">Recent Live Visits</strong>
+              <span style="font-size:12px;color:var(--muted);">Latest 40 real customer visits (bots excluded)</span>
+            </div>
+          </div>
+          <div class="vs-recent" id="vs-recent-list"></div>
         </div>
       </section>
     </main>
@@ -697,6 +809,9 @@
     let pendingDelRc = '';
     let pendingDelQt = '';
     let draftItems = [];
+    let analyticsData = null;
+    let analyticsServerDate = '';
+    let vsRange = '7'; // 'today' | '7' | '30' | 'all'
 
     const loginView = document.getElementById('login-view');
     const appView = document.getElementById('app-view');
@@ -831,6 +946,7 @@
       logoutBtn.hidden = false;
       fillSettingsForm();
       render();
+      loadAnalytics(true).catch(() => {});
     }
 
     async function adminAction(body, successMsg) {
@@ -1790,13 +1906,368 @@
     });
 
     function switchTab(name) {
-      if (!['calendar', 'bookings', 'quotes', 'tax'].includes(name)) return;
+      if (!['calendar', 'bookings', 'quotes', 'tax', 'visitors'].includes(name)) return;
       document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('is-active', x.dataset.tab === name));
       document.getElementById('tab-calendar').hidden = name !== 'calendar';
       document.getElementById('tab-bookings').hidden = name !== 'bookings';
       document.getElementById('tab-quotes').hidden = name !== 'quotes';
       document.getElementById('tab-tax').hidden = name !== 'tax';
+      document.getElementById('tab-visitors').hidden = name !== 'visitors';
+      if (name === 'visitors') {
+        if (!analyticsData) loadAnalytics(false);
+        else renderVisitorsTab();
+      }
     }
+
+    // ============ WEBSITE VISITORS ANALYTICS ============
+    const PAGE_LABELS = {
+      '/': 'Home Page',
+      '/free-quote': 'Free Quote Page',
+      '/contact': 'Contact Page',
+      '/services/tiling': 'Tiling',
+      '/services/kitchen-fitting': 'Kitchen Fitting',
+      '/services/bathroom-fitting': 'Bathroom Fitting',
+      '/services/plumbing': 'Plumbing',
+      '/services/carpentry': 'Carpentry',
+      '/services/door-fitting': 'Door Fitting',
+      '/services/bidet-shower-fitting': 'Bidet Shower Fitting (£100)',
+      '/services/tv-mounting': 'TV Mounting (£100)',
+      '/services/tap-change': 'Tap Change (£100)',
+      '/services/property-maintenance': 'Property Maintenance',
+      '/services/refurbishments': 'Refurbishments',
+      '/services/flat-roofing': 'Flat Roofing',
+      '/services/garden-slabs-gardening': 'Garden Slabs & Gardening',
+    };
+
+    function prettyPage(p) {
+      if (!p || p === '/') return 'Home Page (/)';
+      if (PAGE_LABELS[p]) return `${PAGE_LABELS[p]} (${p})`;
+      return p;
+    }
+
+    async function loadAnalytics(silent) {
+      try {
+        const res = await fetch(API + '&analytics=1&_=' + Date.now(), {
+          headers: { 'x-admin-pin': pin },
+          cache: 'no-store',
+        });
+        if (!res.ok) throw new Error('Could not load visitor stats');
+        const json = await res.json();
+        analyticsData = (json && json.analytics) || { days: {}, recent: [] };
+        analyticsServerDate = (json && json.serverDate) || (data && data.serverDate) || new Date().toISOString().slice(0, 10);
+        renderVisitorsTab();
+        if (!silent) toast('Visitor analytics refreshed');
+      } catch (err) {
+        if (!silent) toast(err.message || 'Failed to load visitors');
+      }
+    }
+
+    function aggregateVisitors(rangeKey) {
+      const daysObj = (analyticsData && analyticsData.days) || {};
+      const today = analyticsServerDate || (data && data.serverDate) || new Date().toISOString().slice(0, 10);
+      const allKeys = Object.keys(daysObj).filter((k) => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort();
+      let startDate = '';
+      let chartDays = [];
+      let rangeLabel = 'All Time (Last 90 Days)';
+
+      if (rangeKey === 'today') {
+        startDate = today;
+        chartDays = [today];
+        rangeLabel = `Today (${fmtDate(today)})`;
+      } else if (rangeKey === '7') {
+        startDate = addDays(today, -6);
+        for (let i = 6; i >= 0; i--) chartDays.push(addDays(today, -i));
+        rangeLabel = `Last 7 Days (${fmtDate(startDate)} – ${fmtDate(today)})`;
+      } else if (rangeKey === '30') {
+        startDate = addDays(today, -29);
+        for (let i = 13; i >= 0; i--) chartDays.push(addDays(today, -i));
+        rangeLabel = `Last 30 Days (${fmtDate(startDate)} – ${fmtDate(today)})`;
+      } else {
+        startDate = '0000-00-00';
+        const recent14 = [];
+        for (let i = 13; i >= 0; i--) recent14.push(addDays(today, -i));
+        chartDays = recent14;
+      }
+
+      let views = 0, uniques = 0, mobile = 0, desktop = 0;
+      const sources = {}, locations = {}, pages = {};
+
+      for (const k of allKeys) {
+        if (k < startDate || k > today) continue;
+        const d = daysObj[k] || {};
+        views += Number(d.views) || 0;
+        uniques += Number(d.uniques) || 0;
+        mobile += Number(d.devices && d.devices.mobile) || 0;
+        desktop += Number(d.devices && d.devices.desktop) || 0;
+        for (const [s, c] of Object.entries(d.sources || {})) sources[s] = (sources[s] || 0) + (Number(c) || 0);
+        for (const [l, c] of Object.entries(d.locations || {})) locations[l] = (locations[l] || 0) + (Number(c) || 0);
+        for (const [p, c] of Object.entries(d.pages || {})) pages[p] = (pages[p] || 0) + (Number(c) || 0);
+      }
+
+      const sortMap = (m) => Object.entries(m).sort((a, b) => b[1] - a[1]);
+      const dailySeries = chartDays.map((ymd) => ({
+        date: ymd,
+        label: ymd === today ? 'Today' : ymd.slice(8) + '/' + ymd.slice(5, 7),
+        views: Number(daysObj[ymd] && daysObj[ymd].views) || 0,
+      }));
+
+      const recent = ((analyticsData && analyticsData.recent) || []).filter((r) => !startDate || r.date >= startDate);
+
+      return {
+        today,
+        rangeLabel,
+        views,
+        uniques,
+        mobile,
+        desktop,
+        sources: sortMap(sources),
+        locations: sortMap(locations),
+        pages: sortMap(pages),
+        dailySeries,
+        recent,
+      };
+    }
+
+    function renderBarList(containerId, entries, total, fillCls) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      if (!entries.length) {
+        el.innerHTML = '<div class="vs-empty">No visits recorded in this period yet.</div>';
+        return;
+      }
+      const maxVal = entries[0][1] || 1;
+      el.innerHTML = entries.slice(0, 8).map(([label, count]) => {
+        const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+        const width = Math.max(4, Math.round((count / maxVal) * 100));
+        return `<div class="vs-item">
+          <div class="vs-item-top">
+            <strong>${esc(label)}</strong>
+            <span>${count} (${pct}%)</span>
+          </div>
+          <div class="vs-track"><div class="vs-fill ${fillCls || ''}" style="width:${width}%"></div></div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderVisitorsTab() {
+      const stats = aggregateVisitors(vsRange);
+      const badgeStats = aggregateVisitors('7');
+      const countEl = document.getElementById('vs-count');
+      if (countEl) countEl.textContent = String(badgeStats.views);
+
+      document.getElementById('vs-range-lbl').textContent = stats.rangeLabel;
+      document.getElementById('vs-views').textContent = stats.views.toLocaleString('en-GB');
+      document.getElementById('vs-views-sub').textContent = vsRange === 'today' ? 'Today (UK time)' : vsRange === 'all' ? 'All stored days' : `Last ${vsRange} days`;
+      document.getElementById('vs-uniques').textContent = stats.uniques.toLocaleString('en-GB');
+
+      const topSrc = stats.sources[0];
+      document.getElementById('vs-top-src').textContent = topSrc ? topSrc[0] : '—';
+      document.getElementById('vs-top-src-sub').textContent = topSrc && stats.views > 0
+        ? `${topSrc[1]} visits (${Math.round((topSrc[1] / stats.views) * 100)}%)`
+        : 'No traffic yet';
+
+      const devTotal = stats.mobile + stats.desktop;
+      const mobPct = devTotal > 0 ? Math.round((stats.mobile / devTotal) * 100) : 0;
+      document.getElementById('vs-mobile').textContent = `${mobPct}%`;
+      document.getElementById('vs-device-sub').textContent = `${stats.mobile} Mobile · ${stats.desktop} Desktop`;
+
+      // Daily chart
+      const chartEl = document.getElementById('vs-daily-chart');
+      const maxDay = Math.max(1, ...stats.dailySeries.map((x) => x.views));
+      chartEl.innerHTML = stats.dailySeries.map((d) => {
+        const h = d.views > 0 ? Math.max(10, Math.round((d.views / maxDay) * 106)) : 4;
+        return `<div class="vs-col" title="${esc(d.date)}: ${d.views} views">
+          <span class="vs-val">${d.views || ''}</span>
+          <div class="vs-bar${d.views === 0 ? ' is-zero' : ''}" style="height:${h}px"></div>
+          <span class="vs-day">${esc(d.label)}</span>
+        </div>`;
+      }).join('');
+
+      renderBarList('vs-sources-list', stats.sources, stats.views, '');
+      renderBarList('vs-locations-list', stats.locations, stats.views, 'vs-fill--slate');
+      renderBarList('vs-pages-list', stats.pages.map(([p, c]) => [prettyPage(p), c]), stats.views, 'vs-fill--dark');
+
+      const recentEl = document.getElementById('vs-recent-list');
+      if (!stats.recent.length) {
+        recentEl.innerHTML = '<div class="vs-empty">No recent visits recorded yet. Open any page on your website to see live visits appear here immediately!</div>';
+      } else {
+        recentEl.innerHTML = stats.recent.slice(0, 25).map((r) => `
+          <div class="vs-visit">
+            <div class="vs-visit__left">
+              <span class="vs-visit__page">${esc(prettyPage(r.page))}</span>
+              <span class="vs-visit__meta">${esc(fmtUkSlash(r.date))} at ${esc(r.time || '')} · ${r.device === 'desktop' ? 'Desktop' : 'Mobile'}</span>
+            </div>
+            <div class="vs-visit__badges">
+              <span class="vs-pill vs-pill--src">${esc(r.source || 'Direct / QR')}</span>
+              <span class="vs-pill vs-pill--loc">${esc(r.location || 'Unknown')}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // Pure-JS PDF 1.4 Generator for 1-Click Visitor Analytics PDF Report (zero external libraries!)
+    function pdfEsc(str) {
+      return String(str || '')
+        .replace(/[^\x20-\x7E]/g, ' ')
+        .replace(/\\/g, '\\\\')
+        .replace(/\(/g, '\\(')
+        .replace(/\)/g, '\\)');
+    }
+
+    function buildVisitorsPdfBlob(stats) {
+      const cmds = [];
+      const text = (x, y, sz, str, font = 'F1', rgb = '0.09 0.08 0.07') => {
+        cmds.push(`BT /${font} ${sz} Tf ${rgb} rg 1 0 0 1 ${x} ${y} Tm (${pdfEsc(str)}) Tj ET`);
+      };
+      const rect = (x, y, w, h, rgb) => {
+        cmds.push(`${rgb} rg ${x} ${y} ${w} ${h} re f`);
+      };
+
+      // A4 page: 595 x 842 pt
+      // Header banner (Charcoal #161413 + Terracotta accent #E04D0E)
+      rect(0, 756, 595, 86, '0.086 0.078 0.075');
+      rect(0, 752, 595, 4, '0.878 0.302 0.055');
+      text(40, 804, 20, 'TileTapTimber', 'F2', '1 1 1');
+      text(182, 804, 20, 'Visitor Analytics Report', 'F1', '1 0.56 0.34');
+      text(40, 782, 10, `Website: www.tiletaptimber.co.uk   |   Period: ${stats.rangeLabel}`, 'F1', '0.82 0.81 0.79');
+      text(40, 767, 9, `Generated: ${stats.today} (UK Time)   |   Cookie-Free Live Tracking & Edge Geo-IP`, 'F1', '0.68 0.67 0.65');
+
+      // 4 KPI Cards
+      const devTotal = stats.mobile + stats.desktop;
+      const mobPct = devTotal > 0 ? Math.round((stats.mobile / devTotal) * 100) : 0;
+      const topSrc = stats.sources[0] ? stats.sources[0][0] : 'N/A';
+      const kpis = [
+        { lbl: 'TOTAL PAGE VIEWS', val: String(stats.views), sub: 'All public pages', dark: true },
+        { lbl: 'UNIQUE VISITORS', val: String(stats.uniques), sub: 'Distinct sessions', dark: false },
+        { lbl: 'TOP TRAFFIC SOURCE', val: topSrc.slice(0, 16), sub: stats.sources[0] ? `${stats.sources[0][1]} visits` : 'No data yet', dark: false },
+        { lbl: 'MOBILE SHARE', val: `${mobPct}%`, sub: `${stats.mobile} Mob / ${stats.desktop} Desk`, dark: false },
+      ];
+      kpis.forEach((k, i) => {
+        const kx = 40 + i * 131;
+        rect(kx, 668, 123, 68, k.dark ? '0.086 0.078 0.075' : '0.965 0.961 0.949');
+        text(kx + 10, 719, 7.5, k.lbl, 'F2', k.dark ? '0.78 0.77 0.75' : '0.42 0.42 0.45');
+        text(kx + 10, 694, k.val.length > 10 ? 12 : 18, k.val, 'F2', k.dark ? '1 0.48 0.24' : '0.09 0.08 0.07');
+        text(kx + 10, 678, 8, k.sub, 'F1', k.dark ? '0.75 0.74 0.72' : '0.45 0.45 0.48');
+      });
+
+      // Helper for horizontal bar section
+      const drawBarSection = (x, startY, width, title, rows, barRgb) => {
+        text(x, startY, 12, title, 'F2', '0.086 0.078 0.075');
+        rect(x, startY - 5, width, 1.5, '0.878 0.302 0.055');
+        let y = startY - 22;
+        if (!rows.length) {
+          text(x, y, 9.5, 'No visits recorded in this period yet.', 'F1', '0.45 0.45 0.48');
+          return y - 16;
+        }
+        const maxV = rows[0][1] || 1;
+        rows.slice(0, 6).forEach(([lbl, cnt]) => {
+          const pct = stats.views > 0 ? Math.round((cnt / stats.views) * 100) : 0;
+          const bw = Math.max(4, Math.round((cnt / maxV) * (width - 10)));
+          text(x, y, 9.5, String(lbl).slice(0, 32), 'F2', '0.12 0.12 0.14');
+          text(x + width - 58, y, 9, `${cnt} (${pct}%)`, 'F1', '0.38 0.38 0.42');
+          rect(x, y - 9, width, 5, '0.93 0.92 0.90');
+          rect(x, y - 9, bw, 5, barRgb);
+          y -= 24;
+        });
+        return y;
+      };
+
+      // Two columns: Traffic Sources (left) & Visitor Locations (right)
+      drawBarSection(40, 638, 245, 'Where Visitors Came From', stats.sources, '0.878 0.302 0.055');
+      drawBarSection(310, 638, 245, 'Visitor Locations (City / Country)', stats.locations, '0.11 0.306 0.408');
+
+      // Most Viewed Pages (full width)
+      const pageRows = stats.pages.map(([p, c]) => [prettyPage(p), c]);
+      drawBarSection(40, 458, 515, 'Most Viewed Service Pages', pageRows, '0.12 0.11 0.10');
+
+      // Recent Visits Table
+      let ry = 278;
+      text(40, ry, 12, 'Recent Live Visits (Latest Activity)', 'F2', '0.086 0.078 0.075');
+      rect(40, ry - 5, 515, 1.5, '0.878 0.302 0.055');
+      ry -= 20;
+      rect(40, ry - 4, 515, 16, '0.94 0.935 0.92');
+      text(46, ry, 8.5, 'DATE / TIME', 'F2', '0.25 0.25 0.28');
+      text(142, ry, 8.5, 'PAGE VIEWED', 'F2', '0.25 0.25 0.28');
+      text(320, ry, 8.5, 'SOURCE', 'F2', '0.25 0.25 0.28');
+      text(426, ry, 8.5, 'LOCATION', 'F2', '0.25 0.25 0.28');
+      text(516, ry, 8.5, 'DEV', 'F2', '0.25 0.25 0.28');
+      ry -= 18;
+
+      if (!stats.recent.length) {
+        text(46, ry, 9.5, 'No recent visits recorded yet.', 'F1', '0.45 0.45 0.48');
+      } else {
+        stats.recent.slice(0, 10).forEach((r, idx) => {
+          if (idx % 2 === 1) rect(40, ry - 4, 515, 15, '0.98 0.978 0.972');
+          text(46, ry, 8.5, `${r.date} ${r.time || ''}`, 'F1', '0.22 0.22 0.25');
+          text(142, ry, 8.5, prettyPage(r.page).slice(0, 32), 'F1', '0.1 0.1 0.12');
+          text(320, ry, 8.5, String(r.source || 'Direct / QR').slice(0, 18), 'F1', '0.72 0.22 0.02');
+          text(426, ry, 8.5, String(r.location || 'Unknown').slice(0, 16), 'F1', '0.11 0.306 0.408');
+          text(516, ry, 8.5, r.device === 'desktop' ? 'Desk' : 'Mob', 'F1', '0.35 0.35 0.38');
+          ry -= 16;
+        });
+      }
+
+      // Footer
+      rect(40, 44, 515, 1, '0.85 0.84 0.82');
+      text(40, 28, 8.5, 'TileTapTimber  |  North & East London  |  +44 7438 709790  |  www.tiletaptimber.co.uk  |  Live Owner Admin Report', 'F1', '0.45 0.45 0.48');
+
+      const stream = cmds.join('\n');
+      const objs = [
+        '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
+        '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
+        '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>\nendobj\n',
+        '4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n',
+        '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n',
+        `6 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}\nendstream\nendobj\n`,
+      ];
+
+      let pdf = '%PDF-1.4\n';
+      const offsets = [0];
+      for (const o of objs) {
+        offsets.push(pdf.length);
+        pdf += o;
+      }
+      const xrefPos = pdf.length;
+      pdf += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`;
+      for (let i = 1; i <= objs.length; i++) {
+        pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+      }
+      pdf += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF\n`;
+      return new Blob([pdf], { type: 'application/pdf' });
+    }
+
+    document.getElementById('vs-range').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-vsr]');
+      if (!btn) return;
+      vsRange = btn.dataset.vsr;
+      document.querySelectorAll('[data-vsr]').forEach((x) => x.classList.toggle('is-on', x === btn));
+      renderVisitorsTab();
+    });
+
+    document.getElementById('vs-refresh-btn').addEventListener('click', () => loadAnalytics(false));
+
+    document.getElementById('vs-pdf-btn').addEventListener('click', async () => {
+      if (!analyticsData) await loadAnalytics(true);
+      const stats = aggregateVisitors(vsRange);
+      const blob = buildVisitorsPdfBlob(stats);
+      const fname = `TileTapTimber-Visitors-Report-${stats.today}.pdf`;
+      const file = new File([blob], fname, { type: 'application/pdf' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: 'TileTapTimber Visitors Report', text: `Website Visitor Report (${stats.rangeLabel})` });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = fname;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 6000);
+      toast('Visitors PDF Report downloaded!');
+    });
 
     document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => switchTab(t.dataset.tab)));
 

@@ -1372,7 +1372,38 @@
     });
   }
 
+  function trackPageVisit() {
+    if (window.__tttVisitTracked) return;
+    const p = location.pathname || '/';
+    if (p.startsWith('/admin') || p.startsWith('/brand') || p.startsWith('/ad') || navigator.webdriver) return;
+    window.__tttVisitTracked = true;
+    try {
+      let isNewSession = true;
+      try {
+        isNewSession = !sessionStorage.getItem('ttt_v_sess');
+        sessionStorage.setItem('ttt_v_sess', '1');
+      } catch { /* ignore private mode */ }
+      const params = new URLSearchParams(location.search);
+      const utm = params.get('utm_source') || params.get('ref') || '';
+      const device = (window.innerWidth <= 820 || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) ? 'mobile' : 'desktop';
+      fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'visit',
+          page: p,
+          referrer: document.referrer || '',
+          utm,
+          isNewSession,
+          device,
+        }),
+        keepalive: true,
+      }).catch(() => {});
+    } catch { /* ignore */ }
+  }
+
   const boot = () => {
+    trackPageVisit();
     initLocationButtons();
     initServiceGalleries();
     initRealWorkLightbox();
