@@ -6,7 +6,9 @@ Complete, production-ready static + Vercel serverless website for **TileTapTimbe
 
 ## 1. Tech Stack & Zero-Build Architecture
 - **Frontend:** Pure static HTML5 + CSS3 + Vanilla JS (`styles.css`, `service.css`, `booking.css`, `main.js`, `booking.js`) — **no build step or `npm install` required**.
-- **Backend API:** Single Node.js serverless function ([`api/bookings.js`](./api/bookings.js)) using native `fetch` (zero npm dependencies).
+- **Backend API (Dual-Host Compatible):**
+  - **Cloudflare Pages (Recommended — £0/month Commercial Free Tier):** [`functions/api/bookings.js`](./functions/api/bookings.js) (pure Web Standard Edge Function, zero Node dependencies, 100,000 req/day free + unlimited static bandwidth + free custom domain & SSL).
+  - **Vercel (Alternative):** [`api/bookings.js`](./api/bookings.js) (Node.js serverless function).
 - **Database Storage (Dual-Backend):**
   - **Option A (Recommended — Free, 5,000 req/hr):** Private GitHub JSON store (`bookings.json` in a private repo via `DATA_GH_REPO` + `DATA_GH_TOKEN`, with SHA optimistic concurrency locking + 60s in-memory read cache).
   - **Option B (Fallback):** Private Vercel Blob Store (`BLOB_READ_WRITE_TOKEN`).
@@ -42,13 +44,15 @@ Complete, production-ready static + Vercel serverless website for **TileTapTimbe
 │   ├── card/index.html         # 2-Sided UK Business Card Studio (85×55mm, 600 DPI PNG/SVG/PDF)
 │   └── tshirt/index.html       # Workwear / T-Shirt Print Kit (4000px PNG + SVG)
 ├── ad/bidet-shower/index.html  # 15s Animated Facebook Video Ad Studio
-├── api/bookings.js             # Serverless API (availability, bookings, quotes, invoices, settings)
+├── functions/api/bookings.js   # Cloudflare Pages Function (100% Free commercial hosting)
+├── api/bookings.js             # Vercel Serverless Function (fallback/alternative)
 ├── styles.css                  # Global styles & Terracotta/Charcoal brand tokens
 ├── service.css                 # Service pages, clean 6-thumb hero slider, galleries & quote dropdown
 ├── booking.css                 # Live schedule calendar & booking drawer styles
 ├── main.js                     # Navigation, modals, quote form submit, animations
 ├── booking.js                  # Schedule widget, quote dropdowns, lightbox, GPS Use My Location
-├── vercel.json                 # 301 permanent redirects for legacy removed service URLs
+├── _redirects                  # Cloudflare Pages 301 permanent redirects for removed services
+├── vercel.json                 # Vercel 301 permanent redirects for removed services
 ├── sitemap.xml                 # Clean XML sitemap (13 services + core pages)
 └── .env.example                # Environment variable template
 ```
@@ -68,7 +72,20 @@ cp .env.example .env.local
 npx vercel dev
 ```
 
-### Deploy to Vercel (3 Minutes)
+### Option A (Recommended — £0/Month Forever, Commercial Use Allowed): Deploy to Cloudflare Pages
+1. Create a free account at [dash.cloudflare.com](https://dash.cloudflare.com) and go to **Workers & Pages → Create → Pages → Connect to Git**.
+2. Select your GitHub repository (`tiletaptimber` or your fork):
+   - **Framework preset:** `None`
+   - **Build command:** *(leave empty)*
+   - **Build output directory:** `/` *(root)*
+3. In **Settings → Variables and Secrets**, add 3 **Encrypted Secrets** (for Production & Preview):
+   - `DATA_GH_REPO` — private GitHub repo storing `bookings.json` (e.g. `sahabtcuk/tiletaptimber-data`)
+   - `DATA_GH_TOKEN` — fine-grained GitHub Personal Access Token with **Contents: Read & Write** permission on that private data repo only
+   - `ADMIN_PIN` — secret PIN for `/admin` login
+4. Go to **Custom domains → Set up a custom domain** and connect **`www.tiletaptimber.co.uk`** and **`tiletaptimber.co.uk`** (free SSL included automatically!).
+5. Trigger a redeploy once after adding the 3 secrets. Everything (`/`, all 13 services, `/api/bookings`, `/admin`, `/brand/card`, and 301 `_redirects`) works at **£0/month forever**.
+
+### Option B: Deploy to Vercel (Alternative)
 1. Import the GitHub repo into Vercel (**Framework Preset:** `Other`, **Build Command:** leave empty, **Output Directory:** leave empty / root `.`).
 2. Add Environment Variables in **Project Settings → Environment Variables** (Production & Preview):
    - `DATA_GH_REPO` — private GitHub repo storing `bookings.json` (e.g. `your-username/tiletaptimber-data`)
