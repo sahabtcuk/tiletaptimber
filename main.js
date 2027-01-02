@@ -683,6 +683,11 @@
       setContactMode("book", bBtn.dataset.jumpBook);
       const target = document.querySelector("#contact");
       if (target) window.lenis ? window.lenis.scrollTo(target, { offset: -40 }) : target.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    const hrefCard = e.target.closest("[data-href]");
+    if (hrefCard && !e.target.closest("a, button")) {
+      window.location.href = hrefCard.dataset.href;
     }
   });
 
