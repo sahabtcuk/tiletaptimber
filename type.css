@@ -1,0 +1,50 @@
+/* Typography, version A: Bricolage Grotesque headings, Inter text. Loaded last on every page. */
+@font-face{font-family:"Bricolage Grotesque";font-weight:200 800;font-display:swap;src:url(/assets/fonts/BricolageGrotesque.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(/assets/fonts/Inter.woff2) format('woff2')}
+/* finished logo (main, colour) */
+.nav__logo{width:auto;flex:none}
+.logo-final{max-width:none;display:block;height:44px;width:auto;margin:-6px 0 -6px -6px}
+.footer__logo .logo-final{height:56px}
+@media(max-width:720px){.logo-final{height:40px}.footer__logo .logo-final{height:46px}}
+@media(max-width:370px){.logo-final{height:34px}}
+/* primary: Bricolage Grotesque, 500, letter-spacing -2% (reference site) */
+:root{--head:"Bricolage Grotesque",sans-serif;--satoshi:"Inter",sans-serif;--w:500;--ls:-.02em}
+/* footer watermark: the whole logo in one pale tone; the real colours show around the pointer (main.js) */
+.footer__mark{position:relative;display:block;width:min(100%,900px);margin-inline:auto;touch-action:pan-y}
+.footer__mark>img,.footer__mark>svg{display:block;width:100%;height:auto}
+.footer__mark g{transform-box:fill-box;transform-origin:50% 100%}
+.footer__mark>.footer__ink{position:absolute;inset:0;opacity:0;pointer-events:none;-webkit-mask-image:radial-gradient(circle var(--r,0px) at var(--x,0px) var(--y,0px),#000 35%,transparent);mask-image:radial-gradient(circle var(--r,0px) at var(--x,0px) var(--y,0px),#000 35%,transparent)}
+/* reduced motion: nothing moves, the colours just fade in */
+.footer__mark.is-still>.footer__ink{-webkit-mask-image:none;mask-image:none;transition:opacity .3s}
+.footer__mark.is-still:hover>.footer__ink{opacity:1}
+.hero__title,.h2,.card__title,.benefits__title,.tsec .h2,.card__index,.stat__num,.step__num,.step__title,.feature__title,.qa__q,.cinfo__label,.form__title,.qm__title,.footer__h,.mmenu__link,.mmenu__head,.q100__title,.q100__name,.ecard__title,.work__cap-title,.tsec .am-heading-24,.tsec .am-heading-24 strong,.tsec .am-heading-32,.tsec .am-heading-36{font-family:var(--head);font-weight:var(--w);letter-spacing:var(--ls)}
+/* secondary: Inter, 400 text / 500 labels and buttons, -2% */
+body,.tsec .am-paragraph-16,.tsec .am-paragraph-14{letter-spacing:-.02em}
+.hero__title{font-size:64px;line-height:1}
+.h2{font-size:48px;line-height:1.17}
+.card__title,.benefits__title,.stat__num{font-size:40px;line-height:1.15}
+.step__title,.feature__title,.qa__q{font-size:20px;line-height:1.2}
+.step__title{line-height:1.4}
+.form__title{font-size:24px;line-height:1.33}
+.cinfo__label{font-size:18px;line-height:1.33}
+.footer__h{font-size:16px;line-height:1.15}
+.hero__sub,.services__sub,.benefits__sub,.projects__sub,.feature__desc,.step__desc,.qa__a>p,.review__text,.stat__label,.card__list{font-size:16px;line-height:1.5}
+.badge{font-size:14px;font-weight:500;letter-spacing:-.02em;text-transform:none;line-height:1.43}
+.btn,.nav__link,button,input,textarea{letter-spacing:-.02em}
+.btn{font-weight:500}
+.nav__link{line-height:1.25}
+@media(max-width:720px){.hero__title{font-size:42px}.h2{font-size:34px;line-height:1.15}.card__title,.benefits__title{font-size:30px}.stat__num{font-size:32px}.mmenu__link,.mmenu__head{font-size:20px}}
+
+/* inner pages: same primary font, weight and spacing */
+.sh__card-title,.sp__h,.inc__card h3,.rel__title,.rp__text h3,.pf-card__title,.pf-card__price,.pf-total__title,.more-svc__title,.more-svc__name,.rw-gal__title,.tap-box__title,.qd-title,.fqx-stat__num,.fqx-steps__list h3,.fqx-cta__title,.steps3__n,.fqx-steps__n,.fq-num{font-family:var(--head);font-weight:var(--w);letter-spacing:var(--ls)}
+.sp__h,.fqx-stat__num{font-size:40px;line-height:1.15}
+.fqx-cta__title{font-size:48px;line-height:1.17}
+.sh__card-title,.rp__text h3{font-size:24px;line-height:1.33}
+.inc__card h3,.fqx-steps__list h3{font-size:20px;line-height:1.2}
+.sh__sub,.fqx-cta__sub{font-size:16px;line-height:1.5}
+.pf-total__kicker,.qd-kicker,.rw-gal__kicker,.pf-card__tag{letter-spacing:-.02em;text-transform:none;font-size:14px;font-weight:500}
+@media(max-width:720px){.sp__h{font-size:30px}.fqx-stat__num{font-size:32px}.fqx-cta__title{font-size:34px;line-height:1.15}.sh__card-title,.rp__text h3{font-size:22px}}
+
+/* a bit more room between the menu and the top of every page (was 177px, phones 140px) */
+body:has(.ib) .hero{padding-top:209px}
+@media(max-width:720px){body:has(.ib) .hero{padding-top:160px}}

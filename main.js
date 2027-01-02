@@ -296,7 +296,7 @@
     cv.width = W * dpr; cv.height = H * dpr;
     document.body.appendChild(cv);
     const ctx = cv.getContext("2d"); ctx.scale(dpr, dpr);
-    const colors = ["#ff641e", "#e04d0e", "#ff9a6b", "#141414", "#faf9f7"];
+    const colors = ["#eef92c", "#70d2f3", "#ff641e", "#ddefbb", "#141414"];
     const bits = Array.from({ length: 140 }, (_, i) => {
       const left = i % 2 === 0, a = (left ? -60 : -120) * Math.PI / 180 + (Math.random() - 0.5) * 0.9, v = 9 + Math.random() * 9;
       return { x: left ? 0 : W, y: H * 0.75, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.3,
@@ -596,6 +596,95 @@
     window.addEventListener("scroll", update, { passive: true });
     update();
   }
+
+  /* ---------- Homepage Editorial Services Filter & 2-Tab Quote/Live-Booking Hub ---------- */
+  const edFilters = document.querySelector("#ed-filters");
+  if (edFilters) {
+    const qBand = document.querySelector("#q100-band");
+    const bento = document.querySelector("#ed-bento");
+    const ecards = bento ? [...bento.querySelectorAll(".ecard")] : [];
+    const applyFilter = (f) => {
+      if (qBand) qBand.hidden = !(f === "all" || f === "quick");
+      if (bento) bento.hidden = f === "quick";
+      if (f !== "quick") {
+        const shown = [];
+        ecards.forEach((c) => {
+          const ok = f === "all" || c.dataset.cat === f;
+          c.hidden = !ok;
+          c.classList.remove("is-span-wide");
+          if (ok) shown.push(c);
+        });
+        if (f !== "all" && shown.length % 2 === 1 && shown[0]) {
+          shown[0].classList.add("is-span-wide");
+        }
+      }
+      if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 60);
+    };
+    edFilters.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-f]");
+      if (!btn) return;
+      edFilters.querySelectorAll(".efilt").forEach((x) => x.classList.toggle("is-on", x === btn));
+      applyFilter(btn.dataset.f);
+    });
+  }
+
+  const contactHub = document.querySelector("[data-contact-hub]");
+  const setContactMode = (mode, preselectService) => {
+    if (!contactHub) return;
+    const isBook = mode === "book";
+    const quoteForm = contactHub.querySelector("[data-form]");
+    const bookPanel = contactHub.querySelector("#home-live-book");
+    contactHub.querySelectorAll("[data-contact-mode]").forEach((b) => {
+      const on = b.dataset.contactMode === mode;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    if (quoteForm) {
+      quoteForm.hidden = isBook;
+      if (!isBook && hasGsap) {
+        gsap.set(quoteForm, { clearProps: "opacity,visibility,transform" });
+        gsap.set(quoteForm.querySelectorAll(".form__fields > *"), { clearProps: "opacity,visibility,transform" });
+      }
+    }
+    if (bookPanel) bookPanel.hidden = !isBook;
+    if (isBook) {
+      if (window.TTTBooking) {
+        if (preselectService && window.TTTBooking.setSectionService) {
+          window.TTTBooking.setSectionService("home-live-book", preselectService);
+        }
+        window.TTTBooking.refresh();
+      }
+    } else if (preselectService && svcPick && svcPick._radios) {
+      const hit = svcPick._radios.find((r) => r.value === preselectService);
+      if (hit) {
+        hit.checked = true;
+        syncPick();
+      }
+    }
+    if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 80);
+  };
+  if (contactHub) {
+    contactHub.querySelectorAll("[data-contact-mode]").forEach((b) => {
+      b.addEventListener("click", () => setContactMode(b.dataset.contactMode));
+    });
+  }
+  document.addEventListener("click", (e) => {
+    const qBtn = e.target.closest("[data-jump-quote]");
+    if (qBtn && contactHub) {
+      e.preventDefault();
+      setContactMode("quote", qBtn.dataset.jumpQuote);
+      const target = document.querySelector("#contact");
+      if (target) window.lenis ? window.lenis.scrollTo(target, { offset: -40 }) : target.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    const bBtn = e.target.closest("[data-jump-book]");
+    if (bBtn && contactHub) {
+      e.preventDefault();
+      setContactMode("book", bBtn.dataset.jumpBook);
+      const target = document.querySelector("#contact");
+      if (target) window.lenis ? window.lenis.scrollTo(target, { offset: -40 }) : target.scrollIntoView({ behavior: "smooth" });
+    }
+  });
 
   /* ---------- FAQ accordion (one open at a time) ---------- */
   const qas = document.querySelectorAll(".qa");
@@ -1165,25 +1254,27 @@
 
   /* ---------- Footer: logo spins in and follows the pointer ---------- */
   const footO = document.querySelector("[data-footer-o]");
-  gsap.from(footO, {
-    rotate: -120, scale: 0.6, autoAlpha: 0, duration: 1.6, ease: "expo.out",
-    scrollTrigger: { trigger: ".footer", start: "top 85%", once: true },
-  });
+  if (footO) {
+    gsap.from(footO, {
+      rotate: -120, scale: 0.6, autoAlpha: 0, duration: 1.6, ease: "expo.out",
+      scrollTrigger: { trigger: ".footer", start: "top 85%", once: true },
+    });
+    if (finePointer) {
+      const rx = gsap.quickTo(footO, "rotationY", { duration: 1, ease: "power3.out" });
+      const ry = gsap.quickTo(footO, "rotationX", { duration: 1, ease: "power3.out" });
+      gsap.set(footO, { transformPerspective: 700 });
+      document.querySelector(".footer").addEventListener("pointermove", (e) => {
+        const r = footO.getBoundingClientRect();
+        rx(gsap.utils.clamp(-25, 25, (e.clientX - (r.left + r.width / 2)) / 12));
+        ry(gsap.utils.clamp(-25, 25, -(e.clientY - (r.top + r.height / 2)) / 12));
+      });
+      document.querySelector(".footer").addEventListener("pointerleave", () => { rx(0); ry(0); });
+    }
+  }
   gsap.from(".footer__col", {
     y: 24, autoAlpha: 0, duration: 1, stagger: 0.08, ease,
     scrollTrigger: { trigger: ".footer", start: "top 85%", once: true },
   });
-  if (finePointer) {
-    const rx = gsap.quickTo(footO, "rotationY", { duration: 1, ease: "power3.out" });
-    const ry = gsap.quickTo(footO, "rotationX", { duration: 1, ease: "power3.out" });
-    gsap.set(footO, { transformPerspective: 700 });
-    document.querySelector(".footer").addEventListener("pointermove", (e) => {
-      const r = footO.getBoundingClientRect();
-      rx(gsap.utils.clamp(-25, 25, (e.clientX - (r.left + r.width / 2)) / 12));
-      ry(gsap.utils.clamp(-25, 25, -(e.clientY - (r.top + r.height / 2)) / 12));
-    });
-    document.querySelector(".footer").addEventListener("pointerleave", () => { rx(0); ry(0); });
-  }
 
   /* ---------- Service page CTA: photos pop in, then drift with the pointer ---------- */
   const cta = document.querySelector("[data-cta]");

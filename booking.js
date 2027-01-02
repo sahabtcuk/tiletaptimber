@@ -240,12 +240,18 @@
     }).catch(() => {});
   }
 
+  const sectionCtrls = new Map();
+
   window.TTTBooking = {
     refresh,
     reserveSlot,
     formatSlotRange,
     mountInlineInto,
     openModal,
+    setSectionService: (id, svc) => {
+      const ctrl = sectionCtrls.get(id);
+      if (ctrl && svc) ctrl.setService(svc);
+    },
     getSelection: () => ({ date: state.selectedDate, slot: state.selectedSlot }),
   };
 
@@ -637,14 +643,16 @@
      ========================================================= */
   function mountSection() {
     document.querySelectorAll('[data-booking-section]').forEach((host) => {
+      let ctrl;
       if (host.hasAttribute('data-booking-inline-drop')) {
-        buildBookingShell(host, defaultPageService());
+        ctrl = buildBookingShell(host, defaultPageService());
       } else {
         const inner = document.createElement('div');
         inner.className = 'container';
         host.appendChild(inner);
-        buildBookingShell(inner, defaultPageService());
+        ctrl = buildBookingShell(inner, defaultPageService());
       }
+      if (host.id && ctrl) sectionCtrls.set(host.id, ctrl);
     });
   }
 

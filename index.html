@@ -8,11 +8,11 @@
   <meta name="description" content="Trusted local specialists for tiling, plumbing, carpentry, kitchens, bathrooms, bidet shower fitting, TV mounting and tap changes across North &amp; East London." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=62" />
-  <link rel="stylesheet" href="testimonials.css?v=6" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=63" />
+  <link rel="stylesheet" href="/testimonials.css?v=6" />
   <link rel="stylesheet" href="/booking.css?v=9" />
+  <link rel="stylesheet" href="/type.css?v=3" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -69,7 +69,7 @@
 
   <!-- ============ NAVIGATION ============ -->
   <header class="nav" data-nav>
-    <a href="/" class="nav__logo" aria-label="Tile Tap Timber — Home"><img class="brand__mark" src="/assets/logo-mark.svg?v=2" width="34" height="34" alt="" /><span class="brand__word">TileTap<span class="brand__accent">Timber</span></span></a>
+    <a href="/" class="nav__logo" aria-label="TileTapTimber — Home"><img class="logo-final" src="/assets/logo-main.svg?v=2" width="199.7" height="50.7" alt="TileTapTimber" /></a>
     <nav class="nav__links" aria-label="Primary">
       <div class="nav__item has-menu">
         <button class="nav__link" aria-expanded="false" aria-haspopup="true">
@@ -282,12 +282,18 @@
 
         <div class="hero__gallery" data-marquee data-cursor="Drag">
           <div class="hero__track" data-marquee-track>
-            <figure class="hero__img"><img src="assets/hero-1.jpg" alt="Kitchen with grey tiled splashback" /><span class="hero__tag">Grey kitchen splashback</span></figure>
-            <figure class="hero__img"><img src="assets/hero-2.jpg" alt="Kitchen with green glazed wall tiles" /><span class="hero__tag">Green glazed wall tiles</span></figure>
-            <figure class="hero__img"><img src="assets/hero-3.jpg" alt="Bright white kitchen with subway tiles" /><span class="hero__tag">White subway tiles</span></figure>
-            <figure class="hero__img" aria-hidden="true"><img src="assets/hero-1.jpg" alt="" /><span class="hero__tag">Grey kitchen splashback</span></figure>
-            <figure class="hero__img" aria-hidden="true"><img src="assets/hero-2.jpg" alt="" /><span class="hero__tag">Green glazed wall tiles</span></figure>
-            <figure class="hero__img" aria-hidden="true"><img src="assets/hero-3.jpg" alt="" /><span class="hero__tag">White subway tiles</span></figure>
+            <figure class="hero__img"><img src="/assets/showcase/kitchen.webp" alt="Real shaker kitchen fitted in London" /><span class="hero__tag">Shaker kitchen &amp; quartz</span></figure>
+            <figure class="hero__img"><img src="/assets/showcase/tiling.webp" alt="Real large-format marble wall tiling" /><span class="hero__tag">Large-format marble tiling</span></figure>
+            <figure class="hero__img"><img src="/assets/showcase/bathroom.webp" alt="Real bathroom fitting with brass finishes" /><span class="hero__tag">Luxury bathroom fitting</span></figure>
+            <figure class="hero__img"><img src="/assets/showcase/outhouse.webp" alt="Real rendered garden outhouse build" /><span class="hero__tag">Garden outhouse build</span></figure>
+            <figure class="hero__img"><img src="/assets/showcase/garden.webp" alt="Real porcelain garden patio slabs" /><span class="hero__tag">Porcelain garden slabs</span></figure>
+            <figure class="hero__img"><img src="/assets/showcase/door.webp" alt="Real precision oak door fitting" /><span class="hero__tag">Precision oak door fitting</span></figure>
+            <figure class="hero__img" aria-hidden="true"><img src="/assets/showcase/kitchen.webp" alt="" /><span class="hero__tag">Shaker kitchen &amp; quartz</span></figure>
+            <figure class="hero__img" aria-hidden="true"><img src="/assets/showcase/tiling.webp" alt="" /><span class="hero__tag">Large-format marble tiling</span></figure>
+            <figure class="hero__img" aria-hidden="true"><img src="/assets/showcase/bathroom.webp" alt="" /><span class="hero__tag">Luxury bathroom fitting</span></figure>
+            <figure class="hero__img" aria-hidden="true"><img src="/assets/showcase/outhouse.webp" alt="" /><span class="hero__tag">Garden outhouse build</span></figure>
+            <figure class="hero__img" aria-hidden="true"><img src="/assets/showcase/garden.webp" alt="" /><span class="hero__tag">Porcelain garden slabs</span></figure>
+            <figure class="hero__img" aria-hidden="true"><img src="/assets/showcase/door.webp" alt="" /><span class="hero__tag">Precision oak door fitting</span></figure>
           </div>
         </div>
       </section>
@@ -318,95 +324,257 @@
       </section>
     </div>
 
-    <!-- ============ SECTION 3 · SERVICES ============ -->
-    <section class="services" id="services">
-      <div class="services__head">
-        <span class="badge" data-reveal><span class="badge__t">WHAT WE OFFER</span></span>
-        <h2 class="h2" data-split>Our Services</h2>
-        <p class="services__sub" data-reveal>From a single repair to a full renovation, every trade under one roof.</p>
+    <!-- ============ SECTION 3 · SERVICES (Real London Work Editorial Showcase) ============ -->
+    <section class="ed-sec container" id="services">
+      <div class="ed-head">
+        <div class="ed-head__left">
+          <span class="badge" data-reveal><span class="badge__t">OUR SERVICES · REAL LONDON WORK</span></span>
+          <h2 class="h2" data-split>Craftsmanship You Can See</h2>
+          <p class="ed-head__sub" data-reveal>Every photo below is our own real completed project across North &amp; East London — book a fixed £100 slot or request a written quote.</p>
+        </div>
       </div>
 
-      <div class="stack" data-stack>
-        <!-- 4 category cards, each listing its services -->
-        <article class="card" style="--i:0">
-          <div class="card__body">
-            <p class="card__index">01 <span>/ 04</span></p>
-            <div class="card__main">
-              <h3 class="card__title">Kitchens &amp;<br />Bathrooms</h3>
-              <ul class="card__list card__list--svc">
-                <li><a href="/services/kitchen-fitting"><svg aria-hidden="true"><use href="#ic-chef"/></svg>Kitchen Fitting</a></li>
-                <li><a href="/services/bathroom-fitting"><svg aria-hidden="true"><use href="#ic-shower"/></svg>Bathroom Fitting</a></li>
-                <li><a href="/services/bidet-shower-fitting"><svg aria-hidden="true"><use href="#ic-bidet"/></svg>Bidet Shower Fitting</a></li>
-                <li><a href="/services/tap-change"><svg aria-hidden="true"><use href="#ic-tap"/></svg>Tap Change</a></li>
-              </ul>
-              <div class="card__actions">
-                <a href="#" class="btn btn--primary" data-magnetic><span class="btn__label">Get Free Quote</span></a>
-                <button type="button" class="btn btn--secondary btn--book" data-open-booking="Kitchen Fitting" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span class="btn__label">Hire &amp; Book Now</span></button>
-                <a href="https://wa.me/447438709790" target="_blank" rel="noopener" class="btn btn--secondary" data-magnetic><img src="assets/whatsapp-dark.svg" width="20" height="20" alt="" /><span class="btn__label">Chat on WhatsApp</span></a>
+      <div class="ed-filters" id="ed-filters">
+        <button type="button" class="efilt is-on" data-f="all">All Services</button>
+        <button type="button" class="efilt efilt--accent" data-f="quick">£100 Fixed Jobs</button>
+        <button type="button" class="efilt" data-f="kb">Kitchen &amp; Bath</button>
+        <button type="button" class="efilt" data-f="tp">Tiling &amp; Plumbing</button>
+        <button type="button" class="efilt" data-f="cd">Carpentry &amp; Doors</button>
+        <button type="button" class="efilt" data-f="ge">Outhouse &amp; Garden</button>
+      </div>
+
+      <!-- TIER 1: 3-Card £100 Morning/Afternoon Slot Band -->
+      <div class="q100" id="q100-band">
+        <div class="q100__top">
+          <div>
+            <span class="q100__kicker"><i></i>Instant Online Slot Booking · No Call-Out Fee</span>
+            <h3 class="q100__title">Quick Home Installs — Flat £100 Fitted</h3>
+          </div>
+          <span class="q100__badge">Morning or Afternoon Slot</span>
+        </div>
+        <div class="q100__grid">
+          <article class="q100__card">
+            <img src="/assets/bidet-shower-fitting/copper-fitting.jpg" alt="Bidet Shower Fitting in London" loading="lazy" />
+            <div class="q100__scrim"></div>
+            <span class="q100__ic"><svg aria-hidden="true"><use href="#ic-bidet"/></svg></span>
+            <span class="q100__price">£100</span>
+            <div class="q100__body">
+              <div><h4 class="q100__name">Bidet Shower Fitting</h4><p class="q100__sub">Copper pipe &amp; leak-tested kit</p></div>
+              <div class="q100__acts">
+                <button type="button" class="q100__go" data-jump-book="Bidet Shower Fitting">Book →</button>
+                <a class="q100__info" href="/services/bidet-shower-fitting">See Photos ↗</a>
               </div>
             </div>
+          </article>
+          <article class="q100__card">
+            <img src="/assets/showcase/tv.webp" alt="TV Wall Mounting in London" loading="lazy" />
+            <div class="q100__scrim"></div>
+            <span class="q100__ic"><svg aria-hidden="true"><use href="#ic-tv"/></svg></span>
+            <span class="q100__price">£100</span>
+            <div class="q100__body">
+              <div><h4 class="q100__name">TV Wall Mounting</h4><p class="q100__sub">Up to 85&quot; · Laser levelled</p></div>
+              <div class="q100__acts">
+                <button type="button" class="q100__go" data-jump-book="TV Mounting">Book →</button>
+                <a class="q100__info" href="/services/tv-mounting">See Photos ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="q100__card">
+            <img src="/assets/showcase/tap.webp" alt="Tap Change in London" loading="lazy" />
+            <div class="q100__scrim"></div>
+            <span class="q100__ic"><svg aria-hidden="true"><use href="#ic-tap"/></svg></span>
+            <span class="q100__price">£100</span>
+            <div class="q100__body">
+              <div><h4 class="q100__name">Tap Change</h4><p class="q100__sub">Kitchen, basin, bath &amp; garden</p></div>
+              <div class="q100__acts">
+                <button type="button" class="q100__go" data-jump-book="Tap Change">Book →</button>
+                <a class="q100__info" href="/services/tap-change">See Photos ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- TIER 2: 10-Service Full-Bleed Real Photo Bento Grid -->
+      <div class="bento" id="ed-bento">
+        <article class="ecard ecard--wide" data-cat="kb">
+          <img class="ecard__img" src="/assets/showcase/kitchen.webp" alt="Kitchen Fitting in London" loading="lazy" />
+          <div class="ecard__scrim"></div>
+          <div class="ecard__top">
+            <span class="ecard__ic"><svg aria-hidden="true"><use href="#ic-chef"/></svg></span>
+            <a class="ecard__arr" href="/services/kitchen-fitting" aria-label="View Kitchen Fitting">↗</a>
           </div>
-          <div class="card__media"><img src="assets/kitchen-fitting/hero.jpg" alt="Newly fitted kitchen" /></div>
+          <div class="ecard__body">
+            <span class="ecard__tag">Signature Trade</span>
+            <h3 class="ecard__title">Kitchen Fitting</h3>
+            <p class="ecard__desc">Bespoke shaker &amp; modern kitchens, quartz worktops, islands &amp; tiled splashbacks.</p>
+            <div class="ecard__foot">
+              <button type="button" class="ecard__cta" data-jump-quote="Kitchen Fitting">Get Free Quote →</button>
+              <a class="ecard__view" href="/services/kitchen-fitting">See Photos ↗</a>
+            </div>
+          </div>
         </article>
 
-        <article class="card" style="--i:1">
-          <div class="card__body">
-            <p class="card__index">02 <span>/ 04</span></p>
-            <div class="card__main">
-              <h3 class="card__title">Tiling &amp;<br />Plumbing</h3>
-              <ul class="card__list card__list--svc">
-                <li><a href="/services/tiling"><svg aria-hidden="true"><use href="#ic-tiles"/></svg>Tiling</a></li>
-                <li><a href="/services/plumbing"><svg aria-hidden="true"><use href="#ic-drop"/></svg>Plumbing</a></li>
-                <li><a href="/services/property-maintenance"><svg aria-hidden="true"><use href="#ic-repair"/></svg>Property Maintenance</a></li>
-              </ul>
-              <div class="card__actions">
-                <a href="#" class="btn btn--primary" data-magnetic><span class="btn__label">Get Free Quote</span></a>
-                <button type="button" class="btn btn--secondary btn--book" data-open-booking="Tiling" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span class="btn__label">Hire &amp; Book Now</span></button>
-                <a href="https://wa.me/447438709790" target="_blank" rel="noopener" class="btn btn--secondary" data-magnetic><img src="assets/whatsapp-dark.svg" width="20" height="20" alt="" /><span class="btn__label">Chat on WhatsApp</span></a>
-              </div>
+        <article class="ecard ecard--wide" data-cat="tp">
+          <img class="ecard__img" src="/assets/showcase/tiling.webp" alt="Tiling in London" loading="lazy" />
+          <div class="ecard__scrim"></div>
+          <div class="ecard__top">
+            <span class="ecard__ic"><svg aria-hidden="true"><use href="#ic-tiles"/></svg></span>
+            <a class="ecard__arr" href="/services/tiling" aria-label="View Tiling">↗</a>
+          </div>
+          <div class="ecard__body">
+            <span class="ecard__tag">Signature Trade</span>
+            <h3 class="ecard__title">Tiling</h3>
+            <p class="ecard__desc">Large-format marble, porcelain floors, wet rooms &amp; razor-sharp mitred trims.</p>
+            <div class="ecard__foot">
+              <button type="button" class="ecard__cta" data-jump-quote="Tiling">Get Free Quote →</button>
+              <a class="ecard__view" href="/services/tiling">See Photos ↗</a>
             </div>
           </div>
-          <div class="card__media"><img src="assets/service-1.jpg" alt="Polished marble floor tiles" /></div>
         </article>
 
-        <article class="card" style="--i:2">
-          <div class="card__body">
-            <p class="card__index">03 <span>/ 04</span></p>
-            <div class="card__main">
-              <h3 class="card__title">Carpentry &amp;<br />Installations</h3>
-              <ul class="card__list card__list--svc">
-                <li><a href="/services/carpentry"><svg aria-hidden="true"><use href="#ic-door"/></svg>Carpentry</a></li>
-                <li><a href="/services/door-fitting"><svg aria-hidden="true"><use href="#ic-door"/></svg>Door Fitting</a></li>
-                <li><a href="/services/tv-mounting"><svg aria-hidden="true"><use href="#ic-tv"/></svg>TV Mounting</a></li>
-              </ul>
-              <div class="card__actions">
-                <a href="#" class="btn btn--primary" data-magnetic><span class="btn__label">Get Free Quote</span></a>
-                <button type="button" class="btn btn--secondary btn--book" data-open-booking="Carpentry" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span class="btn__label">Hire &amp; Book Now</span></button>
-                <a href="https://wa.me/447438709790" target="_blank" rel="noopener" class="btn btn--secondary" data-magnetic><img src="assets/whatsapp-dark.svg" width="20" height="20" alt="" /><span class="btn__label">Chat on WhatsApp</span></a>
-              </div>
+        <article class="ecard" data-cat="kb">
+          <img class="ecard__img" src="/assets/showcase/bathroom.webp" alt="Bathroom Fitting in London" loading="lazy" />
+          <div class="ecard__scrim"></div>
+          <div class="ecard__top">
+            <span class="ecard__ic"><svg aria-hidden="true"><use href="#ic-shower"/></svg></span>
+            <a class="ecard__arr" href="/services/bathroom-fitting" aria-label="View Bathroom Fitting">↗</a>
+          </div>
+          <div class="ecard__body">
+            <span class="ecard__tag">Full Waterproofed Fit</span>
+            <h3 class="ecard__title">Bathroom Fitting</h3>
+            <p class="ecard__desc">Complete bathrooms, recessed niches, brushed brass fixtures &amp; tanking.</p>
+            <div class="ecard__foot">
+              <button type="button" class="ecard__cta" data-jump-quote="Bathroom Fitting">Get Free Quote →</button>
+              <a class="ecard__view" href="/services/bathroom-fitting">See Photos ↗</a>
             </div>
           </div>
-          <div class="card__media"><img src="assets/carpentry/hero.jpg" alt="Carpenter at work" /></div>
         </article>
 
-        <article class="card" style="--i:3">
-          <div class="card__body">
-            <p class="card__index">04 <span>/ 04</span></p>
-            <div class="card__main">
-              <h3 class="card__title">Refurbishments<br />&amp; Exterior</h3>
-              <ul class="card__list card__list--svc">
-                <li><a href="/services/refurbishments"><svg aria-hidden="true"><use href="#ic-house"/></svg>Refurbishments</a></li>
-                <li><a href="/services/garden-outhouse-shed"><svg aria-hidden="true"><use href="#ic-roof"/></svg>Garden Outhouse &amp; Shed</a></li>
-                <li><a href="/services/garden-slabs-gardening"><svg aria-hidden="true"><use href="#ic-garden"/></svg>Garden Slabs &amp; Gardening</a></li>
-              </ul>
-              <div class="card__actions">
-                <a href="#" class="btn btn--primary" data-magnetic><span class="btn__label">Get Free Quote</span></a>
-                <button type="button" class="btn btn--secondary btn--book" data-open-booking="Refurbishments" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span class="btn__label">Hire &amp; Book Now</span></button>
-                <a href="https://wa.me/447438709790" target="_blank" rel="noopener" class="btn btn--secondary" data-magnetic><img src="assets/whatsapp-dark.svg" width="20" height="20" alt="" /><span class="btn__label">Chat on WhatsApp</span></a>
-              </div>
+        <article class="ecard" data-cat="ge">
+          <img class="ecard__img" src="/assets/showcase/outhouse.webp" alt="Garden Outhouse and Shed in London" loading="lazy" />
+          <div class="ecard__scrim"></div>
+          <div class="ecard__top">
+            <span class="ecard__ic"><svg aria-hidden="true"><use href="#ic-roof"/></svg></span>
+            <a class="ecard__arr" href="/services/garden-outhouse-shed" aria-label="View Garden Outhouse and Shed">↗</a>
+          </div>
+          <div class="ecard__body">
+            <span class="ecard__tag">Turnkey Build</span>
+            <h3 class="ecard__title">Garden Outhouse &amp; Shed</h3>
+            <p class="ecard__desc">Rendered blockwork outhouses, garden rooms, PIR warm roofs &amp; French doors.</p>
+            <div class="ecard__foot">
+              <button type="button" class="ecard__cta" data-jump-quote="Garden Outhouse &amp; Shed">Get Free Quote →</button>
+              <a class="ecard__view" href="/services/garden-outhouse-shed">See Photos ↗</a>
             </div>
           </div>
-          <div class="card__media"><img src="assets/property-maintenance/real/pm-laminate-room-1.webp" alt="Refurbished London room with new flooring and fresh finish" /></div>
+        </article>
+
+        <article class="ecard" data-cat="ge">
+          <img class="ecard__img" src="/assets/showcase/garden.webp" alt="Garden Slabs and Gardening in London" loading="lazy" />
+          <div class="ecard__scrim"></div>
+          <div class="ecard__top">
+            <span class="ecard__ic"><svg aria-hidden="true"><use href="#ic-garden"/></svg></span>
+            <a class="ecard__arr" href="/services/garden-slabs-gardening" aria-label="View Garden Slabs and Gardening">↗</a>
+          </div>
+          <div class="ecard__body">
+            <span class="ecard__tag">Outdoor Living</span>
+            <h3 class="ecard__title">Garden Slabs &amp; Gardening</h3>
+            <p class="ecard__desc">Porcelain &amp; sandstone patios, neat stepping paths, levelling &amp; turfing.</p>
+            <div class="ecard__foot">
+              <button type="button" class="ecard__cta" data-jump-quote="Garden Slabs &amp; Gardening">Get Free Quote →</button>
+              <a class="ecard__view" href="/services/garden-slabs-gardening">See Photos ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="ecard" data-cat="tp">
+          <img class="ecard__img" src="/assets/showcase/plumbing.webp" alt="Plumbing in London" loading="lazy" />
+          <div class="ecard__scrim"></div>
+          <div class="ecard__top">
+            <span class="ecard__ic"><svg aria-hidden="true"><use href="#ic-drop"/></svg></span>
+            <a class="ecard__arr" href="/services/plumbing" aria-label="View Plumbing">↗</a>
+          </div>
+          <div class="ecard__body">
+            <span class="ecard__tag">Clean Pipework</span>
+            <h3 class="ecard__title">Plumbing</h3>
+            <p class="ecard__desc">Concealed shower valves, copper pipe runs, toilets, leaks &amp; upgrades.</p>
+            <div class="ecard__foot">
+              <button type="button" class="ecard__cta" data-jump-quote="Plumbing">Get Free Quote →</button>
+              <a class="ecard__view" href="/services/plumbing">See Photos ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="ecard" data-cat="cd">
+          <img class="ecard__img" src="/assets/showcase/door.webp" alt="Door Fitting in London" loading="lazy" />
+          <div class="ecard__scrim"></div>
+          <div class="ecard__top">
+            <span class="ecard__ic"><svg aria-hidden="true"><use href="#ic-door"/></svg></span>
+            <a class="ecard__arr" href="/services/door-fitting" aria-label="View Door Fitting">↗</a>
+          </div>
+          <div class="ecard__body">
+            <span class="ecard__tag">Precision Joinery</span>
+            <h3 class="ecard__title">Door Fitting</h3>
+            <p class="ecard__desc">Internal oak, fire &amp; external doors hung square with mortice latches.</p>
+            <div class="ecard__foot">
+              <button type="button" class="ecard__cta" data-jump-quote="Door Fitting">Get Free Quote →</button>
+              <a class="ecard__view" href="/services/door-fitting">See Photos ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="ecard" data-cat="cd">
+          <img class="ecard__img" src="/assets/showcase/carpentry.webp" alt="Carpentry in London" loading="lazy" />
+          <div class="ecard__scrim"></div>
+          <div class="ecard__top">
+            <span class="ecard__ic"><svg aria-hidden="true"><use href="#ic-door"/></svg></span>
+            <a class="ecard__arr" href="/services/carpentry" aria-label="View Carpentry">↗</a>
+          </div>
+          <div class="ecard__body">
+            <span class="ecard__tag">Structural &amp; Finish</span>
+            <h3 class="ecard__title">Carpentry</h3>
+            <p class="ecard__desc">C24 roof joists, RSJ framing, flooring, skirting &amp; custom woodwork.</p>
+            <div class="ecard__foot">
+              <button type="button" class="ecard__cta" data-jump-quote="Carpentry">Get Free Quote →</button>
+              <a class="ecard__view" href="/services/carpentry">See Photos ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="ecard" data-cat="ge">
+          <img class="ecard__img" src="/assets/showcase/refurb.webp" alt="Home Refurbishments in London" loading="lazy" />
+          <div class="ecard__scrim"></div>
+          <div class="ecard__top">
+            <span class="ecard__ic"><svg aria-hidden="true"><use href="#ic-house"/></svg></span>
+            <a class="ecard__arr" href="/services/refurbishments" aria-label="View Refurbishments">↗</a>
+          </div>
+          <div class="ecard__body">
+            <span class="ecard__tag">Full Home Upgrade</span>
+            <h3 class="ecard__title">Refurbishments</h3>
+            <p class="ecard__desc">Whole-room &amp; property renovations handled start-to-finish by one team.</p>
+            <div class="ecard__foot">
+              <button type="button" class="ecard__cta" data-jump-quote="Refurbishments">Get Free Quote →</button>
+              <a class="ecard__view" href="/services/refurbishments">See Photos ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="ecard" data-cat="tp">
+          <img class="ecard__img" src="/assets/showcase/maintenance.webp" alt="Property Maintenance in London" loading="lazy" />
+          <div class="ecard__scrim"></div>
+          <div class="ecard__top">
+            <span class="ecard__ic"><svg aria-hidden="true"><use href="#ic-repair"/></svg></span>
+            <a class="ecard__arr" href="/services/property-maintenance" aria-label="View Property Maintenance">↗</a>
+          </div>
+          <div class="ecard__body">
+            <span class="ecard__tag">Local &amp; Reliable</span>
+            <h3 class="ecard__title">Property Maintenance</h3>
+            <p class="ecard__desc">Brickwork repairs, landlord upkeep, trims &amp; ongoing London maintenance.</p>
+            <div class="ecard__foot">
+              <button type="button" class="ecard__cta" data-jump-quote="Property Maintenance">Get Free Quote →</button>
+              <a class="ecard__view" href="/services/property-maintenance">See Photos ↗</a>
+            </div>
+          </div>
         </article>
       </div>
     </section>
@@ -457,10 +625,10 @@
     <!-- ============ SECTION 5 · BENEFITS ============ -->
     <section class="benefits container" id="about">
       <div class="benefits__card" data-benefits>
-        <div class="benefits__media"><img src="assets/hero-2.jpg" alt="Kitchen with green glazed tile splashback" /></div>
+        <div class="benefits__media"><img src="/assets/showcase/kitchen.webp" alt="Real shaker kitchen installation in London" loading="lazy" /></div>
         <div class="benefits__panel">
           <div class="benefits__copy">
-            <h2 class="benefits__title" data-split>Benefits of hiring our tilers in London</h2>
+            <h2 class="benefits__title" data-split>Benefits of hiring TileTapTimber in London</h2>
             <p class="benefits__sub">From a single repair to a full renovation, every trade under one roof.</p>
           </div>
           <a href="/contact" class="btn btn--secondary" data-magnetic><span class="btn__label">Contact Us</span></a>
@@ -494,18 +662,18 @@
         <p class="projects__sub" data-reveal>Take a look at our latest bathroom, kitchen &amp; other transformations.</p>
       </div>
       <div class="works" data-cursor="View">
-        <a href="#" class="work"><img src="assets/work-1.jpg" alt="Bathroom with freestanding tub and glass shower" /></a>
-        <a href="#" class="work"><img src="assets/work-2.jpg" alt="Modern bathroom with feature wall" style="object-position:78% 100%" /></a>
-        <a href="#" class="work"><img src="assets/work-3.jpg" alt="Large-format marble wall and floor tiles" /></a>
-        <a href="#" class="work"><img src="assets/work-4.jpg" alt="Grey tiled wet room" /></a>
-        <a href="#" class="work"><img src="assets/work-5.jpg" alt="Mosaic kitchen backsplash" /></a>
-        <a href="#" class="work"><img src="assets/work-6.jpg" alt="White subway tile shower" /></a>
+        <a href="/services/kitchen-fitting" class="work"><img src="/assets/showcase/kitchen.webp" alt="Shaker kitchen installation in London" loading="lazy" /><div class="work__cap"><span class="work__cap-title">Shaker Kitchen &amp; Quartz</span><span class="work__cap-tag">Kitchen Fitting</span></div></a>
+        <a href="/services/bathroom-fitting" class="work"><img src="/assets/showcase/bathroom.webp" alt="Modern bathroom renovation with brushed brass finishes" loading="lazy" /><div class="work__cap"><span class="work__cap-title">Brass Basin &amp; Marble Bath</span><span class="work__cap-tag">Bathroom Fitting</span></div></a>
+        <a href="/services/tiling" class="work"><img src="/assets/showcase/tiling.webp" alt="Large-format marble wall and floor tiles" loading="lazy" /><div class="work__cap"><span class="work__cap-title">Large-Format Marble Wall</span><span class="work__cap-tag">Tiling</span></div></a>
+        <a href="/services/garden-outhouse-shed" class="work"><img src="/assets/showcase/outhouse.webp" alt="Rendered garden outhouse build" loading="lazy" /><div class="work__cap"><span class="work__cap-title">Rendered Garden Outhouse</span><span class="work__cap-tag">Outhouse &amp; Shed</span></div></a>
+        <a href="/services/garden-slabs-gardening" class="work"><img src="/assets/showcase/garden.webp" alt="Porcelain garden patio and stepping slabs" loading="lazy" /><div class="work__cap"><span class="work__cap-title">Porcelain Patio &amp; Path</span><span class="work__cap-tag">Garden Slabs</span></div></a>
+        <a href="/services/tv-mounting" class="work"><img src="/assets/showcase/tv.webp" alt="Media wall TV mounting installation" loading="lazy" /><div class="work__cap"><span class="work__cap-title">Media Wall TV Mount</span><span class="work__cap-tag">£100 Fitted</span></div></a>
       </div>
     </section>
 
     <!-- ============ SECTION 7 · REVIEWS (Aurora card grid) ============ -->
     <section class="tsec" id="reviews">
-      <div class="am-section am-padding-100 am-is-white-bg am-no-padding-top"><div class="am-container am-is-small"><div class="am-results-grid-section am-gap-56"><div class="am-blog-section-content-top"><div class="am-max-width-340"><h2 class="h2 am-text-wrap-balance">What Our Clients Say</h2></div><a href="#reviews" class="btn btn--secondary" data-magnetic><span class="btn__label">26 reviews on Google</span></a></div><div data-wf--am-results-grid--variant="base" class="w-layout-grid am-results-grid"><a id="w-node-e27c35c4-ae5f-ea47-a5b3-07ea9c617d4b-9c617d4a" href="#reviews" class="am-results-card is-main is-yellow w-inline-block"><div class="am-results-card-top"><div class="am-results-card-image-wrapper am-is-relative"><img alt="Bathroom renovation by Sahab" src="assets/work-1.jpg" loading="lazy" class="am-image"><div class="am-results-card-image-fade"></div><div style="--blur: 2rem; --ratio: 1.9; --direction: to top; z-index: 1;" class="am-progressive-blur-wrapper is-results-card"><div class="am-progressive-blur-panel is-1"></div><div style="--i: 5;" class="am-progressive-blur-panel is-2"></div><div style="--i: 4;" class="am-progressive-blur-panel is-3"></div><div style="--i: 3;" class="am-progressive-blur-panel is-4"></div><div style="--i: 2;" class="am-progressive-blur-panel is-5"></div><div style="--i: 1;" class="am-progressive-blur-panel is-6"></div><div style="--i: 1;" class="am-progressive-blur-panel is-7"></div><div style="--i: 1;" class="am-progressive-blur-panel is-8"></div><div style="--i: 1;" class="am-progressive-blur-panel is-9"></div><div style="--i: 1;" class="am-progressive-blur-panel is-10"></div></div><div class="am-results-card-image-info"><div class="am-testimonial-user-text"><div class="am-paragraph-16">Ksenia Belova</div><div class="am-paragraph-16 am-opacity-60">Google review · 1 year ago</div></div></div></div><div class="am-results-card-numbers-wrapper"><div class="am-results-card-numbers"><div class="am-heading-24 am-text-wrap-balance am-is-line-height-130">“They completed a <strong>total bathroom make over</strong> for us a year ago, and it continues to delight us every day.”</div></div></div></div><div class="am-results-card-bottom is-first-card"><div class="am-horizontal-divider"></div><div class="am-results-card-logo-wrapper is-horizontal-tablet"><div class="am-results-logo-container"><img loading="lazy" src="assets/google-logo.png" alt="Google" class="am-image"></div><div class="am-home-pillar-card-cta"><div class="am-paragraph-14 is-mobile-14 am-no-wrap">Read review</div><div data-chevron-color="dark" data-chevron-direction="right" class="am-customers-dropdown-arrow w-embed"><svg class="am-chevron-down" style="width: 100%; height: 100%;" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <div class="am-section am-padding-100 am-is-white-bg am-no-padding-top"><div class="am-container am-is-small"><div class="am-results-grid-section am-gap-56"><div class="am-blog-section-content-top"><div class="am-max-width-340"><h2 class="h2 am-text-wrap-balance">What Our Clients Say</h2></div><a href="#reviews" class="btn btn--secondary" data-magnetic><span class="btn__label">26 reviews on Google</span></a></div><div data-wf--am-results-grid--variant="base" class="w-layout-grid am-results-grid"><a id="w-node-e27c35c4-ae5f-ea47-a5b3-07ea9c617d4b-9c617d4a" href="#reviews" class="am-results-card is-main is-yellow w-inline-block"><div class="am-results-card-top"><div class="am-results-card-image-wrapper am-is-relative"><img alt="Bathroom renovation by TileTapTimber" src="/assets/showcase/bathroom.webp" loading="lazy" class="am-image"><div class="am-results-card-image-fade"></div><div style="--blur: 2rem; --ratio: 1.9; --direction: to top; z-index: 1;" class="am-progressive-blur-wrapper is-results-card"><div class="am-progressive-blur-panel is-1"></div><div style="--i: 5;" class="am-progressive-blur-panel is-2"></div><div style="--i: 4;" class="am-progressive-blur-panel is-3"></div><div style="--i: 3;" class="am-progressive-blur-panel is-4"></div><div style="--i: 2;" class="am-progressive-blur-panel is-5"></div><div style="--i: 1;" class="am-progressive-blur-panel is-6"></div><div style="--i: 1;" class="am-progressive-blur-panel is-7"></div><div style="--i: 1;" class="am-progressive-blur-panel is-8"></div><div style="--i: 1;" class="am-progressive-blur-panel is-9"></div><div style="--i: 1;" class="am-progressive-blur-panel is-10"></div></div><div class="am-results-card-image-info"><div class="am-testimonial-user-text"><div class="am-paragraph-16">Ksenia Belova</div><div class="am-paragraph-16 am-opacity-60">Google review · 1 year ago</div></div></div></div><div class="am-results-card-numbers-wrapper"><div class="am-results-card-numbers"><div class="am-heading-24 am-text-wrap-balance am-is-line-height-130">“They completed a <strong>total bathroom make over</strong> for us a year ago, and it continues to delight us every day.”</div></div></div></div><div class="am-results-card-bottom is-first-card"><div class="am-horizontal-divider"></div><div class="am-results-card-logo-wrapper is-horizontal-tablet"><div class="am-results-logo-container"><img loading="lazy" src="assets/google-logo.png" alt="Google" class="am-image"></div><div class="am-home-pillar-card-cta"><div class="am-paragraph-14 is-mobile-14 am-no-wrap">Read review</div><div data-chevron-color="dark" data-chevron-direction="right" class="am-customers-dropdown-arrow w-embed"><svg class="am-chevron-down" style="width: 100%; height: 100%;" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M6 9l6 6 6-6" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path>
 </svg> <svg class="am-chevron-right" style="width: 100%; height: 100%;" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M9 6l6 6-6 6" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path>
@@ -600,8 +768,8 @@
       <div class="contact__inner container">
         <div class="contact__info">
           <div class="contact__head">
-            <span class="badge" data-reveal><span class="badge__t">CONTACT US</span></span>
-            <h2 class="h2" data-split>Get a free tiling quote</h2>
+            <span class="badge" data-reveal><span class="badge__t">QUOTE OR BOOK ONLINE</span></span>
+            <h2 class="h2" data-split>Get a free quote or book a slot</h2>
           </div>
           <ul class="cinfo" data-reveal>
             <li><a class="cinfo__card" href="tel:+447438709790"><span class="cinfo__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><span class="cinfo__label">Call us</span><span class="cinfo__value">+44 7438 709790</span></span></a></li>
@@ -611,6 +779,12 @@
             <li><div class="cinfo__card"><span class="cinfo__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><span class="cinfo__label">Opening Hours</span><span class="cinfo__value">Mon–Sun, 24 hours</span></span></div></li>
           </ul>
         </div>
+
+        <div class="contact__hub" data-contact-hub>
+          <div class="form-modes" role="tablist" aria-label="Quote or Live Booking">
+            <button type="button" class="fmode is-on" data-contact-mode="quote" aria-pressed="true">Get Free Quote<small>Custom &amp; Big Projects</small></button>
+            <button type="button" class="fmode" data-contact-mode="book" aria-pressed="false">Book Live Slot<small>Pick Date &amp; Time / £100 Jobs</small></button>
+          </div>
 
         <form class="form" data-form data-no-inline-booking novalidate>
           <div class="form__intro">
@@ -687,6 +861,8 @@
           <p class="form__note">Free and no obligation. We'll be in touch soon.</p>
           <p class="form__status" role="status" aria-live="polite"></p>
         </form>
+        <div id="home-live-book" class="home-book-panel" data-booking-section data-booking-inline-drop hidden></div>
+        </div>
       </div>
     </section>
   </main>
@@ -696,7 +872,7 @@
     <div class="container">
       <div class="footer__top">
         <div class="footer__col footer__brand">
-          <a href="/" class="footer__logo" aria-label="Tile Tap Timber — Home"><img class="brand__mark" src="/assets/logo-mark.svg?v=2" width="40" height="40" alt="" /><span class="brand__word">TileTap<span class="brand__accent">Timber</span></span></a>
+          <a href="/" class="footer__logo" aria-label="TileTapTimber — Home"><img class="logo-final" src="/assets/logo-main.svg?v=2" width="199.7" height="50.7" alt="TileTapTimber" /></a>
           <p class="footer__about">Tiler, plumber and carpenter in North &amp; East London, under one roof.</p>
           <div class="footer__contact">
             <a href="mailto:tiletaptimber@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>tiletaptimber@gmail.com</a>
@@ -714,7 +890,7 @@
         <div class="footer__col"><p class="footer__h">Quick Links</p><p class="footer__inline"><a href="/#work">Our Projects</a> · <a href="/#about">About</a> · <a href="/#reviews">Reviews</a> · <a href="/contact">Contact Us</a></p></div>
         <div class="footer__col"><p class="footer__h">Opening hours</p><p>Always available 24/7</p></div>
       </div>
-      <div class="footer__mark" aria-hidden="true"><img class="footer__o" src="/assets/logo-mark.svg?v=2" width="120" height="120" alt="" data-footer-o /><span>TileTapTimber</span></div>
+      <div class="footer__mark" aria-hidden="true"><img src="/assets/logo-watermark.svg" width="900" height="217" alt="" /></div>
       <div class="footer__bar">
         <p>© 2026 Tile Tap Timber. All rights reserved.</p>
         <div class="footer__social">
@@ -743,7 +919,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="main.js?v=42"></script>
-  <script src="/booking.js?v=26" defer></script>
+  <script src="/main.js?v=43"></script>
+  <script src="/booking.js?v=27" defer></script>
 </body>
 </html>
