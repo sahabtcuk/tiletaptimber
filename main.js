@@ -1180,34 +1180,14 @@
     });
   });
 
-  /* ---------- Process: pin and scroll the steps sideways ---------- */
-  const track = document.querySelector("[data-process-track]");
-  const steps = gsap.utils.toArray(".step");
-  const bar = document.querySelector("[data-process-bar]");
-  if (track) mm.add("(min-width: 721px)", () => {
-    const viewport = document.querySelector(".process__viewport");
-    const distance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: ".process",
-        start: () => `top top+=${Math.max(80, (window.innerHeight - document.querySelector(".process__inner").offsetHeight) / 2 - 160)}`,
-        end: () => `+=${distance() + window.innerHeight * 0.6}`,
-        pin: true,
-        scrub: 0.8,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          const active = Math.min(steps.length - 1, Math.floor(self.progress * steps.length * 0.999));
-          steps.forEach((s, i) => s.classList.toggle("is-active", i <= active));
-        },
-      },
+  /* ---------- Process: clean staggered card reveal (no scroll pin freeze) ---------- */
+  const steps = gsap.utils.toArray(".process__grid .step");
+  if (steps.length) {
+    gsap.from(steps, {
+      y: 26, autoAlpha: 0, duration: 0.9, stagger: 0.08, ease,
+      scrollTrigger: { trigger: ".process__grid", start: "top 86%", once: true },
     });
-    tl.to(track, { x: () => -distance(), ease: "none" }, 0).to(bar, { scaleX: 1, ease: "none" }, 0);
-    return () => steps.forEach((s) => s.classList.remove("is-active"));
-  });
-  gsap.from(steps, {
-    y: 30, autoAlpha: 0, duration: 1, stagger: 0.1, ease,
-    scrollTrigger: { trigger: ".process__track", start: "top 90%", once: true },
-  });
+  }
 
   /* ---------- Benefits: image parallax, panel rises ---------- */
   gsap.fromTo(".benefits__media img", { yPercent: -6 }, {
